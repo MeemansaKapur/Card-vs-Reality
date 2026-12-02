@@ -1,0 +1,228 @@
+{
+  "run_id": "20261202T161645Z_rajpurkar__squad_fcc9",
+  "dataset": "rajpurkar/squad",
+  "commit": "7b6d24c440a36b6815f21b70d25016731768db1f",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Fetch dataset card and structure",
+    "Check row counts, split names, and columns mentioned in the card",
+    "Check size category and any other measurable claims"
+  ],
+  "card": {
+    "sha256": "f234ddf0ff15d57b20a227ad7f877075caeb034de64b3c584d46ea1b1cac634f",
+    "chars": 5952,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "supported": 5,
+    "contradicted": 3,
+    "uncheckable": 1
+  },
+  "claims": [
+    {
+      "quote": "size_categories:\n- 10K<n<100K",
+      "claim_type": "size_category",
+      "args": {},
+      "verdict": "supported",
+      "expected": "10,000 <= n <= 100,000",
+      "readings": [
+        {
+          "reading": "total rows across all configs",
+          "measured": 98169,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "- Size of downloaded dataset files: 35.14 MB",
+      "claim_type": "file_size",
+      "args": {
+        "config": "plain_text",
+        "number_text": "35.14 MB",
+        "size_kind": "download"
+      },
+      "verdict": "contradicted",
+      "expected": "35.14 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (config plain_text)",
+          "measured": "16,278,203 bytes = 16.28 MB = 15.52 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "- Size of the generated dataset: 89.92 MB",
+      "claim_type": "file_size",
+      "args": {
+        "config": "plain_text",
+        "size_kind": "generated",
+        "number_text": "89.92 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "89.92 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (config plain_text)",
+          "measured": "28,173,252 bytes = 28.17 MB = 26.87 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "- Total amount of disk used: 125.06 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "total",
+        "number_text": "125.06 MB",
+        "config": "plain_text"
+      },
+      "verdict": "contradicted",
+      "expected": "125.06 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (config plain_text)",
+          "measured": "44,451,455 bytes = 44.45 MB = 42.39 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "- id: a string feature.\n- title: a string feature.\n- context: a string feature.\n- question: a string feature.\n- answers: a dictionary feature containing:\n  - text: a string feature.\n  - answer_start: a int32 feature.",
+      "claim_type": "columns",
+      "args": {
+        "config": "plain_text",
+        "names": [
+          "id",
+          "title",
+          "context",
+          "question",
+          "answers"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of plain_text",
+          "measured": [
+            "answers",
+            "context",
+            "id",
+            "question",
+            "title"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "|   name   |train|validation|\n|----------|----:|---------:|\n|plain_text|87599|     10570|",
+      "claim_type": "split_names",
+      "args": {
+        "config": "plain_text",
+        "names": [
+          "train",
+          "validation"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "train",
+            "validation"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c6"
+    },
+    {
+      "quote": "|plain_text|87599|     10570|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "87599",
+        "config": "plain_text",
+        "split": "train"
+      },
+      "verdict": "supported",
+      "expected": "exactly 87,599",
+      "readings": [
+        {
+          "reading": "rows in plain_text/train",
+          "measured": 87599,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c7"
+    },
+    {
+      "quote": "|plain_text|87599|     10570|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "10570",
+        "split": "validation",
+        "config": "plain_text"
+      },
+      "verdict": "supported",
+      "expected": "exactly 10,570",
+      "readings": [
+        {
+          "reading": "rows in plain_text/validation",
+          "measured": 10570,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c8"
+    },
+    {
+      "quote": "SQuAD 1.1 contains 100,000+ question-answer pairs on 500+ articles.",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "SQuAD 1.1 contains roughly 100,000+ pairs on 500+ articles, which is an approximate summary description rather than an exact dataset row count queryable as a specific config/split row count claim."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c9"
+    }
+  ],
+  "unresolved": [],
+  "final_text": "All measurable claims in the dataset card were checked; the size category, columns, split names, and split row counts are supported, while the file size claims are contradicted by the actual dataset file and memory sizes.",
+  "totals": {
+    "model_calls": 3,
+    "tool_calls": 12,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 33.93,
+    "tokens": {
+      "prompt": 9667,
+      "output": 809,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 10476
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

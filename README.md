@@ -51,7 +51,11 @@ dataset id -> pin commit -> model: plan, read card, read structure
 - **Quotes are verified:** a claim is checked only if its quote is in the card. Every number must also appear in its quote.
 - **Privacy:** only card text, with emails redacted, and summary statistics are sent to the model. Dataset rows are never fetched, and the logs keep a hash and short excerpt of the card, not the full text.
 
-Design decisions and what was rejected: [DECISIONS.md](DECISIONS.md). Test datasets and labels: [eval/](eval/).
+- **Design doc:** [docs/DESIGN.md](docs/DESIGN.md), the submitted write-up covering architecture, design choices, privacy, concurrency and the Phase 2 debugging.
+- **Decision log:** [DECISIONS.md](DECISIONS.md), every choice and what was rejected, as it happened.
+- **Rules:** [SPEC.md](SPEC.md).
+- **Test datasets and labels:** [eval/](eval/).
+- **Every run log used in the write-up:** [docs/evidence/runs/](docs/evidence/runs/).
 
 ## Phase 1 and Phase 2
 

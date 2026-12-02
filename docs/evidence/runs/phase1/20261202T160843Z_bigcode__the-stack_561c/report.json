@@ -1,0 +1,37 @@
+{
+  "run_id": "20261202T160843Z_bigcode__the-stack_561c",
+  "dataset": "bigcode/the-stack",
+  "commit": "153f6301d232928d7f90d09b37fceb4fadc2c950",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get dataset card",
+    "Get dataset structure",
+    "Check all measurable claims found in the card"
+  ],
+  "card": {
+    "unavailable": "gated"
+  },
+  "summary": {},
+  "claims": [],
+  "final_text": "isons",
+  "totals": {
+    "model_calls": 3,
+    "tool_calls": 3,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 23.65,
+    "tokens": {
+      "prompt": 4173,
+      "output": 56,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 4229
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

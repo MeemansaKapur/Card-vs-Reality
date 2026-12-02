@@ -1,0 +1,40 @@
+{
+  "run_id": "20261202T162320Z_FinGPT__fingpt-sentiment-train_43eb",
+  "dataset": "FinGPT/fingpt-sentiment-train",
+  "commit": "a2701f2155c1371ba38b92a2c41e8b0c0fca7614",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Retrieve dataset card and structure",
+    "Check measurable claims in the card"
+  ],
+  "card": {
+    "sha256": "23243c1b2a5be6a58adcf039949f95f02b5d1b00465814ffcdd41cdde56281f0",
+    "chars": 232,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {},
+  "claims": [],
+  "unresolved": [],
+  "final_text": "I have completed auditing the dataset card. There are no measurable claims present in the card.",
+  "totals": {
+    "model_calls": 2,
+    "tool_calls": 3,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 23.32,
+    "tokens": {
+      "prompt": 2935,
+      "output": 67,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 3002
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

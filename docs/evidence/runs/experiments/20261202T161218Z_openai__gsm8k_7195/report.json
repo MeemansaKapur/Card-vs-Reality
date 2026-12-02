@@ -1,0 +1,232 @@
+{
+  "run_id": "20261202T161218Z_openai__gsm8k_7195",
+  "dataset": "openai/gsm8k",
+  "commit": "740312add88f781978c0658806c59bc2815b9866",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get dataset card",
+    "Get dataset structure",
+    "Check all measurable claims in the card"
+  ],
+  "card": {
+    "sha256": "8d1a20cb7207c44266ea87da663777365188060ea6a915da9cc14aec3029826f",
+    "chars": 6762,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "supported": 8,
+    "uncheckable": 1
+  },
+  "claims": [
+    {
+      "quote": "|main    | 7473|      1319|",
+      "claim_type": "row_count",
+      "args": {
+        "config": "main",
+        "number_text": "7473",
+        "split": "train"
+      },
+      "verdict": "supported",
+      "expected": "exactly 7,473",
+      "readings": [
+        {
+          "reading": "rows in main/train",
+          "measured": 7473,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "|socratic| 7473|      1319|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "config": "socratic",
+        "number_text": "7473"
+      },
+      "verdict": "supported",
+      "expected": "exactly 7,473",
+      "readings": [
+        {
+          "reading": "rows in socratic/train",
+          "measured": 7473,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "{\n    'question': 'Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?',\n    'answer': 'Natalia sold 48/2 = <<48/2=24>>24 clips in May.\\nNatalia sold 48+24 = <<48+24=72>>72 clips altogether in April and May.\\n#### 72',\n}",
+      "claim_type": "columns",
+      "args": {
+        "names": [
+          "question",
+          "answer"
+        ],
+        "config": "main"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of main",
+          "measured": [
+            "answer",
+            "question"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "{\n    'question': 'Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?',\n    'answer': 'How many clips did Natalia sell in May? ** Natalia sold 48/2 = <<48/2=24>>24 clips in May.\\nHow many clips did Natalia sell altogether in April and May? ** Natalia sold 48+24 = <<48+24=72>>72 clips altogether in April and May.\\n#### 72',\n}",
+      "claim_type": "columns",
+      "args": {
+        "config": "socratic",
+        "names": [
+          "question",
+          "answer"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of socratic",
+          "measured": [
+            "answer",
+            "question"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "- question: The question string to a grade school math problem.\n\n- answer: The full solution string to the `question`. It contains multiple steps of reasoning with calculator annotations and the final numeric solution.",
+      "claim_type": "columns",
+      "args": {
+        "config": "main",
+        "names": [
+          "question",
+          "answer"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of main",
+          "measured": [
+            "answer",
+            "question"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "| name   |train|validation|\n|--------|----:|---------:|\n|main    | 7473|      1319|\n|socratic| 7473|      1319|",
+      "claim_type": "split_names",
+      "args": {
+        "explanation": "The table header in the dataset card calls the test split 'validation', but the dataset splits are actually named 'test' and 'train'."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c6"
+    },
+    {
+      "quote": "| name   |train|validation|\n|--------|----:|---------:|\n|main    | 7473|      1319|",
+      "claim_type": "split_names",
+      "args": {
+        "config": "main",
+        "names": [
+          "train",
+          "test"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test",
+            "train"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c7"
+    },
+    {
+      "quote": "|main    | 7473|      1319|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "test",
+        "config": "main",
+        "number_text": "1319"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,319",
+      "readings": [
+        {
+          "reading": "rows in main/test",
+          "measured": 1319,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c8"
+    },
+    {
+      "quote": "|socratic| 7473|      1319|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "test",
+        "number_text": "1319",
+        "config": "socratic"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,319",
+      "readings": [
+        {
+          "reading": "rows in socratic/test",
+          "measured": 1319,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c9"
+    }
+  ],
+  "final_text": "All measurable claims in the dataset card were verified and found to be accurate, except for the split name \"validation\" in the data splits table, which corresponds to the \"test\" split in the dataset.",
+  "totals": {
+    "model_calls": 4,
+    "tool_calls": 16,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 27.96,
+    "tokens": {
+      "prompt": 14587,
+      "output": 1199,
+      "thoughts": 0,
+      "cached": 1976,
+      "total": 15786
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

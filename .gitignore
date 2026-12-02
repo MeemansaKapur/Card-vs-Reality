@@ -3,9 +3,13 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .env
-# Run logs stay on this machine. Commit only the curated examples in docs/ if needed.
-runs/
-eval/results/
 .DS_Store
+# Local run logs stay on this machine (top-level runs/ only). The logs used in the write-up are
+# committed under docs/evidence/runs/.
+/runs/
+eval/results/
 eval/label_sheets/
 runs_*.out
+# Personal submission notes, not part of the repository.
+docs/submission/VIDEO_SCRIPT.md
+docs/submission/SUBMISSION_CHECKLIST.md

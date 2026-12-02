@@ -85,7 +85,7 @@ These were found by reading cards and by the label cross-check, not by running t
 - *A higher turn limit:* gsm8k already spent 12 turns and 60,673 tokens on these failures.
 - *Dropping failed checks silently but logging them:* the report would still overstate what was verified.
 
-**Also fixed (second finding, same batch):** a network error (`crash: ReadError: [Errno 65] No route to host`, `docs/evidence/phase1_crash_wisesight_events.jsonl`) crashed a run and stopped the whole 25-dataset batch. Network errors are now retried and reported as `model_error`, and the evaluation records a failed run and continues.
+**Also fixed (second finding, same batch):** a network error (`crash: ReadError: [Errno 65] No route to host`, `docs/evidence/runs/phase1/20261202T160233Z_pythainlp__wisesight_sentiment_2fde/events.jsonl`) crashed a run and stopped the whole 25-dataset batch. Network errors are now retried and reported as `model_error`, and the evaluation records a failed run and continues.
 
 ## Phase 2: the feature: a second look before "contradicted"
 **Log evidence.** Phase 1 produced 6 false contradictions, the costliest error in SPEC. In 5 of them the claimed number or name was right, but the model attached it to the wrong scope, and the exact value appears elsewhere in the measurements:

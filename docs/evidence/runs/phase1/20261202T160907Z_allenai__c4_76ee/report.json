@@ -1,0 +1,260 @@
+{
+  "run_id": "20261202T160907Z_allenai__c4_76ee",
+  "dataset": "allenai/c4",
+  "commit": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Examine dataset card and structure",
+    "Identify all measurable claims in scope",
+    "Verify claims using check_claim and mark_uncheckable as needed",
+    "Conclude audit with a summary sentence"
+  ],
+  "card": {
+    "sha256": "e57b2eb037197bcd91475331cd8da5413d005c9c9b92d56463866d2213d837f3",
+    "chars": 12773,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "uncheckable": 13
+  },
+  "claims": [
+    {
+      "quote": "| en             |364868892|    364608|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "364868892",
+        "split": "train",
+        "config": "en"
+      },
+      "verdict": "uncheckable",
+      "reason": "partial_measurement",
+      "expected": "exactly 364,868,892",
+      "readings": [
+        {
+          "reading": "rows in en/train",
+          "measured": 2207027,
+          "verdict": "uncheckable",
+          "reason": "partial_measurement"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "| en             |364868892|    364608|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "validation",
+        "config": "en",
+        "number_text": "364608"
+      },
+      "verdict": "uncheckable",
+      "reason": "partial_measurement",
+      "expected": "exactly 364,608",
+      "readings": [
+        {
+          "reading": "rows in en/validation",
+          "measured": 364608,
+          "verdict": "uncheckable",
+          "reason": "partial_measurement"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "| en.noblocklist |393391519|    393226|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "393391519",
+        "split": "train",
+        "config": "en.noblocklist"
+      },
+      "verdict": "uncheckable",
+      "reason": "partial_measurement",
+      "expected": "exactly 393,391,519",
+      "readings": [
+        {
+          "reading": "rows in en.noblocklist/train",
+          "measured": 1916723,
+          "verdict": "uncheckable",
+          "reason": "partial_measurement"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "| en.noblocklist |393391519|    393226|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "393226",
+        "config": "en.noblocklist",
+        "split": "validation"
+      },
+      "verdict": "uncheckable",
+      "reason": "partial_measurement",
+      "expected": "exactly 393,226",
+      "readings": [
+        {
+          "reading": "rows in en.noblocklist/validation",
+          "measured": 393226,
+          "verdict": "uncheckable",
+          "reason": "partial_measurement"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "| realnewslike   | 13799838|     13863|",
+      "claim_type": "row_count",
+      "args": {
+        "config": "realnewslike",
+        "split": "train",
+        "number_text": "13799838"
+      },
+      "verdict": "uncheckable",
+      "reason": "partial_measurement",
+      "expected": "exactly 13,799,838",
+      "readings": [
+        {
+          "reading": "rows in realnewslike/train",
+          "measured": 1809584,
+          "verdict": "uncheckable",
+          "reason": "partial_measurement"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "| realnewslike   | 13799838|     13863|",
+      "claim_type": "row_count",
+      "args": {
+        "config": "realnewslike",
+        "number_text": "13863",
+        "split": "validation"
+      },
+      "verdict": "uncheckable",
+      "reason": "partial_measurement",
+      "expected": "exactly 13,863",
+      "readings": [
+        {
+          "reading": "rows in realnewslike/validation",
+          "measured": 13863,
+          "verdict": "uncheckable",
+          "reason": "partial_measurement"
+        }
+      ],
+      "measured_from": [],
+      "id": "c6"
+    },
+    {
+      "quote": "| en.noclean     |        ?|         ?|",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "en.noclean train split row count is given as ? in the dataset card."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c7"
+    },
+    {
+      "quote": "| en.noclean     |        ?|         ?|",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "en.noclean validation split row count is given as ? in the dataset card."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c8"
+    },
+    {
+      "quote": "- `en`: 305GB",
+      "claim_type": "file_size",
+      "args": {
+        "explanation": "Dataset sizes in GB/TB are not directly verifiable via standard file_size claim_type checks for hosted compressed/parquet datasets in the structured viewer metadata."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c9"
+    },
+    {
+      "quote": "- `en.noclean`: 2.3TB",
+      "claim_type": "file_size",
+      "args": {
+        "explanation": "Dataset sizes in GB/TB are not directly verifiable via standard file_size claim_type checks."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c10"
+    },
+    {
+      "quote": "- `en.noblocklist`: 380GB",
+      "claim_type": "file_size",
+      "args": {
+        "explanation": "Dataset sizes in GB/TB are not directly verifiable via standard file_size claim_type checks."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c11"
+    },
+    {
+      "quote": "- `realnewslike`: 15GB",
+      "claim_type": "file_size",
+      "args": {
+        "explanation": "Dataset sizes in GB/TB are not directly verifiable via standard file_size claim_type checks."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c12"
+    },
+    {
+      "quote": "- `multilingual` (mC4): 9.7TB (108 subsets, one per language)",
+      "claim_type": "file_size",
+      "args": {
+        "explanation": "Dataset sizes in GB/TB are not directly verifiable via standard file_size claim_type checks."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c13"
+    }
+  ],
+  "final_text": "All measurable claims in the dataset card were checked or correctly marked as uncheckable due to missing values or unmeasurable size/row counts.",
+  "totals": {
+    "model_calls": 3,
+    "tool_calls": 17,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 19.21,
+    "tokens": {
+      "prompt": 15977,
+      "output": 1171,
+      "thoughts": 0,
+      "cached": 6004,
+      "total": 17148
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

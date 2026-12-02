@@ -1,0 +1,142 @@
+{
+  "run_id": "20261202T162002Z_PolyAI__minds14_c457",
+  "dataset": "PolyAI/minds14",
+  "commit": "40ce77cb32a384e4d50a568e1ec39ac804019d33",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get dataset card and structure",
+    "Check all measurable claims found in the dataset card",
+    "Summarize audit results"
+  ],
+  "card": {
+    "sha256": "4de52fb2b11ff9dd46da89ca9909c5a7a50c4b1626a50a0d456c4f765e25bbbe",
+    "chars": 4242,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "ambiguous": 1,
+    "supported": 2,
+    "contradicted": 1
+  },
+  "claims": [
+    {
+      "quote": "size_categories:\\n- 10K<n<100K",
+      "claim_type": "size_category",
+      "args": {},
+      "verdict": "ambiguous",
+      "expected": "10,000 <= n <= 100,000",
+      "readings": [
+        {
+          "reading": "total rows across all configs",
+          "measured": 16336,
+          "verdict": "supported"
+        },
+        {
+          "reading": "rows in the largest config",
+          "measured": 8168,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "Every config only has the `\"train\"` split",
+      "claim_type": "split_names",
+      "args": {
+        "names": [
+          "train"
+        ],
+        "split": "train",
+        "config": "fr-FR"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "train"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "Every config only has the `\"train\"` split containing of *ca.* 600 examples.",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "ca. 600",
+        "split": "train",
+        "config": "fr-FR"
+      },
+      "verdict": "contradicted",
+      "expected": "540..660",
+      "readings": [
+        {
+          "reading": "rows in fr-FR/train",
+          "measured": 539,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "- path (str): Path to the audio file\n- audio (dict): Audio object including loaded audio array, sampling rate and path ot audio\n- transcription (str): Transcription of the audio file\n- english_transcription (str): English transcription of the audio file\n- intent_class (int): Class id of intent\n- lang_id (int): Id of language",
+      "claim_type": "columns",
+      "args": {
+        "names": [
+          "path",
+          "audio",
+          "transcription",
+          "english_transcription",
+          "intent_class",
+          "lang_id"
+        ],
+        "config": "fr-FR"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of fr-FR",
+          "measured": [
+            "audio",
+            "english_transcription",
+            "intent_class",
+            "lang_id",
+            "path",
+            "transcription"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    }
+  ],
+  "unresolved": [],
+  "final_text": "All measurable claims in the dataset card were checked: split names and columns were supported, while the row count for the `fr-FR` split (`ca. 600` examples) was contradicted (actual is 539), and the size category was ambiguous depending on whether total rows across all configs or the largest config are considered.",
+  "totals": {
+    "model_calls": 3,
+    "tool_calls": 7,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 39.47,
+    "tokens": {
+      "prompt": 11588,
+      "output": 440,
+      "thoughts": 0,
+      "cached": 2005,
+      "total": 12028
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

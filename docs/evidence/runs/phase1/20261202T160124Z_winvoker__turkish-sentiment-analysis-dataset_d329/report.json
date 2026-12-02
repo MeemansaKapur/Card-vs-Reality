@@ -1,0 +1,75 @@
+{
+  "run_id": "20261202T160124Z_winvoker__turkish-sentiment-analysis-dataset_d329",
+  "dataset": "winvoker/turkish-sentiment-analysis-dataset",
+  "commit": "4bd9103ad5f24d44db806d40c94c8b9ec116ad05",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Fetch dataset card and structure",
+    "Analyze card for measurable claims (row counts, splits, columns, etc.)",
+    "Check each measurable claim using check_claim"
+  ],
+  "card": {
+    "sha256": "8d06e5ff439c4f753b8060ff6f5f3f97eda3fab6d2c4a74c8542af5341c87661",
+    "chars": 1984,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "contradicted": 1,
+    "uncheckable": 1
+  },
+  "claims": [
+    {
+      "quote": "There are 492.782 labeled sentences.",
+      "claim_type": "row_count",
+      "args": {
+        "config": "default",
+        "number_text": "492.782"
+      },
+      "verdict": "contradicted",
+      "expected": "493..493",
+      "readings": [
+        {
+          "reading": "rows in config default",
+          "measured": 489644,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "- unknown",
+      "claim_type": "size_category",
+      "args": {
+        "explanation": "The size category is specified as unknown in the YAML metadata."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c2"
+    }
+  ],
+  "final_text": "I have successfully audited the measurable claims in the dataset card.",
+  "totals": {
+    "model_calls": 6,
+    "tool_calls": 8,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 68.93,
+    "tokens": {
+      "prompt": 13179,
+      "output": 287,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 13466
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

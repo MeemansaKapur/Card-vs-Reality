@@ -1,0 +1,172 @@
+{
+  "run_id": "20261202T162137Z_shmuhammad__AfriSenti-twitter-sentiment_ac8b",
+  "dataset": "shmuhammad/AfriSenti-twitter-sentiment",
+  "commit": "b52e930385cf5ed7f063072c3f7bd17b599a16cf",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Fetch dataset card and structure",
+    "Check all measurable claims about size, splits, rows, and columns"
+  ],
+  "card": {
+    "sha256": "c5540a97deccfdeef5dae8b96e47634a8ebd3b2fcf59eb7c4e3b8cb6cd10f859",
+    "chars": 8047,
+    "redactions": 1,
+    "truncated": false
+  },
+  "summary": {
+    "ambiguous": 1,
+    "supported": 4
+  },
+  "claims": [
+    {
+      "quote": "size_categories:\n- 100K<n<1M",
+      "claim_type": "size_category",
+      "args": {
+        "size_kind": "unknown"
+      },
+      "verdict": "ambiguous",
+      "expected": "100,000 <= n <= 1,000,000",
+      "readings": [
+        {
+          "reading": "total rows across all configs",
+          "measured": 111718,
+          "verdict": "supported"
+        },
+        {
+          "reading": "rows in the largest config",
+          "measured": 22152,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "The AfriSenti dataset has 3 splits: train, validation, and test.",
+      "claim_type": "split_names",
+      "args": {
+        "names": [
+          "train",
+          "validation",
+          "test"
+        ],
+        "config": "amh",
+        "split": "amh"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test",
+            "train",
+            "validation"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "label: a classification label, with possible values including positive, negative and neutral.",
+      "claim_type": "label_set",
+      "args": {
+        "names": [
+          "positive",
+          "neutral",
+          "negative"
+        ],
+        "column": "label",
+        "config": "amh"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "labels of label in amh",
+          "measured": {
+            "count": 3,
+            "names": [
+              "positive",
+              "neutral",
+              "negative"
+            ]
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "tweet: a string feature.",
+      "claim_type": "columns",
+      "args": {
+        "config": "amh",
+        "names": [
+          "tweet"
+        ],
+        "column": "tweet"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of amh",
+          "measured": [
+            "label",
+            "tweet"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "label: a classification label, with possible values including positive, negative and neutral.",
+      "claim_type": "columns",
+      "args": {
+        "column": "label",
+        "names": [
+          "label"
+        ],
+        "config": "amh"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of amh",
+          "measured": [
+            "label",
+            "tweet"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    }
+  ],
+  "unresolved": [],
+  "final_text": "I have completed auditing the measurable claims in the dataset card, checking the size category, split names, columns, and label sets, and verified them using the dataset structure.",
+  "totals": {
+    "model_calls": 4,
+    "tool_calls": 10,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 49.25,
+    "tokens": {
+      "prompt": 16889,
+      "output": 470,
+      "thoughts": 0,
+      "cached": 3998,
+      "total": 17359
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

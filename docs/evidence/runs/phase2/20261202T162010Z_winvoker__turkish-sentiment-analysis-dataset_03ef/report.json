@@ -1,0 +1,109 @@
+{
+  "run_id": "20261202T162010Z_winvoker__turkish-sentiment-analysis-dataset_03ef",
+  "dataset": "winvoker/turkish-sentiment-analysis-dataset",
+  "commit": "4bd9103ad5f24d44db806d40c94c8b9ec116ad05",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get dataset card and structure",
+    "Check dataset claims against structure"
+  ],
+  "card": {
+    "sha256": "8d06e5ff439c4f753b8060ff6f5f3f97eda3fab6d2c4a74c8542af5341c87661",
+    "chars": 1984,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "contradicted": 1,
+    "supported": 1,
+    "uncheckable": 1
+  },
+  "claims": [
+    {
+      "quote": "There are 492.782 labeled sentences.",
+      "claim_type": "row_count",
+      "args": {
+        "config": "default",
+        "number_text": "492.782",
+        "split": "train"
+      },
+      "verdict": "contradicted",
+      "expected": "493..493",
+      "readings": [
+        {
+          "reading": "rows in default/train",
+          "measured": 440679,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "...this dataset with 3 class...",
+      "claim_type": "label_set",
+      "args": {
+        "config": "default",
+        "names": [
+          "positive",
+          "negative",
+          "notr"
+        ],
+        "column": "label"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "labels of label in default",
+          "measured": {
+            "count": 3,
+            "names": [
+              "Negative",
+              "Notr",
+              "Positive"
+            ]
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=default&split=train"
+      ],
+      "id": "c2"
+    },
+    {
+      "quote": "size_categories:\n- unknown",
+      "claim_type": "size_category",
+      "args": {
+        "explanation": "The size_category is unknown, which is not a measurable claim about data size."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c3"
+    }
+  ],
+  "unresolved": [],
+  "final_text": "I have successfully audited the measurable claims in the dataset card against the hosted dataset.",
+  "totals": {
+    "model_calls": 5,
+    "tool_calls": 8,
+    "http_requests": 7,
+    "http_cached": 0,
+    "wall_s": 50.87,
+    "tokens": {
+      "prompt": 11191,
+      "output": 323,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 11514
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

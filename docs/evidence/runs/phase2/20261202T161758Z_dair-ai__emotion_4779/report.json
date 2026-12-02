@@ -1,0 +1,341 @@
+{
+  "run_id": "20261202T161758Z_dair-ai__emotion_4779",
+  "dataset": "dair-ai/emotion",
+  "commit": "cab853a1dbdf4c42c2b3ef2173804746df8825fe",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Inspect dataset card for measurable claims",
+    "Get dataset structure and configs",
+    "Check each claim using check_claim or mark_uncheckable"
+  ],
+  "card": {
+    "sha256": "f5dd6066715087f723bbd9861e4cfe1c1bb65679408d6ac06a523f169d21f689",
+    "chars": 5647,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "contradicted": 4,
+    "supported": 8,
+    "ambiguous": 1
+  },
+  "claims": [
+    {
+      "quote": "size_categories:\\n- 10K<n<100K",
+      "claim_type": "size_category",
+      "args": {},
+      "verdict": "contradicted",
+      "expected": "10,000 <= n <= 100,000",
+      "readings": [
+        {
+          "reading": "total rows across all configs",
+          "measured": 436809,
+          "verdict": "contradicted"
+        },
+        {
+          "reading": "rows in the largest config",
+          "measured": 416809,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "- Size of downloaded dataset files: 16.13 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "16.13 MB",
+        "size_kind": "download"
+      },
+      "verdict": "contradicted",
+      "expected": "16.13 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (dataset)",
+          "measured": "28,175,731 bytes = 28.18 MB = 26.87 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "- Size of the generated dataset: 47.62 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "generated",
+        "number_text": "47.62 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "47.62 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "44,979,620 bytes = 44.98 MB = 42.90 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "- Total amount of disk used: 63.75 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "total",
+        "number_text": "63.75 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "63.75 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (dataset)",
+          "measured": "73,155,351 bytes = 73.16 MB = 69.77 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "- `text`: a `string` feature.",
+      "claim_type": "columns",
+      "args": {
+        "column": "text",
+        "names": [
+          "text",
+          "label"
+        ],
+        "config": "split"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of split",
+          "measured": [
+            "label",
+            "text"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "- `label`: a classification label, with possible values including `sadness` (0), `joy` (1), `love` (2), `anger` (3), `fear` (4), `surprise` (5).",
+      "claim_type": "columns",
+      "args": {
+        "config": "split",
+        "names": [
+          "text",
+          "label"
+        ],
+        "column": "label"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of split",
+          "measured": [
+            "label",
+            "text"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c6"
+    },
+    {
+      "quote": "- `label`: a classification label, with possible values including `sadness` (0), `joy` (1), `love` (2), `anger` (3), `fear` (4), `surprise` (5).",
+      "claim_type": "label_set",
+      "args": {
+        "names": [
+          "sadness",
+          "joy",
+          "love",
+          "anger",
+          "fear",
+          "surprise"
+        ],
+        "config": "split",
+        "column": "label"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "labels of label in split",
+          "measured": {
+            "count": 6,
+            "names": [
+              "sadness",
+              "joy",
+              "love",
+              "anger",
+              "fear",
+              "surprise"
+            ]
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c7"
+    },
+    {
+      "quote": "- split: with a total of 20_000 examples split into train, validation and split",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "number_text": "20_000",
+        "config": "split"
+      },
+      "verdict": "ambiguous",
+      "expected": "exactly 20,000",
+      "readings": [
+        {
+          "reading": "rows in split/train",
+          "measured": 16000,
+          "verdict": "contradicted"
+        }
+      ],
+      "second_look": {
+        "matches": [
+          "rows in config split"
+        ],
+        "note": "the scope checked contradicts the claim, but the same number appears elsewhere in the data; the claim may refer to that"
+      },
+      "measured_from": [
+        "/statistics?config=split&split=test",
+        "/statistics?config=split&split=train",
+        "/statistics?config=split&split=validation",
+        "/statistics?config=unsplit&split=train"
+      ],
+      "id": "c8"
+    },
+    {
+      "quote": "- unsplit: with a total of 416_809 examples in a single train split",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "number_text": "416_809",
+        "config": "unsplit"
+      },
+      "verdict": "supported",
+      "expected": "exactly 416,809",
+      "readings": [
+        {
+          "reading": "rows in unsplit/train",
+          "measured": 416809,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c9"
+    },
+    {
+      "quote": "| split   |  16000 |       2000 | 2000 |",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "16000",
+        "split": "train",
+        "config": "split"
+      },
+      "verdict": "supported",
+      "expected": "exactly 16,000",
+      "readings": [
+        {
+          "reading": "rows in split/train",
+          "measured": 16000,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c10"
+    },
+    {
+      "quote": "| split   |  16000 |       2000 | 2000 |",
+      "claim_type": "row_count",
+      "args": {
+        "config": "split",
+        "split": "validation",
+        "number_text": "2000"
+      },
+      "verdict": "supported",
+      "expected": "exactly 2,000",
+      "readings": [
+        {
+          "reading": "rows in split/validation",
+          "measured": 2000,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c11"
+    },
+    {
+      "quote": "| split   |  16000 |       2000 | 2000 |",
+      "claim_type": "row_count",
+      "args": {
+        "config": "split",
+        "number_text": "2000",
+        "split": "test"
+      },
+      "verdict": "supported",
+      "expected": "exactly 2,000",
+      "readings": [
+        {
+          "reading": "rows in split/test",
+          "measured": 2000,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c12"
+    },
+    {
+      "quote": "| unsplit | 416809 |        n/a |  n/a |",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "config": "unsplit",
+        "number_text": "416809"
+      },
+      "verdict": "supported",
+      "expected": "exactly 416,809",
+      "readings": [
+        {
+          "reading": "rows in unsplit/train",
+          "measured": 416809,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c13"
+    }
+  ],
+  "unresolved": [],
+  "final_text": "All measurable claims in the dataset card were checked, with most claims regarding columns, label sets, and split row counts supported by the dataset structure, while the size category, downloaded file size, generated size, total disk used, and total examples summary claim were contradicted.",
+  "totals": {
+    "model_calls": 3,
+    "tool_calls": 16,
+    "http_requests": 10,
+    "http_cached": 0,
+    "wall_s": 33.12,
+    "tokens": {
+      "prompt": 10367,
+      "output": 1034,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 11401
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

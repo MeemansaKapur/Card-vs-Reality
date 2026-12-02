@@ -1,0 +1,41 @@
+{
+  "run_id": "20261202T160233Z_pythainlp__wisesight_sentiment_2fde",
+  "dataset": "pythainlp/wisesight_sentiment",
+  "commit": "85a79ed833429457227182c9f61a83e9127dfa2e",
+  "model": "gemini-3.5-flash-lite",
+  "status": "crashed",
+  "stale": false,
+  "plan": [
+    "Get dataset card and structure",
+    "Check split names and row counts mentioned in the card",
+    "Check column names mentioned in the card",
+    "Check label set or size category if mentioned"
+  ],
+  "card": {
+    "sha256": "299d6b3a2835655d60a1d845f71d256d0edb1d5619d07b9a07b489773bcc3cbc",
+    "chars": 9916,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {},
+  "claims": [],
+  "final_text": "",
+  "totals": {
+    "model_calls": 1,
+    "tool_calls": 3,
+    "http_requests": 5,
+    "http_cached": 0,
+    "wall_s": 122.53,
+    "tokens": {
+      "prompt": 1327,
+      "output": 74,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 1401
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

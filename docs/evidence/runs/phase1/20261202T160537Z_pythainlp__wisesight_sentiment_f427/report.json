@@ -1,0 +1,600 @@
+{
+  "run_id": "20261202T160537Z_pythainlp__wisesight_sentiment_f427",
+  "dataset": "pythainlp/wisesight_sentiment",
+  "commit": "85a79ed833429457227182c9f61a83e9127dfa2e",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Retrieve dataset card and structure",
+    "Check row counts, split names, columns, and size category from the card"
+  ],
+  "card": {
+    "sha256": "299d6b3a2835655d60a1d845f71d256d0edb1d5619d07b9a07b489773bcc3cbc",
+    "chars": 9916,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "supported": 18,
+    "contradicted": 3
+  },
+  "claims": [
+    {
+      "quote": "size_categories:\n- 10K<n<100K",
+      "claim_type": "size_category",
+      "args": {
+        "number_text": "10K<n<100K"
+      },
+      "verdict": "supported",
+      "expected": "10,000 <= n <= 100,000",
+      "readings": [
+        {
+          "reading": "total rows across all configs",
+          "measured": 26703,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "- Size: 26,737 messages",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "category": "wisesight_sentiment",
+        "number_text": "26,737"
+      },
+      "verdict": "contradicted",
+      "expected": "exactly 26,737",
+      "readings": [
+        {
+          "reading": "rows in wisesight_sentiment/train",
+          "measured": 21628,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "| # samples | 21628 | 2404  | 2671  |",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "21628",
+        "split": "train",
+        "category": "wisesight_sentiment"
+      },
+      "verdict": "supported",
+      "expected": "exactly 21,628",
+      "readings": [
+        {
+          "reading": "rows in wisesight_sentiment/train",
+          "measured": 21628,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "| # samples | 21628 | 2404  | 2671  |",
+      "claim_type": "row_count",
+      "args": {
+        "split": "validation",
+        "category": "wisesight_sentiment",
+        "number_text": "2404"
+      },
+      "verdict": "supported",
+      "expected": "exactly 2,404",
+      "readings": [
+        {
+          "reading": "rows in wisesight_sentiment/validation",
+          "measured": 2404,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "| # samples | 21628 | 2404  | 2671  |",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "2671",
+        "category": "wisesight_sentiment",
+        "split": "test"
+      },
+      "verdict": "supported",
+      "expected": "exactly 2,671",
+      "readings": [
+        {
+          "reading": "rows in wisesight_sentiment/test",
+          "measured": 2671,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "| # neu     | 11795 | 1291  | 1453  |",
+      "claim_type": "label_counts",
+      "args": {
+        "category": "wisesight_sentiment",
+        "class_name": "neu",
+        "column": "category",
+        "split": "train",
+        "number_text": "11795"
+      },
+      "verdict": "supported",
+      "expected": "exactly 11,795",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split train",
+          "measured": {
+            "pos": 3866,
+            "neu": 11795,
+            "neg": 5491,
+            "q": 476
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=train"
+      ],
+      "id": "c6"
+    },
+    {
+      "quote": "| # neu     | 11795 | 1291  | 1453  |",
+      "claim_type": "label_counts",
+      "args": {
+        "category": "wisesight_sentiment",
+        "number_text": "1291",
+        "split": "validation",
+        "class_name": "neu",
+        "column": "category"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,291",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split validation",
+          "measured": {
+            "pos": 434,
+            "neu": 1291,
+            "neg": 637,
+            "q": 42
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=validation"
+      ],
+      "id": "c7"
+    },
+    {
+      "quote": "| # neu     | 11795 | 1291  | 1453  |",
+      "claim_type": "label_counts",
+      "args": {
+        "split": "test",
+        "class_name": "neu",
+        "column": "category",
+        "category": "wisesight_sentiment",
+        "number_text": "1453"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,453",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split test",
+          "measured": {
+            "pos": 478,
+            "neu": 1453,
+            "neg": 683,
+            "q": 57
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=test"
+      ],
+      "id": "c8"
+    },
+    {
+      "quote": "| # neg     | 5491  | 637   | 683   |",
+      "claim_type": "label_counts",
+      "args": {
+        "class_name": "neg",
+        "column": "category",
+        "category": "wisesight_sentiment",
+        "number_text": "5491",
+        "split": "train"
+      },
+      "verdict": "supported",
+      "expected": "exactly 5,491",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split train",
+          "measured": {
+            "pos": 3866,
+            "neu": 11795,
+            "neg": 5491,
+            "q": 476
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=train"
+      ],
+      "id": "c9"
+    },
+    {
+      "quote": "| # neg     | 5491  | 637   | 683   |",
+      "claim_type": "label_counts",
+      "args": {
+        "split": "validation",
+        "number_text": "637",
+        "class_name": "neg",
+        "column": "category",
+        "category": "wisesight_sentiment"
+      },
+      "verdict": "supported",
+      "expected": "exactly 637",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split validation",
+          "measured": {
+            "pos": 434,
+            "neu": 1291,
+            "neg": 637,
+            "q": 42
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=validation"
+      ],
+      "id": "c10"
+    },
+    {
+      "quote": "| # neg     | 5491  | 637   | 683   |",
+      "claim_type": "label_counts",
+      "args": {
+        "number_text": "683",
+        "column": "category",
+        "class_name": "neg",
+        "category": "wisesight_sentiment",
+        "split": "test"
+      },
+      "verdict": "supported",
+      "expected": "exactly 683",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split test",
+          "measured": {
+            "pos": 478,
+            "neu": 1453,
+            "neg": 683,
+            "q": 57
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=test"
+      ],
+      "id": "c11"
+    },
+    {
+      "quote": "| # pos     | 3866  | 434   | 478   |",
+      "claim_type": "label_counts",
+      "args": {
+        "number_text": "3866",
+        "column": "category",
+        "category": "wisesight_sentiment",
+        "class_name": "pos",
+        "split": "train"
+      },
+      "verdict": "supported",
+      "expected": "exactly 3,866",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split train",
+          "measured": {
+            "pos": 3866,
+            "neu": 11795,
+            "neg": 5491,
+            "q": 476
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=train"
+      ],
+      "id": "c12"
+    },
+    {
+      "quote": "| # pos     | 3866  | 434   | 478   |",
+      "claim_type": "label_counts",
+      "args": {
+        "number_text": "434",
+        "split": "validation",
+        "column": "category",
+        "class_name": "pos",
+        "category": "wisesight_sentiment"
+      },
+      "verdict": "supported",
+      "expected": "exactly 434",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split validation",
+          "measured": {
+            "pos": 434,
+            "neu": 1291,
+            "neg": 637,
+            "q": 42
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=validation"
+      ],
+      "id": "c13"
+    },
+    {
+      "quote": "| # pos     | 3866  | 434   | 478   |",
+      "claim_type": "label_counts",
+      "args": {
+        "class_name": "pos",
+        "category": "wisesight_sentiment",
+        "split": "test",
+        "column": "category",
+        "number_text": "478"
+      },
+      "verdict": "supported",
+      "expected": "exactly 478",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split test",
+          "measured": {
+            "pos": 478,
+            "neu": 1453,
+            "neg": 683,
+            "q": 57
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=test"
+      ],
+      "id": "c14"
+    },
+    {
+      "quote": "| # q       | 476   | 42    | 57    |",
+      "claim_type": "label_counts",
+      "args": {
+        "column": "category",
+        "number_text": "476",
+        "split": "train",
+        "category": "wisesight_sentiment",
+        "class_name": "q"
+      },
+      "verdict": "supported",
+      "expected": "exactly 476",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split train",
+          "measured": {
+            "pos": 3866,
+            "neu": 11795,
+            "neg": 5491,
+            "q": 476
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=train"
+      ],
+      "id": "c15"
+    },
+    {
+      "quote": "| # q       | 476   | 42    | 57    |",
+      "claim_type": "label_counts",
+      "args": {
+        "split": "validation",
+        "group_by": "category",
+        "number_text": "42",
+        "category": "wisesight_sentiment"
+      },
+      "verdict": "contradicted",
+      "expected": "exactly 42",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split validation",
+          "measured": {
+            "pos": 434,
+            "neu": 1291,
+            "neg": 637,
+            "q": 42
+          },
+          "verdict": "contradicted",
+          "failing_classes": {
+            "pos": 434,
+            "neu": 1291,
+            "neg": 637
+          }
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=validation"
+      ],
+      "id": "c16"
+    },
+    {
+      "quote": "| # q       | 476   | 42    | 57    |",
+      "claim_type": "label_counts",
+      "args": {
+        "split": "test",
+        "category": "wisesight_sentiment",
+        "number_text": "57",
+        "column": "category",
+        "class_name": "q"
+      },
+      "verdict": "supported",
+      "expected": "exactly 57",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split test",
+          "measured": {
+            "pos": 478,
+            "neu": 1453,
+            "neg": 683,
+            "q": 57
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=test"
+      ],
+      "id": "c17"
+    },
+    {
+      "quote": "{'category': 'pos', 'texts': 'น่าสนนน'}",
+      "claim_type": "columns",
+      "args": {
+        "category": "wisesight_sentiment",
+        "names": [
+          "category",
+          "texts"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of wisesight_sentiment",
+          "measured": [
+            "category",
+            "texts"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c18"
+    },
+    {
+      "quote": "|           | train | valid | test  |",
+      "claim_type": "split_names",
+      "args": {
+        "names": [
+          "train",
+          "valid",
+          "test"
+        ],
+        "category": "wisesight_sentiment"
+      },
+      "verdict": "contradicted",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test",
+            "train",
+            "validation"
+          ],
+          "verdict": "contradicted",
+          "missing": [
+            "valid"
+          ]
+        }
+      ],
+      "measured_from": [],
+      "id": "c19"
+    },
+    {
+      "quote": "|           | train | valid | test  |",
+      "claim_type": "split_names",
+      "args": {
+        "names": [
+          "train",
+          "validation",
+          "test"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test",
+            "train",
+            "validation"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c20"
+    },
+    {
+      "quote": "| # q       | 476   | 42    | 57    |",
+      "claim_type": "label_counts",
+      "args": {
+        "split": "validation",
+        "class_name": "q",
+        "number_text": "42",
+        "category": "wisesight_sentiment",
+        "column": "category"
+      },
+      "verdict": "supported",
+      "expected": "exactly 42",
+      "readings": [
+        {
+          "reading": "per-class counts of category in wisesight_sentiment, split validation",
+          "measured": {
+            "pos": 434,
+            "neu": 1291,
+            "neg": 637,
+            "q": 42
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [
+        "/statistics?config=wisesight_sentiment&split=validation"
+      ],
+      "id": "c21"
+    }
+  ],
+  "final_text": "The dataset card correctly reports most split names, column names, size category, and label counts, but contains inaccuracies in the total message count and uses the colloquial split name \"valid\" instead of the formal dataset split name \"validation\".",
+  "totals": {
+    "model_calls": 10,
+    "tool_calls": 31,
+    "http_requests": 19,
+    "http_cached": 10,
+    "wall_s": 63.7,
+    "tokens": {
+      "prompt": 78981,
+      "output": 2407,
+      "thoughts": 0,
+      "cached": 45683,
+      "total": 81388
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

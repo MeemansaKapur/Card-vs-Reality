@@ -1,0 +1,228 @@
+{
+  "run_id": "20261202T155633Z_fancyzhx__ag_news_8114",
+  "dataset": "fancyzhx/ag_news",
+  "commit": "eb185aade064a813bc0b7f42de02595523103ca4",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get dataset card and structure",
+    "Check row count claims",
+    "Check split names claims",
+    "Check size category claim"
+  ],
+  "card": {
+    "sha256": "2b03d0f24dc4c6300541baf09d2f3e3dc376cc93c9d2879e1c6ae82f5f4c76f2",
+    "chars": 6483,
+    "redactions": 1,
+    "truncated": false
+  },
+  "summary": {
+    "contradicted": 2,
+    "supported": 6
+  },
+  "claims": [
+    {
+      "quote": "- **Size of downloaded dataset files:** 31.33 MB",
+      "claim_type": "file_size",
+      "args": {
+        "column": "default",
+        "size_kind": "download",
+        "config": "default",
+        "number_text": "31.33 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "31.33 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (config default)",
+          "measured": "19,820,267 bytes = 19.82 MB = 18.90 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 31.70 MB",
+      "claim_type": "file_size",
+      "args": {
+        "column": "default",
+        "size_kind": "generated",
+        "number_text": "31.70 MB",
+        "config": "default"
+      },
+      "verdict": "supported",
+      "expected": "31.70 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (config default)",
+          "measured": "30,950,186 bytes = 30.95 MB = 29.52 MiB",
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "- **Total amount of disk used:** 63.02 MB",
+      "claim_type": "file_size",
+      "args": {
+        "config": "default",
+        "number_text": "63.02 MB",
+        "column": "default",
+        "size_kind": "total"
+      },
+      "verdict": "contradicted",
+      "expected": "63.02 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (config default)",
+          "measured": "50,770,453 bytes = 50.77 MB = 48.42 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "- `text`: a `string` feature.\n- `label`: a classification label, with possible values including `World` (0), `Sports` (1), `Business` (2), `Sci/Tech` (3).",
+      "claim_type": "columns",
+      "args": {
+        "config": "default",
+        "names": [
+          "label",
+          "text"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of default",
+          "measured": [
+            "label",
+            "text"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "- `label`: a classification label, with possible values including `World` (0), `Sports` (1), `Business` (2), `Sci/Tech` (3).",
+      "claim_type": "label_set",
+      "args": {
+        "column": "label",
+        "config": "default",
+        "names": [
+          "World",
+          "Sports",
+          "Business",
+          "Sci/Tech"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "labels of label in default",
+          "measured": {
+            "count": 4,
+            "names": [
+              "World",
+              "Sports",
+              "Business",
+              "Sci/Tech"
+            ]
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "| name  |train |test|\n|-------|-----:|---:|\n|default|120000|7600|",
+      "claim_type": "split_names",
+      "args": {
+        "config": "default",
+        "names": [
+          "train",
+          "test"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test",
+            "train"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c6"
+    },
+    {
+      "quote": "| name  |train |test|\n|-------|-----:|---:|\n|default|120000|7600|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "config": "default",
+        "number_text": "120000"
+      },
+      "verdict": "supported",
+      "expected": "exactly 120,000",
+      "readings": [
+        {
+          "reading": "rows in default/train",
+          "measured": 120000,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c7"
+    },
+    {
+      "quote": "| name  |train |test|\n|-------|-----:|---:|\n|default|120000|7600|",
+      "claim_type": "row_count",
+      "args": {
+        "config": "default",
+        "split": "test",
+        "number_text": "7600"
+      },
+      "verdict": "supported",
+      "expected": "exactly 7,600",
+      "readings": [
+        {
+          "reading": "rows in default/test",
+          "measured": 7600,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c8"
+    }
+  ],
+  "final_text": "Every measurable claim in the dataset card was checked, with split row counts, columns, label sets, and generated size supported, while file sizes and download/total size claims were contradicted by the measured data.",
+  "totals": {
+    "model_calls": 4,
+    "tool_calls": 14,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 48.19,
+    "tokens": {
+      "prompt": 14959,
+      "output": 912,
+      "thoughts": 0,
+      "cached": 1982,
+      "total": 15871
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

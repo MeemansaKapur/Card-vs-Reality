@@ -1,0 +1,166 @@
+{
+  "run_id": "20261202T161310Z_PolyAI__minds14_36b2",
+  "dataset": "PolyAI/minds14",
+  "commit": "40ce77cb32a384e4d50a568e1ec39ac804019d33",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get dataset card and structure",
+    "Check all measurable claims across configs, splits, and columns",
+    "Mark uncheckable claims if any"
+  ],
+  "card": {
+    "sha256": "4de52fb2b11ff9dd46da89ca9909c5a7a50c4b1626a50a0d456c4f765e25bbbe",
+    "chars": 4242,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "supported": 2,
+    "ambiguous": 1,
+    "contradicted": 1
+  },
+  "claims": [
+    {
+      "quote": "Every config only has the `\"train\"` split",
+      "claim_type": "split_names",
+      "args": {
+        "names": [
+          "train"
+        ],
+        "config": "fr-FR",
+        "split": "train"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "train"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "- path (str): Path to the audio file\n- audio (dict): Audio object including loaded audio array, sampling rate and path ot audio\n- transcription (str): Transcription of the audio file\n- english_transcription (str): English transcription of the audio file\n- intent_class (int): Class id of intent\n- lang_id (int): Id of language",
+      "claim_type": "columns",
+      "args": {
+        "names": [
+          "path",
+          "audio",
+          "transcription",
+          "english_transcription",
+          "intent_class",
+          "lang_id"
+        ],
+        "column": "path",
+        "config": "fr-FR"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of fr-FR",
+          "measured": [
+            "audio",
+            "english_transcription",
+            "intent_class",
+            "lang_id",
+            "path",
+            "transcription"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "Every config only has the `\"train\"` split containing of *ca.* 600 examples.",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "ca. 600 examples",
+        "split": "train"
+      },
+      "verdict": "ambiguous",
+      "expected": "540..660",
+      "readings": [
+        {
+          "reading": "rows in all/train",
+          "measured": 8168,
+          "verdict": "contradicted"
+        },
+        {
+          "reading": "rows in cs-CZ/train",
+          "measured": 574,
+          "verdict": "supported"
+        },
+        {
+          "reading": "rows in de-DE/train",
+          "measured": 611,
+          "verdict": "supported"
+        },
+        {
+          "reading": "rows in en-AU/train",
+          "measured": 654,
+          "verdict": "supported"
+        },
+        {
+          "reading": "rows in en-GB/train",
+          "measured": 592,
+          "verdict": "supported"
+        },
+        {
+          "reading": "rows in en-US/train",
+          "measured": 563,
+          "verdict": "supported"
+        }
+      ],
+      "readings_not_shown": 9,
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "...split containing of *ca.* 600 examples.",
+      "claim_type": "row_count",
+      "args": {
+        "config": "fr-FR",
+        "split": "train",
+        "number_text": "ca. 600 examples"
+      },
+      "verdict": "contradicted",
+      "expected": "540..660",
+      "readings": [
+        {
+          "reading": "rows in fr-FR/train",
+          "measured": 539,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    }
+  ],
+  "final_text": "All measurable claims in the dataset card were checked and are supported by the dataset, except for the approximate row count claim for `fr-FR` (`ca. 600 examples`), which is contradicted as the split contains 539 examples.",
+  "totals": {
+    "model_calls": 4,
+    "tool_calls": 8,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 21.2,
+    "tokens": {
+      "prompt": 17389,
+      "output": 498,
+      "thoughts": 0,
+      "cached": 4010,
+      "total": 17887
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

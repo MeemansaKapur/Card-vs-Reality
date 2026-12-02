@@ -1,0 +1,265 @@
+{
+  "run_id": "20261202T155552Z_ylecun__mnist_c6bb",
+  "dataset": "ylecun/mnist",
+  "commit": "77f3279092a1c1579b2250db8eafed0ad422088c",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get dataset card and structure",
+    "Check split names and row counts in the card",
+    "Check columns in the card"
+  ],
+  "card": {
+    "sha256": "5bd3ca036ebf9004b2f9c35f76007bfa6a96cad0063c90c6da2368e91cf7b222",
+    "chars": 6130,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "uncheckable": 16
+  },
+  "claims": [
+    {
+      "quote": "The MNIST dataset consists of 70,000 28x28 black-and-white images of handwritten digits extracted from two NIST databases.",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "config": "default",
+        "number_text": "70,000"
+      },
+      "verdict": "uncheckable",
+      "reason": "no_viewer",
+      "readings": [],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "There are 60,000 images in the training dataset and 10,000 images in the validation dataset",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "60,000",
+        "config": "default",
+        "split": "train"
+      },
+      "verdict": "uncheckable",
+      "reason": "no_viewer",
+      "readings": [],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "There are 60,000 images in the training dataset and 10,000 images in the validation dataset",
+      "claim_type": "row_count",
+      "args": {
+        "split": "test",
+        "config": "default",
+        "number_text": "10,000"
+      },
+      "verdict": "uncheckable",
+      "reason": "no_viewer",
+      "readings": [],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "one class per digit so a total of 10 classes",
+      "claim_type": "label_set",
+      "args": {
+        "names": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "column": "label",
+        "config": "default"
+      },
+      "verdict": "uncheckable",
+      "reason": "no_viewer",
+      "readings": [],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "with 7,000 images (6,000 train images and 1,000 test images) per class.",
+      "claim_type": "label_counts",
+      "args": {
+        "class_name": "0",
+        "config": "default",
+        "column": "label",
+        "number_text": "7,000"
+      },
+      "verdict": "uncheckable",
+      "reason": "no_viewer",
+      "readings": [],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "- `image`: A `PIL.Image.Image` object containing the 28x28 image.",
+      "claim_type": "columns",
+      "args": {
+        "columns": [
+          "image",
+          "label"
+        ],
+        "config": "default"
+      },
+      "verdict": "uncheckable",
+      "reason": "no_viewer",
+      "readings": [],
+      "measured_from": [],
+      "id": "c6"
+    },
+    {
+      "quote": "The training set contains 60,000 images and the test set 10,000 images.",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "config": "default",
+        "number_text": "60,000"
+      },
+      "verdict": "uncheckable",
+      "reason": "no_viewer",
+      "readings": [],
+      "measured_from": [],
+      "id": "c7"
+    },
+    {
+      "quote": "The training set contains 60,000 images and the test set 10,000 images.",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "10,000",
+        "config": "default",
+        "split": "test"
+      },
+      "verdict": "uncheckable",
+      "reason": "no_viewer",
+      "readings": [],
+      "measured_from": [],
+      "id": "c8"
+    },
+    {
+      "quote": "10K<n<100K",
+      "claim_type": "size_category",
+      "args": {
+        "category": "10K<n<100K"
+      },
+      "verdict": "uncheckable",
+      "reason": "no_viewer",
+      "readings": [],
+      "measured_from": [],
+      "id": "c9"
+    },
+    {
+      "quote": "10K<n<100K",
+      "claim_type": "size_category",
+      "args": {
+        "explanation": "The dataset viewer is not available for this dataset to verify the row count and corresponding size_category."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c10"
+    },
+    {
+      "quote": "The MNIST dataset consists of 70,000 28x28 black-and-white images of handwritten digits extracted from two NIST databases.",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "The dataset viewer is not available to measure row counts."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c11"
+    },
+    {
+      "quote": "There are 60,000 images in the training dataset and 10,000 images in the validation dataset",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "The dataset viewer is not available to measure row counts."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c12"
+    },
+    {
+      "quote": "The training set contains 60,000 images and the test set 10,000 images.",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "The dataset viewer is not available to measure row counts."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c13"
+    },
+    {
+      "quote": "one class per digit so a total of 10 classes",
+      "claim_type": "label_set",
+      "args": {
+        "explanation": "The dataset viewer is not available to inspect label sets."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c14"
+    },
+    {
+      "quote": "with 7,000 images (6,000 train images and 1,000 test images) per class.",
+      "claim_type": "label_counts",
+      "args": {
+        "explanation": "The dataset viewer is not available to count class instances."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c15"
+    },
+    {
+      "quote": "- `image`: A `PIL.Image.Image` object containing the 28x28 image.",
+      "claim_type": "columns",
+      "args": {
+        "explanation": "The dataset structure and columns cannot be programmatically verified because the dataset viewer is unavailable."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c16"
+    }
+  ],
+  "final_text": "All measurable claims in the dataset card were marked uncheckable because the dataset viewer and structure statistics are unavailable for this dataset.",
+  "totals": {
+    "model_calls": 5,
+    "tool_calls": 20,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 59.18,
+    "tokens": {
+      "prompt": 18391,
+      "output": 1339,
+      "thoughts": 0,
+      "cached": 3938,
+      "total": 19730
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

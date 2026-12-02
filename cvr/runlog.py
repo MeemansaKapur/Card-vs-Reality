@@ -109,6 +109,8 @@ def render(run_dir: Path) -> str:
             lines.append(f"{t}  VERDICT {c['id']} {c['verdict'].upper()}{reason}  [{c['claim_type']}]  \"{_short(c['quote'], 90)}\"")
             for r in c.get("readings", [])[:3]:
                 lines.append(f"            {r['reading']}: {_short(r['measured'], 110)} -> {r['verdict']}")
+            if c.get("second_look"):
+                lines.append(f"            second look: same value found in {_short(', '.join(c['second_look']['matches']), 120)}")
         elif kind == "reminder":
             lines.append(f"{t}  REMIND  {len(e['unresolved'])} failed claim checks sent back to the model before it may finish")
         elif kind == "unresolved":

@@ -1,0 +1,38 @@
+{
+  "run_id": "20261202T160359Z_Recognai__sentiment-banking_4caf",
+  "dataset": "Recognai/sentiment-banking",
+  "commit": "55b2b1b9640097230866b3c21a0cd9b7d4ba0c6c",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get card and structure of Recognai/sentiment-banking",
+    "Identify all measurable claims in the dataset card",
+    "Check row counts, split names, columns, and other measurable claims",
+    "Conclude the audit"
+  ],
+  "card": {
+    "unavailable": "no_readme"
+  },
+  "summary": {},
+  "claims": [],
+  "final_text": "The dataset card does not exist (no README file).",
+  "totals": {
+    "model_calls": 2,
+    "tool_calls": 3,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 10.51,
+    "tokens": {
+      "prompt": 2963,
+      "output": 91,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 3054
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

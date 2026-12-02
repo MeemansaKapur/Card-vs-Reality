@@ -1,0 +1,777 @@
+{
+  "run_id": "20261202T161832Z_nyu-mll__glue_0a25",
+  "dataset": "nyu-mll/glue",
+  "commit": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Fetch card and structure",
+    "Identify measurable claims for configs, splits, columns, and sizes",
+    "Check each claim using check_claim or mark_uncheckable",
+    "Summarise results"
+  ],
+  "card": {
+    "sha256": "c962eebfcfd8464e2878caf2bb2e4dcad1f8a58e36b54f8ed8fd17331a3deff3",
+    "chars": 21523,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "contradicted": 22,
+    "supported": 15
+  },
+  "claims": [
+    {
+      "quote": "size_categories:\n- 10K<n<100K",
+      "claim_type": "size_category",
+      "args": {},
+      "verdict": "contradicted",
+      "expected": "10,000 <= n <= 100,000",
+      "readings": [
+        {
+          "reading": "total rows across all configs",
+          "measured": 1485043,
+          "verdict": "contradicted"
+        },
+        {
+          "reading": "rows in the largest config",
+          "measured": 795241,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "Size of downloaded dataset files: 1.00 GB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "1.00 GB",
+        "size_kind": "download"
+      },
+      "verdict": "contradicted",
+      "expected": "1.00 GB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (dataset)",
+          "measured": "162,249,633 bytes = 162.25 MB = 154.73 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "Size of the generated dataset: 240.84 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "240.84 MB",
+        "size_kind": "generated"
+      },
+      "verdict": "supported",
+      "expected": "240.84 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "Total amount of disk used: 1.24 GB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "total",
+        "number_text": "1.24 GB"
+      },
+      "verdict": "contradicted",
+      "expected": "1.24 GB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (dataset)",
+          "measured": "395,610,297 bytes = 395.61 MB = 377.28 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "|ax |1104|",
+      "claim_type": "row_count",
+      "args": {
+        "column": "ax",
+        "split": "test",
+        "number_text": "1104",
+        "config": "ax"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,104",
+      "readings": [
+        {
+          "reading": "rows in ax/test",
+          "measured": 1104,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "|cola| 8551|      1043|1063|",
+      "claim_type": "row_count",
+      "args": {
+        "config": "cola",
+        "number_text": "8551",
+        "column": "cola",
+        "split": "train"
+      },
+      "verdict": "supported",
+      "expected": "exactly 8,551",
+      "readings": [
+        {
+          "reading": "rows in cola/train",
+          "measured": 8551,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c6"
+    },
+    {
+      "quote": "|cola| 8551|      1043|1063|",
+      "claim_type": "row_count",
+      "args": {
+        "column": "cola",
+        "split": "validation",
+        "config": "cola",
+        "number_text": "1043"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,043",
+      "readings": [
+        {
+          "reading": "rows in cola/validation",
+          "measured": 1043,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c7"
+    },
+    {
+      "quote": "|cola| 8551|      1043|1063|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "test",
+        "number_text": "1063",
+        "column": "cola",
+        "config": "cola"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,063",
+      "readings": [
+        {
+          "reading": "rows in cola/test",
+          "measured": 1063,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c8"
+    },
+    {
+      "quote": "|mnli|392702|              9815|                 9832|        9796|           9847|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "392702",
+        "config": "mnli",
+        "split": "train",
+        "column": "mnli"
+      },
+      "verdict": "supported",
+      "expected": "exactly 392,702",
+      "readings": [
+        {
+          "reading": "rows in mnli/train",
+          "measured": 392702,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c9"
+    },
+    {
+      "quote": "|mnli|392702|              9815|                 9832|        9796|           9847|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "9815",
+        "config": "mnli",
+        "split": "validation_matched",
+        "column": "mnli"
+      },
+      "verdict": "supported",
+      "expected": "exactly 9,815",
+      "readings": [
+        {
+          "reading": "rows in mnli/validation_matched",
+          "measured": 9815,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c10"
+    },
+    {
+      "quote": "|mnli|392702|              9815|                 9832|        9796|           9847|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "9832",
+        "column": "mnli",
+        "split": "validation_mismatched",
+        "config": "mnli"
+      },
+      "verdict": "supported",
+      "expected": "exactly 9,832",
+      "readings": [
+        {
+          "reading": "rows in mnli/validation_mismatched",
+          "measured": 9832,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c11"
+    },
+    {
+      "quote": "|mnli|392702|              9815|                 9832|        9796|           9847|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "test_matched",
+        "number_text": "9796",
+        "config": "mnli",
+        "column": "mnli"
+      },
+      "verdict": "supported",
+      "expected": "exactly 9,796",
+      "readings": [
+        {
+          "reading": "rows in mnli/test_matched",
+          "measured": 9796,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c12"
+    },
+    {
+      "quote": "|mnli|392702|              9815|                 9832|        9796|           9847|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "test_mismatched",
+        "column": "mnli",
+        "config": "mnli",
+        "number_text": "9847"
+      },
+      "verdict": "supported",
+      "expected": "exactly 9,847",
+      "readings": [
+        {
+          "reading": "rows in mnli/test_mismatched",
+          "measured": 9847,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c13"
+    },
+    {
+      "quote": "|            |validation|test|\n|------------|---------:|---:|\n|mnli_matched|      9815|9796|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "9815",
+        "split": "validation",
+        "config": "mnli_matched",
+        "column": "mnli_matched"
+      },
+      "verdict": "supported",
+      "expected": "exactly 9,815",
+      "readings": [
+        {
+          "reading": "rows in mnli_matched/validation",
+          "measured": 9815,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c14"
+    },
+    {
+      "quote": "|            |validation|test|\n|------------|---------:|---:|\n|mnli_matched|      9815|9796|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "test",
+        "number_text": "9796",
+        "column": "mnli_matched",
+        "config": "mnli_matched"
+      },
+      "verdict": "supported",
+      "expected": "exactly 9,796",
+      "readings": [
+        {
+          "reading": "rows in mnli_matched/test",
+          "measured": 9796,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c15"
+    },
+    {
+      "quote": "|               |validation|test|\n|---------------|---------:|---:|\n|mnli_mismatched|      9832|9847|",
+      "claim_type": "row_count",
+      "args": {
+        "column": "mnli_mismatched",
+        "split": "validation",
+        "config": "mnli_mismatched",
+        "number_text": "9832"
+      },
+      "verdict": "supported",
+      "expected": "exactly 9,832",
+      "readings": [
+        {
+          "reading": "rows in mnli_mismatched/validation",
+          "measured": 9832,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c16"
+    },
+    {
+      "quote": "|               |validation|test|\n|---------------|---------:|---:|\n|mnli_mismatched|      9832|9847|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "9847",
+        "column": "mnli_mismatched",
+        "config": "mnli_mismatched",
+        "split": "test"
+      },
+      "verdict": "supported",
+      "expected": "exactly 9,847",
+      "readings": [
+        {
+          "reading": "rows in mnli_mismatched/test",
+          "measured": 9847,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c17"
+    },
+    {
+      "quote": "- **Size of downloaded dataset files:** 0.22 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "download",
+        "number_text": "0.22 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "0.22 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (dataset)",
+          "measured": "162,249,633 bytes = 162.25 MB = 154.73 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c18"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 0.24 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "generated",
+        "number_text": "0.24 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "0.24 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c19"
+    },
+    {
+      "quote": "- **Total amount of disk used:** 0.46 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "total",
+        "number_text": "0.46 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "0.46 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (dataset)",
+          "measured": "395,610,297 bytes = 395.61 MB = 377.28 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c20"
+    },
+    {
+      "quote": "- **Size of downloaded dataset files:** 0.38 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "download",
+        "number_text": "0.38 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "0.38 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (dataset)",
+          "measured": "162,249,633 bytes = 162.25 MB = 154.73 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c21"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 0.61 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "0.61 MB",
+        "size_kind": "generated"
+      },
+      "verdict": "contradicted",
+      "expected": "0.61 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c22"
+    },
+    {
+      "quote": "- **Total amount of disk used:** 0.99 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "total",
+        "number_text": "0.99 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "0.99 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (dataset)",
+          "measured": "395,610,297 bytes = 395.61 MB = 377.28 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c23"
+    },
+    {
+      "quote": "- **Size of downloaded dataset files:** 312.78 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "312.78 MB",
+        "size_kind": "download"
+      },
+      "verdict": "contradicted",
+      "expected": "312.78 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (dataset)",
+          "measured": "162,249,633 bytes = 162.25 MB = 154.73 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c24"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 82.47 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "82.47 MB",
+        "size_kind": "generated"
+      },
+      "verdict": "contradicted",
+      "expected": "82.47 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c25"
+    },
+    {
+      "quote": "- **Total amount of disk used:** 395.26 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "395.26 MB",
+        "size_kind": "total"
+      },
+      "verdict": "supported",
+      "expected": "395.26 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (dataset)",
+          "measured": "395,610,297 bytes = 395.61 MB = 377.28 MiB",
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c26"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 3.69 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "3.69 MB",
+        "size_kind": "generated"
+      },
+      "verdict": "contradicted",
+      "expected": "3.69 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c27"
+    },
+    {
+      "quote": "- **Total amount of disk used:** 316.48 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "total",
+        "number_text": "316.48 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "316.48 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (dataset)",
+          "measured": "395,610,297 bytes = 395.61 MB = 377.28 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c28"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 3.91 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "3.91 MB",
+        "size_kind": "generated"
+      },
+      "verdict": "contradicted",
+      "expected": "3.91 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c29"
+    },
+    {
+      "quote": "- **Total amount of disk used:** 316.69 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "316.69 MB",
+        "size_kind": "total"
+      },
+      "verdict": "contradicted",
+      "expected": "316.69 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (dataset)",
+          "measured": "395,610,297 bytes = 395.61 MB = 377.28 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c30"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 1.5 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "generated",
+        "number_text": "1.5 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "1.5 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c31"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 28 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "generated",
+        "number_text": "28 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "28 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c32"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 107 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "generated",
+        "number_text": "107 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "107 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c33"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 1.9 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "generated",
+        "number_text": "1.9 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "1.9 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c34"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 4.9 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "generated",
+        "number_text": "4.9 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "4.9 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c35"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 1.2 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "1.2 MB",
+        "size_kind": "generated"
+      },
+      "verdict": "contradicted",
+      "expected": "1.2 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c36"
+    },
+    {
+      "quote": "- **Size of the generated dataset:** 0.18 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "0.18 MB",
+        "size_kind": "generated"
+      },
+      "verdict": "contradicted",
+      "expected": "0.18 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "233,360,664 bytes = 233.36 MB = 222.55 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c37"
+    }
+  ],
+  "unresolved": [],
+  "final_text": "All measurable claims in the dataset card have been checked, with split row counts and overall generated dataset size generally supported, while size categories and individual file/download size claims are largely inaccurate.",
+  "totals": {
+    "model_calls": 6,
+    "tool_calls": 40,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 66.15,
+    "tokens": {
+      "prompt": 63741,
+      "output": 2650,
+      "thoughts": 0,
+      "cached": 44127,
+      "total": 66391
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

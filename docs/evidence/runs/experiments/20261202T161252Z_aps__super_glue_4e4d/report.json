@@ -1,0 +1,1034 @@
+{
+  "run_id": "20261202T161252Z_aps__super_glue_4e4d",
+  "dataset": "aps/super_glue",
+  "commit": "3de24cf8022e94f4ee4b9d55a6f539891524d646",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Retrieve dataset card and structure",
+    "Identify measurable claims in the card",
+    "Check split names, row counts, and other claims using check_claim or mark_uncheckable"
+  ],
+  "card": {
+    "sha256": "c046a1cadd132e3f30a5a23193a1b30bfd4f41a3a7d8d24fd9918142a341b6df",
+    "chars": 7845,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "contradicted": 14,
+    "supported": 30
+  },
+  "claims": [
+    {
+      "quote": "- Size of downloaded dataset files: 58.36 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "58.36 MB",
+        "size_kind": "download"
+      },
+      "verdict": "contradicted",
+      "expected": "58.36 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (dataset)",
+          "measured": "102,519,012 bytes = 102.52 MB = 97.77 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "- Size of the generated dataset: 249.57 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "249.57 MB",
+        "size_kind": "generated"
+      },
+      "verdict": "contradicted",
+      "expected": "249.57 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "302,190,962 bytes = 302.19 MB = 288.19 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "- Total amount of disk used: 307.94 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "307.94 MB",
+        "size_kind": "total"
+      },
+      "verdict": "contradicted",
+      "expected": "307.94 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (dataset)",
+          "measured": "404,709,974 bytes = 404.71 MB = 385.96 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "- Size of downloaded dataset files: 0.03 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "download",
+        "config": "axb",
+        "number_text": "0.03 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "0.03 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (config axb)",
+          "measured": "80,924 bytes = 0.08 MB = 0.08 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "- Size of the generated dataset: 0.24 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "0.24 MB",
+        "size_kind": "generated",
+        "config": "axb"
+      },
+      "verdict": "supported",
+      "expected": "0.24 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (config axb)",
+          "measured": "243,791 bytes = 0.24 MB = 0.23 MiB",
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "- Total amount of disk used: 0.27 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "0.27 MB",
+        "config": "axb",
+        "size_kind": "total"
+      },
+      "verdict": "contradicted",
+      "expected": "0.27 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (config axb)",
+          "measured": "324,715 bytes = 0.32 MB = 0.31 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c6"
+    },
+    {
+      "quote": "- Size of downloaded dataset files: 0.01 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "download",
+        "config": "axg",
+        "number_text": "0.01 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "0.01 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (config axg)",
+          "measured": "14,284 bytes = 0.01 MB = 0.01 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c7"
+    },
+    {
+      "quote": "- Size of the generated dataset: 0.05 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "generated",
+        "config": "axg",
+        "number_text": "0.05 MB"
+      },
+      "verdict": "supported",
+      "expected": "0.05 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (config axg)",
+          "measured": "53,438 bytes = 0.05 MB = 0.05 MiB",
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c8"
+    },
+    {
+      "quote": "- Total amount of disk used: 0.06 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "total",
+        "config": "axg",
+        "number_text": "0.06 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "0.06 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (config axg)",
+          "measured": "67,722 bytes = 0.07 MB = 0.06 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c9"
+    },
+    {
+      "quote": "- Size of downloaded dataset files: 4.12 MB",
+      "claim_type": "file_size",
+      "args": {
+        "config": "boolq",
+        "size_kind": "download",
+        "number_text": "4.12 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "4.12 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (config boolq)",
+          "measured": "6,470,231 bytes = 6.47 MB = 6.17 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c10"
+    },
+    {
+      "quote": "- Size of the generated dataset: 10.40 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "generated",
+        "config": "boolq",
+        "number_text": "10.40 MB"
+      },
+      "verdict": "supported",
+      "expected": "10.40 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (config boolq)",
+          "measured": "10,345,131 bytes = 10.35 MB = 9.87 MiB",
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c11"
+    },
+    {
+      "quote": "- Total amount of disk used: 14.52 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "14.52 MB",
+        "size_kind": "total",
+        "config": "boolq"
+      },
+      "verdict": "contradicted",
+      "expected": "14.52 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (config boolq)",
+          "measured": "16,815,362 bytes = 16.82 MB = 16.04 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c12"
+    },
+    {
+      "quote": "- Size of downloaded dataset files: 0.07 MB",
+      "claim_type": "file_size",
+      "args": {
+        "config": "cb",
+        "number_text": "0.07 MB",
+        "size_kind": "download"
+      },
+      "verdict": "contradicted",
+      "expected": "0.07 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (config cb)",
+          "measured": "139,513 bytes = 0.14 MB = 0.13 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c13"
+    },
+    {
+      "quote": "- Size of the generated dataset: 0.20 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "generated",
+        "config": "cb",
+        "number_text": "0.20 MB"
+      },
+      "verdict": "supported",
+      "expected": "0.20 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (config cb)",
+          "measured": "202,535 bytes = 0.20 MB = 0.19 MiB",
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c14"
+    },
+    {
+      "quote": "- Total amount of disk used: 0.28 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "total",
+        "number_text": "0.28 MB",
+        "config": "cb"
+      },
+      "verdict": "contradicted",
+      "expected": "0.28 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (config cb)",
+          "measured": "342,048 bytes = 0.34 MB = 0.33 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c15"
+    },
+    {
+      "quote": "- Size of downloaded dataset files: 0.04 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "download",
+        "config": "copa",
+        "number_text": "0.04 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "0.04 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (config copa)",
+          "measured": "86,141 bytes = 0.09 MB = 0.08 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c16"
+    },
+    {
+      "quote": "- Size of the generated dataset: 0.13 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "0.13 MB",
+        "size_kind": "generated",
+        "config": "copa"
+      },
+      "verdict": "contradicted",
+      "expected": "0.13 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (config copa)",
+          "measured": "121,810 bytes = 0.12 MB = 0.12 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c17"
+    },
+    {
+      "quote": "- Total amount of disk used: 0.17 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "total",
+        "config": "copa",
+        "number_text": "0.17 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "0.17 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (config copa)",
+          "measured": "207,951 bytes = 0.21 MB = 0.20 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c18"
+    },
+    {
+      "quote": "#### axb\n- `sentence1`: a `string` feature.\n- `sentence2`: a `string` feature.\n- `idx`: a `int32` feature.\n- `label`: a classification label, with possible values including `entailment` (0), `not_entailment` (1).",
+      "claim_type": "columns",
+      "args": {
+        "config": "axb",
+        "column": "sentence1",
+        "names": [
+          "sentence1",
+          "sentence2",
+          "idx",
+          "label"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of axb",
+          "measured": [
+            "idx",
+            "label",
+            "sentence1",
+            "sentence2"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c19"
+    },
+    {
+      "quote": "#### axg\n- `premise`: a `string` feature.\n- `hypothesis`: a `string` feature.\n- `idx`: a `int32` feature.\n- `label`: a classification label, with possible values including `entailment` (0), `not_entailment` (1).",
+      "claim_type": "columns",
+      "args": {
+        "names": [
+          "premise",
+          "hypothesis",
+          "idx",
+          "label"
+        ],
+        "config": "axg",
+        "column": "premise"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of axg",
+          "measured": [
+            "hypothesis",
+            "idx",
+            "label",
+            "premise"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c20"
+    },
+    {
+      "quote": "#### boolq\n- `question`: a `string` feature.\n- `passage`: a `string` feature.\n- `idx`: a `int32` feature.\n- `label`: a classification label, with possible values including `False` (0), `True` (1).",
+      "claim_type": "columns",
+      "args": {
+        "column": "question",
+        "names": [
+          "question",
+          "passage",
+          "idx",
+          "label"
+        ],
+        "config": "boolq"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of boolq",
+          "measured": [
+            "idx",
+            "label",
+            "passage",
+            "question"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c21"
+    },
+    {
+      "quote": "#### cb\n- `premise`: a `string` feature.\n- `hypothesis`: a `string` feature.\n- `idx`: a `int32` feature.\n- `label`: a classification label, with possible values including `entailment` (0), `contradiction` (1), `neutral` (2).",
+      "claim_type": "columns",
+      "args": {
+        "names": [
+          "premise",
+          "hypothesis",
+          "idx",
+          "label"
+        ],
+        "config": "cb",
+        "column": "premise"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of cb",
+          "measured": [
+            "hypothesis",
+            "idx",
+            "label",
+            "premise"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c22"
+    },
+    {
+      "quote": "#### copa\n- `premise`: a `string` feature.\n- `choice1`: a `string` feature.\n- `choice2`: a `string` feature.\n- `question`: a `string` feature.\n- `idx`: a `int32` feature.\n- `label`: a classification label, with possible values including `choice1` (0), `choice2` (1).",
+      "claim_type": "columns",
+      "args": {
+        "names": [
+          "premise",
+          "choice1",
+          "choice2",
+          "question",
+          "idx",
+          "label"
+        ],
+        "config": "copa",
+        "column": "premise"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of copa",
+          "measured": [
+            "choice1",
+            "choice2",
+            "idx",
+            "label",
+            "premise",
+            "question"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c23"
+    },
+    {
+      "quote": "- `label`: a classification label, with possible values including `entailment` (0), `not_entailment` (1).",
+      "claim_type": "label_set",
+      "args": {
+        "names": [
+          "entailment",
+          "not_entailment"
+        ],
+        "config": "axb",
+        "column": "label"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "labels of label in axb",
+          "measured": {
+            "count": 2,
+            "names": [
+              "entailment",
+              "not_entailment"
+            ]
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c24"
+    },
+    {
+      "quote": "- `label`: a classification label, with possible values including `entailment` (0), `not_entailment` (1).",
+      "claim_type": "label_set",
+      "args": {
+        "names": [
+          "entailment",
+          "not_entailment"
+        ],
+        "column": "label",
+        "config": "axg"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "labels of label in axg",
+          "measured": {
+            "count": 2,
+            "names": [
+              "entailment",
+              "not_entailment"
+            ]
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c25"
+    },
+    {
+      "quote": "- `label`: a classification label, with possible values including `False` (0), `True` (1).",
+      "claim_type": "label_set",
+      "args": {
+        "column": "label",
+        "config": "boolq",
+        "names": [
+          "False",
+          "True"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "labels of label in boolq",
+          "measured": {
+            "count": 2,
+            "names": [
+              "False",
+              "True"
+            ]
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c26"
+    },
+    {
+      "quote": "- `label`: a classification label, with possible values including `entailment` (0), `contradiction` (1), `neutral` (2).",
+      "claim_type": "label_set",
+      "args": {
+        "config": "cb",
+        "column": "label",
+        "names": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "labels of label in cb",
+          "measured": {
+            "count": 3,
+            "names": [
+              "entailment",
+              "contradiction",
+              "neutral"
+            ]
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c27"
+    },
+    {
+      "quote": "- `label`: a classification label, with possible values including `choice1` (0), `choice2` (1).",
+      "claim_type": "label_set",
+      "args": {
+        "column": "label",
+        "config": "copa",
+        "names": [
+          "choice1",
+          "choice2"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "labels of label in copa",
+          "measured": {
+            "count": 2,
+            "names": [
+              "choice1",
+              "choice2"
+            ]
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c28"
+    },
+    {
+      "quote": "#### axb\n\n|   |test|\n|---|---:|\n|axb|1104|",
+      "claim_type": "split_names",
+      "args": {
+        "config": "axb",
+        "names": [
+          "test"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c29"
+    },
+    {
+      "quote": "|axb|1104|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "test",
+        "config": "axb",
+        "number_text": "1104"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,104",
+      "readings": [
+        {
+          "reading": "rows in axb/test",
+          "measured": 1104,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c30"
+    },
+    {
+      "quote": "#### axg\n\n|   |test|\n|---|---:|\n|axg| 356|",
+      "claim_type": "split_names",
+      "args": {
+        "names": [
+          "test"
+        ],
+        "config": "axg"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c31"
+    },
+    {
+      "quote": "|axg| 356|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "356",
+        "config": "axg",
+        "split": "test"
+      },
+      "verdict": "supported",
+      "expected": "exactly 356",
+      "readings": [
+        {
+          "reading": "rows in axg/test",
+          "measured": 356,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c32"
+    },
+    {
+      "quote": "#### boolq\n\n|     |train|validation|test|\n|-----|----:|---------:|---:|\n|boolq| 9427|      3270|3245|",
+      "claim_type": "split_names",
+      "args": {
+        "names": [
+          "train",
+          "validation",
+          "test"
+        ],
+        "config": "boolq"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test",
+            "train",
+            "validation"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c33"
+    },
+    {
+      "quote": "|boolq| 9427|      3270|3245|",
+      "claim_type": "row_count",
+      "args": {
+        "config": "boolq",
+        "split": "train",
+        "number_text": "9427"
+      },
+      "verdict": "supported",
+      "expected": "exactly 9,427",
+      "readings": [
+        {
+          "reading": "rows in boolq/train",
+          "measured": 9427,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c34"
+    },
+    {
+      "quote": "|boolq| 9427|      3270|3245|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "validation",
+        "number_text": "3270",
+        "config": "boolq"
+      },
+      "verdict": "supported",
+      "expected": "exactly 3,270",
+      "readings": [
+        {
+          "reading": "rows in boolq/validation",
+          "measured": 3270,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c35"
+    },
+    {
+      "quote": "|boolq| 9427|      3270|3245|",
+      "claim_type": "row_count",
+      "args": {
+        "config": "boolq",
+        "number_text": "3245",
+        "split": "test"
+      },
+      "verdict": "supported",
+      "expected": "exactly 3,245",
+      "readings": [
+        {
+          "reading": "rows in boolq/test",
+          "measured": 3245,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c36"
+    },
+    {
+      "quote": "#### cb\n\n|   |train|validation|test|\n|---|----:|---------:|---:|\n|cb |  250|        56| 250|",
+      "claim_type": "split_names",
+      "args": {
+        "config": "cb",
+        "names": [
+          "train",
+          "validation",
+          "test"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test",
+            "train",
+            "validation"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c37"
+    },
+    {
+      "quote": "|cb |  250|        56| 250|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "number_text": "250",
+        "config": "cb"
+      },
+      "verdict": "supported",
+      "expected": "exactly 250",
+      "readings": [
+        {
+          "reading": "rows in cb/train",
+          "measured": 250,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c38"
+    },
+    {
+      "quote": "|cb |  250|        56| 250|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "validation",
+        "config": "cb",
+        "number_text": "56"
+      },
+      "verdict": "supported",
+      "expected": "exactly 56",
+      "readings": [
+        {
+          "reading": "rows in cb/validation",
+          "measured": 56,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c39"
+    },
+    {
+      "quote": "|cb |  250|        56| 250|",
+      "claim_type": "row_count",
+      "args": {
+        "config": "cb",
+        "number_text": "250",
+        "split": "test"
+      },
+      "verdict": "supported",
+      "expected": "exactly 250",
+      "readings": [
+        {
+          "reading": "rows in cb/test",
+          "measured": 250,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c40"
+    },
+    {
+      "quote": "#### copa\n\n|    |train|validation|test|\n|----|----:|---------:|---:|\n|copa|  400|       100| 500|",
+      "claim_type": "split_names",
+      "args": {
+        "config": "copa",
+        "names": [
+          "train",
+          "validation",
+          "test"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test",
+            "train",
+            "validation"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c41"
+    },
+    {
+      "quote": "|copa|  400|       100| 500|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "config": "copa",
+        "number_text": "400"
+      },
+      "verdict": "supported",
+      "expected": "exactly 400",
+      "readings": [
+        {
+          "reading": "rows in copa/train",
+          "measured": 400,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c42"
+    },
+    {
+      "quote": "|copa|  400|       100| 500|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "validation",
+        "config": "copa",
+        "number_text": "100"
+      },
+      "verdict": "supported",
+      "expected": "exactly 100",
+      "readings": [
+        {
+          "reading": "rows in copa/validation",
+          "measured": 100,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c43"
+    },
+    {
+      "quote": "|copa|  400|       100| 500|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "500",
+        "split": "test",
+        "config": "copa"
+      },
+      "verdict": "supported",
+      "expected": "exactly 500",
+      "readings": [
+        {
+          "reading": "rows in copa/test",
+          "measured": 500,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c44"
+    }
+  ],
+  "final_text": "The dataset card's split names, row counts, label sets, and column definitions are fully supported by the dataset structure, whereas file sizes and size categories are contradicted by the actual dataset measurements.",
+  "totals": {
+    "model_calls": 3,
+    "tool_calls": 48,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 17.66,
+    "tokens": {
+      "prompt": 19687,
+      "output": 3465,
+      "thoughts": 0,
+      "cached": 3965,
+      "total": 23152
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

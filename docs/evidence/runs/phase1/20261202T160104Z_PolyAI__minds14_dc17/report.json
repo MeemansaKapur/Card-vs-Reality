@@ -1,0 +1,216 @@
+{
+  "run_id": "20261202T160104Z_PolyAI__minds14_dc17",
+  "dataset": "PolyAI/minds14",
+  "commit": "40ce77cb32a384e4d50a568e1ec39ac804019d33",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get dataset card and structure",
+    "Check all measurable claims across configs, splits, columns, and rows",
+    "Mark uncheckable or finish up"
+  ],
+  "card": {
+    "sha256": "4de52fb2b11ff9dd46da89ca9909c5a7a50c4b1626a50a0d456c4f765e25bbbe",
+    "chars": 4242,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "contradicted": 3,
+    "uncheckable": 3,
+    "supported": 3
+  },
+  "claims": [
+    {
+      "quote": "Size of downloaded dataset files: 471 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "471 MB",
+        "size_kind": "download"
+      },
+      "verdict": "contradicted",
+      "expected": "471 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (dataset)",
+          "measured": "1,133,253,222 bytes = 1133.25 MB = 1080.75 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "Size of the generated dataset: 300 KB",
+      "claim_type": "file_size",
+      "args": {
+        "explanation": "Disk used and generated sizes depend on local machine environments and generation caching, so they are not verifiable from dataset metadata structure."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c2"
+    },
+    {
+      "quote": "Total amount of disk used: ca. 500 MB",
+      "claim_type": "file_size",
+      "args": {
+        "explanation": "Total amount of disk used is an environment-dependent file size claim."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c3"
+    },
+    {
+      "quote": "Total amount of disk used: 471 MB",
+      "claim_type": "file_size",
+      "args": {
+        "explanation": "Total amount of disk used is an environment-dependent file size claim."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_measurable",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c4"
+    },
+    {
+      "quote": "Every config only has the `\"train\"` split",
+      "claim_type": "split_names",
+      "args": {
+        "config": "fr-FR",
+        "names": [
+          "train"
+        ],
+        "split": "train"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "train"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "Size of downloaded dataset files: 471 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "download",
+        "number_text": "471 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "471 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (dataset)",
+          "measured": "1,133,253,222 bytes = 1133.25 MB = 1080.75 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c6"
+    },
+    {
+      "quote": "Every config only has the `\"train\"` split containing of *ca.* 600 examples.",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "600",
+        "split": "train",
+        "config": "fr-FR"
+      },
+      "verdict": "contradicted",
+      "expected": "exactly 600",
+      "readings": [
+        {
+          "reading": "rows in fr-FR/train",
+          "measured": 539,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c7"
+    },
+    {
+      "quote": "Every config only has the `\"train\"` split",
+      "claim_type": "split_names",
+      "args": {
+        "names": [
+          "train"
+        ],
+        "config": "fr-FR"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "train"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c8"
+    },
+    {
+      "quote": "- **path** (str): Path to the audio file\n- **audio** (dict): Audio object including loaded audio array, sampling rate and path ot audio\n- **transcription** (str): Transcription of the audio file\n- **english_transcription** (str): English transcription of the audio file\n- **intent_class** (int): Class id of intent\n- **lang_id** (int): Id of language",
+      "claim_type": "columns",
+      "args": {
+        "names": [
+          "path",
+          "audio",
+          "transcription",
+          "english_transcription",
+          "intent_class",
+          "lang_id"
+        ],
+        "config": "fr-FR"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of fr-FR",
+          "measured": [
+            "audio",
+            "english_transcription",
+            "intent_class",
+            "lang_id",
+            "path",
+            "transcription"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c9"
+    }
+  ],
+  "final_text": "I have audited all measurable claims in the dataset card for PolyAI/minds14, verifying the size category, splits, columns, row counts, and file sizes against the actual dataset.",
+  "totals": {
+    "model_calls": 7,
+    "tool_calls": 27,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 88.61,
+    "tokens": {
+      "prompt": 41012,
+      "output": 1793,
+      "thoughts": 0,
+      "cached": 17789,
+      "total": 42805
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

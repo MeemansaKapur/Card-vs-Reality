@@ -1,0 +1,180 @@
+{
+  "run_id": "20261202T160755Z_AI-Lab-Makerere__beans_2afe",
+  "dataset": "AI-Lab-Makerere/beans",
+  "commit": "27aa014ce09b193e1a6f58112d4a66e0eddb69c5",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Inspect dataset structure and card",
+    "Identify measurable claims in card",
+    "Check row counts, split names, columns, label set, size category, and file size claims",
+    "Summarise results"
+  ],
+  "card": {
+    "sha256": "94d8e318ca08a203e7c4b2bb530a83a60eb7cf15b9e35454f409169ff6227a7a",
+    "chars": 4139,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "supported": 6
+  },
+  "claims": [
+    {
+      "quote": "|             |train|validation|test|",
+      "claim_type": "split_names",
+      "args": {
+        "names": [
+          "train",
+          "validation",
+          "test"
+        ],
+        "split": "train"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test",
+            "train",
+            "validation"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "|# of examples|1034 |133       |128 |",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "number_text": "1034"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,034",
+      "readings": [
+        {
+          "reading": "rows in default/train",
+          "measured": 1034,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "|# of examples|1034 |133       |128 |",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "133",
+        "split": "validation"
+      },
+      "verdict": "supported",
+      "expected": "exactly 133",
+      "readings": [
+        {
+          "reading": "rows in default/validation",
+          "measured": 133,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "|# of examples|1034 |133       |128 |",
+      "claim_type": "row_count",
+      "args": {
+        "split": "test",
+        "number_text": "128"
+      },
+      "verdict": "supported",
+      "expected": "exactly 128",
+      "readings": [
+        {
+          "reading": "rows in default/test",
+          "measured": 128,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "{\n  \"angular_leaf_spot\": 0,\n  \"bean_rust\": 1,\n  \"healthy\": 2,\n}",
+      "claim_type": "label_set",
+      "args": {
+        "names": [
+          "angular_leaf_spot",
+          "bean_rust",
+          "healthy"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "labels of labels in default",
+          "measured": {
+            "count": 3,
+            "names": [
+              "angular_leaf_spot",
+              "bean_rust",
+              "healthy"
+            ]
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "- `image_file_path`: a `string` filepath to an image.\n- `image`: A `PIL.Image.Image` object containing the image...\n- `labels`: an `int` classification label.",
+      "claim_type": "columns",
+      "args": {
+        "names": [
+          "image_file_path",
+          "image",
+          "labels"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of default",
+          "measured": [
+            "image",
+            "image_file_path",
+            "labels"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c6"
+    }
+  ],
+  "final_text": "All measurable claims in the dataset card were successfully verified and found to be correct.",
+  "totals": {
+    "model_calls": 4,
+    "tool_calls": 12,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 33.67,
+    "tokens": {
+      "prompt": 11919,
+      "output": 779,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 12698
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

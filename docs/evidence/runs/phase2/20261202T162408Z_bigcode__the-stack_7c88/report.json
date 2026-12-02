@@ -1,0 +1,38 @@
+{
+  "run_id": "20261202T162408Z_bigcode__the-stack_7c88",
+  "dataset": "bigcode/the-stack",
+  "commit": "153f6301d232928d7f90d09b37fceb4fadc2c950",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get dataset card and structure",
+    "Check measurable claims in the card",
+    "Mark uncheckable claims if any"
+  ],
+  "card": {
+    "unavailable": "gated"
+  },
+  "summary": {},
+  "claims": [],
+  "unresolved": [],
+  "final_text": "The dataset is gated and inaccessible, so no measurable claims can be audited.",
+  "totals": {
+    "model_calls": 2,
+    "tool_calls": 3,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 23.92,
+    "tokens": {
+      "prompt": 2776,
+      "output": 73,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 2849
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

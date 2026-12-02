@@ -1,0 +1,295 @@
+{
+  "run_id": "20261202T155651Z_cornell-movie-review-data__rotten_tomatoes_841f",
+  "dataset": "cornell-movie-review-data/rotten_tomatoes",
+  "commit": "aa13bc287fa6fcab6daf52f0dfb9994269ffea28",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get dataset card and structure",
+    "Check all measurable claims against the data"
+  ],
+  "card": {
+    "sha256": "676e55edc98fbc72e0696333d5b50880fdb3c713ad141cc2164f4c6caa4bc4f1",
+    "chars": 5933,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "contradicted": 5,
+    "supported": 7
+  },
+  "claims": [
+    {
+      "quote": "size_categories:\n- 1K<n<10K",
+      "claim_type": "size_category",
+      "args": {
+        "number_text": "1K<n<10K"
+      },
+      "verdict": "contradicted",
+      "expected": "1,000 <= n <= 10,000",
+      "readings": [
+        {
+          "reading": "total rows across all configs",
+          "measured": 10662,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "Size of downloaded dataset files: 0.49 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "download",
+        "category": "download",
+        "number_text": "0.49 MB"
+      },
+      "verdict": "contradicted",
+      "expected": "0.49 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (dataset)",
+          "measured": "881,052 bytes = 0.88 MB = 0.84 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "Size of the generated dataset: 1.34 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "1.34 MB",
+        "size_kind": "generated",
+        "category": "generated"
+      },
+      "verdict": "supported",
+      "expected": "1.34 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "1,344,051 bytes = 1.34 MB = 1.28 MiB",
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "Total amount of disk used: 1.84 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "1.84 MB",
+        "category": "total",
+        "size_kind": "total"
+      },
+      "verdict": "contradicted",
+      "expected": "1.84 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (dataset)",
+          "measured": "2,225,103 bytes = 2.23 MB = 2.12 MiB",
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "- `text`: a `string` feature.\n- `label`: a classification label, with possible values including `neg` (0), `pos` (1).",
+      "claim_type": "columns",
+      "args": {
+        "config": "default",
+        "names": [
+          "text",
+          "label"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of default",
+          "measured": [
+            "label",
+            "text"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "- `label`: a classification label, with possible values including `neg` (0), `pos` (1).",
+      "claim_type": "label_set",
+      "args": {
+        "names": [
+          "neg",
+          "pos"
+        ],
+        "config": "default",
+        "column": "label"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "labels of label in default",
+          "measured": {
+            "count": 2,
+            "names": [
+              "neg",
+              "pos"
+            ]
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c6"
+    },
+    {
+      "quote": "| name  |train|validation|test|\n|-------|----:|---------:|---:|\n|default| 8530|      1066|1066|",
+      "claim_type": "split_names",
+      "args": {
+        "config": "default",
+        "names": [
+          "train",
+          "validation",
+          "test"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test",
+            "train",
+            "validation"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c7"
+    },
+    {
+      "quote": "|default| 8530|      1066|1066|",
+      "claim_type": "row_count",
+      "args": {
+        "config": "default",
+        "number_text": "8530",
+        "split": "train"
+      },
+      "verdict": "supported",
+      "expected": "exactly 8,530",
+      "readings": [
+        {
+          "reading": "rows in default/train",
+          "measured": 8530,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c8"
+    },
+    {
+      "quote": "|default| 8530|      1066|1066|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "validation",
+        "config": "default",
+        "number_text": "1066"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,066",
+      "readings": [
+        {
+          "reading": "rows in default/validation",
+          "measured": 1066,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c9"
+    },
+    {
+      "quote": "|default| 8530|      1066|1066|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "test",
+        "number_text": "1066",
+        "config": "default"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,066",
+      "readings": [
+        {
+          "reading": "rows in default/test",
+          "measured": 1066,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c10"
+    },
+    {
+      "quote": "This is a dataset of containing 5,331 positive and 5,331 negative processed",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "5,331"
+      },
+      "verdict": "contradicted",
+      "expected": "exactly 5,331",
+      "readings": [
+        {
+          "reading": "total rows across all configs",
+          "measured": 10662,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c11"
+    },
+    {
+      "quote": "5,331 negative processed",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "5,331"
+      },
+      "verdict": "contradicted",
+      "expected": "exactly 5,331",
+      "readings": [
+        {
+          "reading": "total rows across all configs",
+          "measured": 10662,
+          "verdict": "contradicted"
+        }
+      ],
+      "measured_from": [],
+      "id": "c12"
+    }
+  ],
+  "final_text": "The dataset card contains correct claims regarding column names, label sets, split names, row counts (including split sizes), and generated dataset size, but contains inaccurate claims regarding size category, file size for downloaded files, total disk usage, and total positive/negative example counts.",
+  "totals": {
+    "model_calls": 4,
+    "tool_calls": 15,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 47.86,
+    "tokens": {
+      "prompt": 15003,
+      "output": 886,
+      "thoughts": 0,
+      "cached": 1980,
+      "total": 15889
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

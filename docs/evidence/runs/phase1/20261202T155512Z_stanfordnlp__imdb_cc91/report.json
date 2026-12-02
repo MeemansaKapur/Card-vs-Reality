@@ -1,0 +1,322 @@
+{
+  "run_id": "20261202T155512Z_stanfordnlp__imdb_cc91",
+  "dataset": "stanfordnlp/imdb",
+  "commit": "e6281661ce1c48d982bc483cf8a173c1bbeb5d31",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Fetch dataset card and structure",
+    "Check row count and split claims",
+    "Check column name claims"
+  ],
+  "card": {
+    "sha256": "3d5b94d50ad4f0768bfb94b44fc5179e8ca5cf78fd6657436d001146d6f77bc7",
+    "chars": 5699,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "supported": 13
+  },
+  "claims": [
+    {
+      "quote": "size_categories:\n- 10K<n<100K",
+      "claim_type": "size_category",
+      "args": {
+        "number_text": "10K<n<100K"
+      },
+      "verdict": "supported",
+      "expected": "10,000 <= n <= 100,000",
+      "readings": [
+        {
+          "reading": "total rows across all configs",
+          "measured": 100000,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "Size of downloaded dataset files: 84.13 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "84.13 MB",
+        "size_kind": "download"
+      },
+      "verdict": "supported",
+      "expected": "84.13 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes of the original data files (dataset)",
+          "measured": "83,446,840 bytes = 83.45 MB = 79.58 MiB",
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "Size of the generated dataset: 133.23 MB",
+      "claim_type": "file_size",
+      "args": {
+        "number_text": "133.23 MB",
+        "size_kind": "generated"
+      },
+      "verdict": "supported",
+      "expected": "133.23 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "bytes in memory, i.e. the generated dataset (dataset)",
+          "measured": "132,577,254 bytes = 132.58 MB = 126.44 MiB",
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "Total amount of disk used: 217.35 MB",
+      "claim_type": "file_size",
+      "args": {
+        "size_kind": "total",
+        "number_text": "217.35 MB"
+      },
+      "verdict": "supported",
+      "expected": "217.35 MB within 5% (MB or MiB)",
+      "readings": [
+        {
+          "reading": "original files + memory, i.e. total disk used (dataset)",
+          "measured": "216,024,094 bytes = 216.02 MB = 206.02 MiB",
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "We provide a set of 25,000 highly polar movie reviews for training, and 25,000 for testing.",
+      "claim_type": "row_count",
+      "args": {
+        "config": "plain_text",
+        "number_text": "25,000",
+        "split": "train"
+      },
+      "verdict": "supported",
+      "expected": "exactly 25,000",
+      "readings": [
+        {
+          "reading": "rows in plain_text/train",
+          "measured": 25000,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "We provide a set of 25,000 highly polar movie reviews for training, and 25,000 for testing.",
+      "claim_type": "row_count",
+      "args": {
+        "split": "test",
+        "number_text": "25,000",
+        "config": "plain_text"
+      },
+      "verdict": "supported",
+      "expected": "exactly 25,000",
+      "readings": [
+        {
+          "reading": "rows in plain_text/test",
+          "measured": 25000,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c6"
+    },
+    {
+      "quote": "- `text`: a `string` feature.\n- `label`: a classification label, with possible values including `neg` (0), `pos` (1).",
+      "claim_type": "columns",
+      "args": {
+        "column": "text",
+        "names": [
+          "text",
+          "label"
+        ],
+        "config": "plain_text"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of plain_text",
+          "measured": [
+            "label",
+            "text"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c7"
+    },
+    {
+      "quote": "- `text`: a `string` feature.\n- `label`: a classification label, with possible values including `neg` (0), `pos` (1).",
+      "claim_type": "columns",
+      "args": {
+        "names": [
+          "text",
+          "label"
+        ],
+        "config": "plain_text",
+        "column": "label"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of plain_text",
+          "measured": [
+            "label",
+            "text"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c8"
+    },
+    {
+      "quote": "- `label`: a classification label, with possible values including `neg` (0), `pos` (1).",
+      "claim_type": "label_set",
+      "args": {
+        "names": [
+          "neg",
+          "pos"
+        ],
+        "config": "plain_text",
+        "column": "label"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "labels of label in plain_text",
+          "measured": {
+            "count": 2,
+            "names": [
+              "neg",
+              "pos"
+            ]
+          },
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c9"
+    },
+    {
+      "quote": "|   name   |train|unsupervised|test |\n|----------|----:|-----------:|----:|\n|plain_text|25000|       50000|25000|",
+      "claim_type": "split_names",
+      "args": {
+        "config": "plain_text",
+        "names": [
+          "train",
+          "unsupervised",
+          "test"
+        ]
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "split names",
+          "measured": [
+            "test",
+            "train",
+            "unsupervised"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c10"
+    },
+    {
+      "quote": "|plain_text|25000|       50000|25000|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "25000",
+        "split": "train",
+        "config": "plain_text"
+      },
+      "verdict": "supported",
+      "expected": "exactly 25,000",
+      "readings": [
+        {
+          "reading": "rows in plain_text/train",
+          "measured": 25000,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c11"
+    },
+    {
+      "quote": "|plain_text|25000|       50000|25000|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "unsupervised",
+        "config": "plain_text",
+        "number_text": "50000"
+      },
+      "verdict": "supported",
+      "expected": "exactly 50,000",
+      "readings": [
+        {
+          "reading": "rows in plain_text/unsupervised",
+          "measured": 50000,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c12"
+    },
+    {
+      "quote": "|plain_text|25000|       50000|25000|",
+      "claim_type": "row_count",
+      "args": {
+        "number_text": "25000",
+        "split": "test",
+        "config": "plain_text"
+      },
+      "verdict": "supported",
+      "expected": "exactly 25,000",
+      "readings": [
+        {
+          "reading": "rows in plain_text/test",
+          "measured": 25000,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c13"
+    }
+  ],
+  "final_text": "All measurable claims in the dataset card were checked and successfully verified against the dataset.",
+  "totals": {
+    "model_calls": 3,
+    "tool_calls": 16,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 32.36,
+    "tokens": {
+      "prompt": 10210,
+      "output": 1034,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 11244
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

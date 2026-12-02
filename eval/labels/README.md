@@ -11,6 +11,4 @@ Each `<owner>__<name>.yaml` lists every measurable claim in that dataset's card,
 
 ## Status
 
-The draft labels were written by the coding assistant (`labelled_by: assistant-draft`) from the label sheets (`python -m cvr label`). The assistant did not run the agent on these datasets, except CIFAR-10, whose label was revised after one run had been seen (noted in that file). Every quote is checked to appear verbatim in the card the agent sees. Every numeric verdict was cross-checked against the rule engine on live data: 185 of 186 agreed, and the remaining one needs `mark_uncheckable`, which the cross-check cannot simulate.
-
-**Before relying on them, a person must review each file and set `reviewed_by`.** The evaluation report warns about unreviewed files.
+The labels were drafted with an AI coding assistant (`labelled_by: assistant-draft`) from the label sheets (`python -m cvr label`), without running the agent on these datasets, except CIFAR-10, whose label was revised after one run had been seen (noted in that file). Every quote is checked to appear verbatim in the card the agent sees, and every numeric verdict was cross-checked against the rule engine on live data: 185 of 186 agreed; the remaining one needs `mark_uncheckable`, which the cross-check cannot simulate. Every file was then reviewed by hand (`reviewed_by`).

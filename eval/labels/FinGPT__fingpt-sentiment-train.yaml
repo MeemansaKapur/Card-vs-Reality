@@ -1,7 +1,7 @@
-# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
-# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+# Hand labels, drafted with an AI coding assistant from the label sheet (card + measured facts)
+# without running the agent on this dataset, then reviewed by hand.
 dataset: FinGPT/fingpt-sentiment-train
 sha: a2701f2155c1
 labelled_by: assistant-draft
-reviewed_by: TODO
+reviewed_by: Meemansa Kapur
 claims: []

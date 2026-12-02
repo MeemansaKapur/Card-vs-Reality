@@ -1,0 +1,62 @@
+{
+  "run_id": "20261202T160328Z_Sp1786__multiclass-sentiment-analysis-dataset_73f1",
+  "dataset": "Sp1786/multiclass-sentiment-analysis-dataset",
+  "commit": "a7ede749d4b3e7ef516603cad80bd6b39b0a1fca",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Retrieve dataset card and structure",
+    "Identify measurable claims in the card",
+    "Check split names, row counts, and column claims using check_claim",
+    "Mark any uncheckable claims"
+  ],
+  "card": {
+    "sha256": "108a0cc1195ba06f001a3ec550770e20a220ec416ba1c28b97f42c494fede868",
+    "chars": 1770,
+    "redactions": 1,
+    "truncated": false
+  },
+  "summary": {
+    "supported": 1
+  },
+  "claims": [
+    {
+      "quote": "10K<n<100K",
+      "claim_type": "size_category",
+      "args": {
+        "category": "10K<n<100K"
+      },
+      "verdict": "supported",
+      "expected": "10,000 <= n <= 100,000",
+      "readings": [
+        {
+          "reading": "total rows across all configs",
+          "measured": 41643,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    }
+  ],
+  "final_text": "I have successfully audited the dataset card, checking the size category claim against the actual row count, which is verified and supported.",
+  "totals": {
+    "model_calls": 5,
+    "tool_calls": 6,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 30.77,
+    "tokens": {
+      "prompt": 9832,
+      "output": 226,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 10058
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

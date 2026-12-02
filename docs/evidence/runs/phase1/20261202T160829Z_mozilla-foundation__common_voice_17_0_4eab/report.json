@@ -1,0 +1,41 @@
+{
+  "run_id": "20261202T160829Z_mozilla-foundation__common_voice_17_0_4eab",
+  "dataset": "mozilla-foundation/common_voice_17_0",
+  "commit": "11dc88355e899d1bf2df74f01b904a8544a17b33",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get dataset card and structure",
+    "Identify all measurable claims in the card",
+    "Check each measurable claim using check_claim or mark_uncheckable",
+    "Summarise results"
+  ],
+  "card": {
+    "sha256": "d1c77df381b3f7e68e23b6a0688f4176d3b4feb291bf19766d3ce92794c66799",
+    "chars": 454,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {},
+  "claims": [],
+  "final_text": "I have audited the dataset card and structure; since the dataset has no configs or data available, all measurable claims in the card are uncheckable.",
+  "totals": {
+    "model_calls": 2,
+    "tool_calls": 3,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 12.81,
+    "tokens": {
+      "prompt": 2929,
+      "output": 101,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 3030
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

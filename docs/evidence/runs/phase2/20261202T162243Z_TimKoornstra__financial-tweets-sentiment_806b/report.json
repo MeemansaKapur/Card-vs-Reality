@@ -1,0 +1,292 @@
+{
+  "run_id": "20261202T162243Z_TimKoornstra__financial-tweets-sentiment_806b",
+  "dataset": "TimKoornstra/financial-tweets-sentiment",
+  "commit": "bba602698fd6f18226f6404fd8fb637ef67fa1eb",
+  "model": "gemini-3.5-flash-lite",
+  "status": "completed",
+  "stale": false,
+  "plan": [
+    "Get dataset card and structure",
+    "Check all measurable claims against data structure and metadata"
+  ],
+  "card": {
+    "sha256": "994eaf0cb456b621ec788654ccfa03ed9d6d2f9e31f53719c3985f0309ad7746",
+    "chars": 3815,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "supported": 1,
+    "ambiguous": 4,
+    "uncheckable": 9
+  },
+  "claims": [
+    {
+      "quote": "size_categories:\n- 10K<n<100K",
+      "claim_type": "size_category",
+      "args": {},
+      "verdict": "supported",
+      "expected": "10,000 <= n <= 100,000",
+      "readings": [
+        {
+          "reading": "total rows across all configs",
+          "measured": 38091,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "- **Tweet**: The text of the tweet...\n- **Sentiment**: A numerical label...",
+      "claim_type": "columns",
+      "args": {
+        "config": "default",
+        "names": [
+          "Tweet",
+          "Sentiment"
+        ]
+      },
+      "verdict": "ambiguous",
+      "readings": [
+        {
+          "reading": "columns of default",
+          "measured": [
+            "sentiment",
+            "tweet",
+            "url"
+          ],
+          "verdict": "contradicted",
+          "missing": [
+            "Tweet",
+            "Sentiment"
+          ]
+        }
+      ],
+      "second_look": {
+        "matches": [
+          "Sentiment ~ sentiment",
+          "Tweet ~ tweet"
+        ],
+        "note": "the names differ from real columns only in case or separators"
+      },
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "- **Bullish Sentiments**: 17,368",
+      "claim_type": "row_count",
+      "args": {
+        "config": "default",
+        "number_text": "17,368",
+        "split": "train"
+      },
+      "verdict": "ambiguous",
+      "expected": "exactly 17,368",
+      "readings": [
+        {
+          "reading": "rows in default/train",
+          "measured": 38091,
+          "verdict": "contradicted"
+        }
+      ],
+      "second_look": {
+        "matches": [
+          "class bullish of sentiment in default/train",
+          "class bullish of sentiment in default, all splits"
+        ],
+        "note": "the scope checked contradicts the claim, but the same number appears elsewhere in the data; the claim may refer to that"
+      },
+      "measured_from": [
+        "/statistics?config=default&split=train"
+      ],
+      "id": "c3"
+    },
+    {
+      "quote": "- **Bearish Sentiments**: 8,542",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "config": "default",
+        "number_text": "8,542"
+      },
+      "verdict": "ambiguous",
+      "expected": "exactly 8,542",
+      "readings": [
+        {
+          "reading": "rows in default/train",
+          "measured": 38091,
+          "verdict": "contradicted"
+        }
+      ],
+      "second_look": {
+        "matches": [
+          "class bearish of sentiment in default/train",
+          "class bearish of sentiment in default, all splits"
+        ],
+        "note": "the scope checked contradicts the claim, but the same number appears elsewhere in the data; the claim may refer to that"
+      },
+      "measured_from": [
+        "/statistics?config=default&split=train"
+      ],
+      "id": "c4"
+    },
+    {
+      "quote": "- **Neutral Sentiments**: 12,181",
+      "claim_type": "row_count",
+      "args": {
+        "config": "default",
+        "split": "train",
+        "number_text": "12,181"
+      },
+      "verdict": "ambiguous",
+      "expected": "exactly 12,181",
+      "readings": [
+        {
+          "reading": "rows in default/train",
+          "measured": 38091,
+          "verdict": "contradicted"
+        }
+      ],
+      "second_look": {
+        "matches": [
+          "class neutral of sentiment in default/train",
+          "class neutral of sentiment in default, all splits"
+        ],
+        "note": "the scope checked contradicts the claim, but the same number appears elsewhere in the data; the claim may refer to that"
+      },
+      "measured_from": [
+        "/statistics?config=default&split=train"
+      ],
+      "id": "c5"
+    },
+    {
+      "quote": "- [FIQA Sentiment Classification]...: A sentiment analysis dataset with 721 positive, 379 negative, and 11 neutral sentiments.",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "The sources mentioned are external datasets whose statistics are not part of this dataset's splits."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c6"
+    },
+    {
+      "quote": "- [Stock Market Tweets Data]...: A collection of tweets with 523 positive, 420 neutral, and 341 negative sentiments.",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "The sources mentioned are external datasets whose statistics are not part of this dataset's splits."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c7"
+    },
+    {
+      "quote": "- [Stock Related Tweet Sentiment]...: A dataset featuring 5005 positive, 741 neutral, and 736 negative sentiments.",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "The sources mentioned are external datasets whose statistics are not part of this dataset's splits."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c8"
+    },
+    {
+      "quote": "- [Master Thesis Data]...: Includes 3711 positive, 2784 neutral, and 2167 negative sentiments.",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "The sources mentioned are external datasets whose statistics are not part of this dataset's splits."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c9"
+    },
+    {
+      "quote": "- [Twitter Stock Sentiment]...: Comprises 702 positive, 595 negative, and 481 neutral sentiments.",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "The sources mentioned are external datasets whose statistics are not part of this dataset's splits."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c10"
+    },
+    {
+      "quote": "- [Crypto Sentiment]...: Sentiment data for cryptocurrency-related tweets with 296 positive and 256 negative sentiments.",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "The sources mentioned are external datasets whose statistics are not part of this dataset's splits."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c11"
+    },
+    {
+      "quote": "- [Stock Sentiment]...: Sentiment analysis on stock-related tweets, including 327 positive and 173 negative sentiments.",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "The sources mentioned are external datasets whose statistics are not part of this dataset's splits."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c12"
+    },
+    {
+      "quote": "- [Stockmarket Sentiment Dataset]...: Features 3685 positive and 2106 negative sentiments.",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "The sources mentioned are external datasets whose statistics are not part of this dataset's splits."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c13"
+    },
+    {
+      "quote": "- [Twitter Financial News Sentiment]...: Contains 2398 positive, 1789 negative, and 7744 neutral sentiments.",
+      "claim_type": "row_count",
+      "args": {
+        "explanation": "The sources mentioned are external datasets whose statistics are not part of this dataset's splits."
+      },
+      "verdict": "uncheckable",
+      "reason": "not_in_data",
+      "readings": [],
+      "marked_by": "model",
+      "id": "c14"
+    }
+  ],
+  "unresolved": [],
+  "final_text": "All measurable claims in the dataset card were checked, with source-specific sentiment statistics marked as uncheckable because they describe external datasets not present in the repository.",
+  "totals": {
+    "model_calls": 3,
+    "tool_calls": 17,
+    "http_requests": 9,
+    "http_cached": 2,
+    "wall_s": 35.94,
+    "tokens": {
+      "prompt": 8433,
+      "output": 1180,
+      "thoughts": 0,
+      "cached": 0,
+      "total": 9613
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}

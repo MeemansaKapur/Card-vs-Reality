@@ -1,0 +1,174 @@
+{
+  "run_id": "20261202T155740Z_openai__gsm8k_5186",
+  "dataset": "openai/gsm8k",
+  "commit": "740312add88f781978c0658806c59bc2815b9866",
+  "model": "gemini-3.5-flash-lite",
+  "status": "turn_limit",
+  "stale": false,
+  "plan": [
+    "Retrieve dataset card and structure",
+    "Identify measurable claims in the card",
+    "Check row counts, split names, columns, and size categories",
+    "Finalise and summarise audit results"
+  ],
+  "card": {
+    "sha256": "8d1a20cb7207c44266ea87da663777365188060ea6a915da9cc14aec3029826f",
+    "chars": 6762,
+    "redactions": 0,
+    "truncated": false
+  },
+  "summary": {
+    "supported": 6
+  },
+  "claims": [
+    {
+      "quote": "|main    | 7473|      1319|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "number_text": "7473",
+        "config": "main"
+      },
+      "verdict": "supported",
+      "expected": "exactly 7,473",
+      "readings": [
+        {
+          "reading": "rows in main/train",
+          "measured": 7473,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c1"
+    },
+    {
+      "quote": "|socratic| 7473|      1319|",
+      "claim_type": "row_count",
+      "args": {
+        "split": "train",
+        "number_text": "7473",
+        "config": "socratic"
+      },
+      "verdict": "supported",
+      "expected": "exactly 7,473",
+      "readings": [
+        {
+          "reading": "rows in socratic/train",
+          "measured": 7473,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c2"
+    },
+    {
+      "quote": "- question: The question string to a grade school math problem.",
+      "claim_type": "columns",
+      "args": {
+        "column": "question",
+        "names": [
+          "question",
+          "answer"
+        ],
+        "config": "main"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of main",
+          "measured": [
+            "answer",
+            "question"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c3"
+    },
+    {
+      "quote": "- answer: The full solution string to the `question`. It contains multiple steps of reasoning with calculator annotations and the final numeric solution.",
+      "claim_type": "columns",
+      "args": {
+        "column": "answer",
+        "names": [
+          "question",
+          "answer"
+        ],
+        "config": "main"
+      },
+      "verdict": "supported",
+      "readings": [
+        {
+          "reading": "columns of main",
+          "measured": [
+            "answer",
+            "question"
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c4"
+    },
+    {
+      "quote": "|main    | 7473|      1319|",
+      "claim_type": "row_count",
+      "args": {
+        "config": "main",
+        "number_text": "1319",
+        "split": "test"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,319",
+      "readings": [
+        {
+          "reading": "rows in main/test",
+          "measured": 1319,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c5"
+    },
+    {
+      "quote": "|socratic| 7473|      1319|",
+      "claim_type": "row_count",
+      "args": {
+        "config": "socratic",
+        "split": "test",
+        "number_text": "1319"
+      },
+      "verdict": "supported",
+      "expected": "exactly 1,319",
+      "readings": [
+        {
+          "reading": "rows in socratic/test",
+          "measured": 1319,
+          "verdict": "supported"
+        }
+      ],
+      "measured_from": [],
+      "id": "c6"
+    }
+  ],
+  "final_text": "",
+  "totals": {
+    "model_calls": 12,
+    "tool_calls": 29,
+    "http_requests": 6,
+    "http_cached": 0,
+    "wall_s": 143.44,
+    "tokens": {
+      "prompt": 58899,
+      "output": 1774,
+      "thoughts": 0,
+      "cached": 19540,
+      "total": 60673
+    },
+    "model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.0
+  }
+}
