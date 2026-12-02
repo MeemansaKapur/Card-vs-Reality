@@ -10,6 +10,5 @@ __pycache__/
 eval/results/
 eval/label_sheets/
 runs_*.out
-# Personal submission notes, not part of the repository.
-docs/submission/VIDEO_SCRIPT.md
-docs/submission/SUBMISSION_CHECKLIST.md
+# Built submission files (the Google Doc lives in Drive), kept out of the repository.
+docs/submission/
