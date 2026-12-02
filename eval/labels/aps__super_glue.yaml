@@ -1,0 +1,294 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: aps/super_glue
+sha: 3de24cf8022e
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 10K<n<100K
+  type: size_category
+  expected: contradicted
+  measured: 'total 196,313; largest config record 120,730: both out'
+- id: c2
+  quote: Size of downloaded dataset files:** 58.36 MB
+  type: file_size
+  expected: contradicted
+  measured: original files 102.52 MB
+  size_kind: download
+- id: c3
+  quote: Size of the generated dataset:** 249.57 MB
+  type: file_size
+  expected: contradicted
+  measured: memory 302.19 MB
+  size_kind: generated
+- id: c4
+  quote: Total amount of disk used:** 307.94 MB
+  type: file_size
+  expected: contradicted
+  measured: original + memory = 404.71 MB
+  size_kind: total
+- id: c5
+  quote: Size of downloaded dataset files:** 0.03 MB
+  type: file_size
+  expected: contradicted
+  measured: axb original 0.08 MB
+  config: axb
+  size_kind: download
+- id: c6
+  quote: Size of the generated dataset:** 0.24 MB
+  type: file_size
+  expected: supported
+  measured: axb memory 243,791 B = 0.24 MB
+  config: axb
+  size_kind: generated
+- id: c7
+  quote: Total amount of disk used:** 0.27 MB
+  type: file_size
+  expected: contradicted
+  measured: axb original + memory = 0.32 MB
+  config: axb
+  size_kind: total
+- id: c8
+  quote: Size of downloaded dataset files:** 0.01 MB
+  type: file_size
+  expected: contradicted
+  measured: axg original 14,284 B
+  config: axg
+  size_kind: download
+- id: c9
+  quote: Size of the generated dataset:** 0.05 MB
+  type: file_size
+  expected: supported
+  measured: axg memory 53,438 B; 0.05 MiB = 52,429 B (1.9% off)
+  config: axg
+  size_kind: generated
+- id: c10
+  quote: Total amount of disk used:** 0.06 MB
+  type: file_size
+  expected: contradicted
+  measured: axg original + memory = 67,722 B (outside 5% in MB and MiB)
+  config: axg
+  size_kind: total
+- id: c11
+  quote: Size of downloaded dataset files:** 4.12 MB
+  type: file_size
+  expected: contradicted
+  measured: boolq original 6.47 MB
+  config: boolq
+  size_kind: download
+- id: c12
+  quote: Size of the generated dataset:** 10.40 MB
+  type: file_size
+  expected: supported
+  measured: boolq memory 10.35 MB
+  config: boolq
+  size_kind: generated
+- id: c13
+  quote: Total amount of disk used:** 14.52 MB
+  type: file_size
+  expected: contradicted
+  measured: boolq original + memory = 16.82 MB
+  config: boolq
+  size_kind: total
+- id: c14
+  quote: Size of downloaded dataset files:** 0.07 MB
+  type: file_size
+  expected: contradicted
+  measured: cb original 0.14 MB
+  config: cb
+  size_kind: download
+- id: c15
+  quote: Size of the generated dataset:** 0.20 MB
+  type: file_size
+  expected: supported
+  measured: cb memory 202,535 B
+  config: cb
+  size_kind: generated
+- id: c16
+  quote: Total amount of disk used:** 0.28 MB
+  type: file_size
+  expected: contradicted
+  measured: cb original + memory = 0.34 MB
+  config: cb
+  size_kind: total
+- id: c17
+  quote: Size of downloaded dataset files:** 0.04 MB
+  type: file_size
+  expected: contradicted
+  measured: copa original 86,141 B
+  config: copa
+  size_kind: download
+- id: c18
+  quote: Size of the generated dataset:** 0.13 MB
+  type: file_size
+  expected: contradicted
+  measured: copa memory 121,810 B (6.3% off in MB, 10.6% in MiB)
+  config: copa
+  size_kind: generated
+- id: c19
+  quote: Total amount of disk used:** 0.17 MB
+  type: file_size
+  expected: contradicted
+  measured: copa original + memory = 0.21 MB
+  config: copa
+  size_kind: total
+- id: c20
+  quote: '- `sentence1`: a `string` feature. - `sentence2`: a `string` feature. - `idx`: a `int32` feature.'
+  type: columns
+  expected: supported
+  measured: axb columns sentence1, sentence2, idx, label
+  config: axb
+- id: c21
+  quote: possible values including `entailment` (0), `not_entailment` (1)
+  type: label_set
+  expected: supported
+  measured: entailment, not_entailment (axb, axg)
+  config: axb
+- id: c22
+  quote: '- `premise`: a `string` feature. - `hypothesis`: a `string` feature. - `idx`: a `int32` feature. - `label`: a classification
+    label, with possible values including `entailment` (0), `not_entailment` (1).'
+  type: columns
+  expected: supported
+  measured: axg columns premise, hypothesis, idx, label
+  config: axg
+- id: c23
+  quote: '- `question`: a `string` feature. - `passage`: a `string` feature.'
+  type: columns
+  expected: supported
+  measured: boolq columns question, passage, idx, label
+  config: boolq
+- id: c24
+  quote: possible values including `False` (0), `True` (1)
+  type: label_set
+  expected: supported
+  measured: False, True
+  config: boolq
+- id: c25
+  quote: '- `label`: a classification label, with possible values including `entailment` (0), `contradiction` (1), `neutral`
+    (2).'
+  type: label_set
+  expected: supported
+  measured: entailment, contradiction, neutral
+  config: cb
+- id: c26
+  quote: '- `premise`: a `string` feature. - `hypothesis`: a `string` feature. - `idx`: a `int32` feature. - `label`: a classification
+    label, with possible values including `entailment` (0), `contradiction` (1)'
+  type: columns
+  expected: supported
+  measured: cb columns premise, hypothesis, idx, label
+  config: cb
+- id: c27
+  quote: '- `premise`: a `string` feature. - `choice1`: a `string` feature. - `choice2`: a `string` feature. - `question`:
+    a `string` feature.'
+  type: columns
+  expected: supported
+  measured: copa columns premise, choice1, choice2, question, idx, label
+  config: copa
+- id: c28
+  quote: possible values including `choice1` (0), `choice2` (1)
+  type: label_set
+  expected: supported
+  measured: choice1, choice2
+  config: copa
+- id: c29
+  quote: '|   |test|'
+  type: split_names
+  expected: supported
+  measured: 'axb and axg: test'
+  config: axb
+- id: c30
+  quote: '|axb|1104|'
+  type: row_count
+  expected: supported
+  measured: axb/test 1,104
+  config: axb
+  split: test
+- id: c31
+  quote: '|axg| 356|'
+  type: row_count
+  expected: supported
+  measured: axg/test 356
+  config: axg
+  split: test
+- id: c32
+  quote: '|     |train|validation|test|'
+  type: split_names
+  expected: supported
+  measured: 'boolq: train, validation, test'
+  config: boolq
+- id: c33
+  quote: '|boolq| 9427|      3270|3245|'
+  type: row_count
+  expected: supported
+  measured: boolq/train 9,427
+  config: boolq
+  split: train
+- id: c34
+  quote: '|boolq| 9427|      3270|3245|'
+  type: row_count
+  expected: supported
+  measured: boolq/validation 3,270
+  config: boolq
+  split: validation
+- id: c35
+  quote: '|boolq| 9427|      3270|3245|'
+  type: row_count
+  expected: supported
+  measured: boolq/test 3,245
+  config: boolq
+  split: test
+- id: c36
+  quote: '|   |train|validation|test|'
+  type: split_names
+  expected: supported
+  measured: 'cb: train, validation, test'
+  config: cb
+- id: c37
+  quote: '|cb |  250|        56| 250|'
+  type: row_count
+  expected: supported
+  measured: cb/train 250
+  config: cb
+  split: train
+- id: c38
+  quote: '|cb |  250|        56| 250|'
+  type: row_count
+  expected: supported
+  measured: cb/validation 56
+  config: cb
+  split: validation
+- id: c39
+  quote: '|cb |  250|        56| 250|'
+  type: row_count
+  expected: supported
+  measured: cb/test 250
+  config: cb
+  split: test
+- id: c40
+  quote: '|    |train|validation|test|'
+  type: split_names
+  expected: supported
+  measured: 'copa: train, validation, test'
+  config: copa
+- id: c41
+  quote: '|copa|  400|       100| 500|'
+  type: row_count
+  expected: supported
+  measured: copa/train 400
+  config: copa
+  split: train
+- id: c42
+  quote: '|copa|  400|       100| 500|'
+  type: row_count
+  expected: supported
+  measured: copa/validation 100
+  config: copa
+  split: validation
+- id: c43
+  quote: '|copa|  400|       100| 500|'
+  type: row_count
+  expected: supported
+  measured: copa/test 500
+  config: copa
+  split: test

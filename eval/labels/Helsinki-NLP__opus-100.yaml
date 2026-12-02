@@ -1,0 +1,77 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: Helsinki-NLP/opus-100
+sha: 805090dc28bf
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: '- 100K<n<1M'
+  type: size_category
+  expected: contradicted
+  measured: total 55,057,504; largest config 1,004,000
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only
+- id: c2
+  quote: '- 10K<n<100K'
+  type: size_category
+  expected: contradicted
+  measured: total 55,057,504; largest config 1,004,000
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only
+- id: c3
+  quote: '- 1K<n<10K'
+  type: size_category
+  expected: contradicted
+  measured: total 55,057,504; largest config 1,004,000
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only
+- id: c4
+  quote: '- 1M<n<10M'
+  type: size_category
+  expected: ambiguous
+  measured: total 55,057,504 (out); largest config 1,004,000 (in)
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only
+- id: c5
+  quote: '- n<1K'
+  type: size_category
+  expected: contradicted
+  measured: total 55,057,504; largest config 1,004,000
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only
+- id: c6
+  quote: OPUS-100 contains approximately 55M sentence pairs.
+  type: row_count
+  expected: supported
+  measured: total 55,057,504
+  note: a statement about the whole corpus
+- id: c7
+  quote: '"translation": { "ca": "El departament de bombers'
+  type: columns
+  expected: supported
+  measured: column translation
+- id: c8
+  quote: '- `translation` (`dict`): Parallel sentences for the pair of languages.'
+  type: columns
+  expected: supported
+  measured: column translation
+- id: c9
+  quote: The dataset is split into training, development, and test portions.
+  type: split_names
+  expected: supported
+  measured: splits train, validation, test
+  note: 'names are paraphrased: training=train, development=validation'
+- id: c10
+  quote: randomly sampled up to 1M sentence pairs per language pair for training
+  type: row_count
+  expected: supported
+  measured: largest train split 1,000,000
+  split: train
+- id: c11
+  quote: up to 2000 each for development and test
+  type: row_count
+  expected: supported
+  measured: all validation splits are at most 2,000 (smallest 917)
+  split: validation
+- id: c12
+  quote: up to 2000 each for development and test
+  type: row_count
+  expected: supported
+  measured: all test splits are at most 2,000 (smallest 918)
+  split: test

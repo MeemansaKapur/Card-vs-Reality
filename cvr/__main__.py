@@ -67,6 +67,10 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("models", help="list Gemini models available to your key")
 
+    lb = sub.add_parser("label", help="write label sheets (card + measured facts) and empty label files")
+    lb.add_argument("datasets", nargs="*", help="dataset ids; default: every dataset in --set without labels")
+    lb.add_argument("--set", default="dev", choices=["dev", "holdout", "all"])
+
     a = p.parse_args(argv)
     load_dotenv()
 
@@ -102,6 +106,21 @@ def main(argv: list[str] | None = None) -> int:
         out = evaluate(a.set, run_fn, Path(a.runs_dir), workers=a.workers, reuse=a.reuse, only=only)
         print(out.read_text(encoding="utf-8"))
         print(f"written: {out}")
+        return 0
+
+    if a.cmd == "label":
+        from concurrent.futures import ThreadPoolExecutor
+
+        from .evaluate import datasets_in_set, load_labels
+        from .hub import HubClient
+        from .labelhelp import prepare
+
+        ids = a.datasets or [d for d in datasets_in_set(a.set) if load_labels(d, include_unsigned=True) is None]
+        hub = HubClient()  # one shared client: one concurrency cap and one cache
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            results = list(ex.map(lambda d: (d, prepare(d, hub)), ids))
+        for d, (sheet, label) in results:
+            print(f"{d:50} sheet: {sheet}" + (f"   new label file: {label}" if label else "   (label file exists, kept)"))
         return 0
 
     if a.cmd == "models":

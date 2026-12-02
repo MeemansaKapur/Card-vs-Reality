@@ -1,0 +1,101 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: dair-ai/emotion
+sha: cab853a1dbdf
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 10K<n<100K
+  type: size_category
+  expected: contradicted
+  measured: 'total 436,809; largest config 416,809: both out of range'
+- id: c2
+  quote: Size of downloaded dataset files:** 16.13 MB
+  type: file_size
+  expected: contradicted
+  measured: original files 28.18 MB
+  size_kind: download
+- id: c3
+  quote: Size of the generated dataset:** 47.62 MB
+  type: file_size
+  expected: contradicted
+  measured: memory 44.98 MB (5.5% off, outside 5%)
+  size_kind: generated
+- id: c4
+  quote: Total amount of disk used:** 63.75 MB
+  type: file_size
+  expected: contradicted
+  measured: original + memory = 73.16 MB
+  size_kind: total
+- id: c5
+  quote: 'six basic emotions: anger, fear, joy, love, sadness, and surprise'
+  type: label_set
+  expected: supported
+  measured: ClassLabel sadness, joy, love, anger, fear, surprise (both configs)
+- id: c6
+  quote: '"text": "im feeling quite sad and sorry for myself but ill snap out of it soon", "label": 0'
+  type: columns
+  expected: supported
+  measured: columns text, label
+- id: c7
+  quote: '- `text`: a `string` feature. - `label`: a classification label'
+  type: columns
+  expected: supported
+  measured: columns text, label
+- id: c8
+  quote: possible values including `sadness` (0), `joy` (1), `love` (2), `anger` (3), `fear` (4), `surprise` (5)
+  type: label_set
+  expected: supported
+  measured: ClassLabel sadness, joy, love, anger, fear, surprise
+- id: c9
+  quote: 'split: with a total of 20_000 examples'
+  type: row_count
+  expected: supported
+  measured: config split 20,000
+  config: split
+- id: c10
+  quote: split into train, validation and split
+  type: split_names
+  expected: contradicted
+  measured: config split has train, validation, test; no 'split'
+  config: split
+- id: c11
+  quote: 'unsplit: with a total of 416_809 examples in a single train split'
+  type: row_count
+  expected: supported
+  measured: config unsplit 416,809
+  config: unsplit
+- id: c12
+  quote: '| name    |  train | validation | test |'
+  type: split_names
+  expected: supported
+  measured: splits train, validation, test
+- id: c13
+  quote: '| split   |  16000 |       2000 | 2000 |'
+  type: row_count
+  expected: supported
+  measured: split/train 16,000
+  config: split
+  split: train
+- id: c14
+  quote: '| split   |  16000 |       2000 | 2000 |'
+  type: row_count
+  expected: supported
+  measured: split/validation 2,000
+  config: split
+  split: validation
+- id: c15
+  quote: '| split   |  16000 |       2000 | 2000 |'
+  type: row_count
+  expected: supported
+  measured: split/test 2,000
+  config: split
+  split: test
+- id: c16
+  quote: '| unsplit | 416809 |        n/a |  n/a |'
+  type: row_count
+  expected: supported
+  measured: unsplit/train 416,809
+  config: unsplit
+  split: train

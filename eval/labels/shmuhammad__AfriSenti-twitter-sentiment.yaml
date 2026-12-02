@@ -1,0 +1,496 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: shmuhammad/AfriSenti-twitter-sentiment
+sha: b52e930385cf
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 100K<n<1M
+  type: size_category
+  expected: ambiguous
+  measured: total 111,718 (in); largest config hau 22,152 (out)
+- id: c2
+  quote: covering 110,000+ annotated tweets
+  type: row_count
+  expected: supported
+  measured: total 111,718
+  note: a statement about the whole dataset; per-config reading does not apply
+- id: c3
+  quote: '"tweet": "string", "label": "string"'
+  type: columns
+  expected: supported
+  measured: columns tweet, label
+- id: c4
+  quote: 'tweet: a string feature. label: a classification label'
+  type: columns
+  expected: supported
+  measured: columns tweet, label
+- id: c5
+  quote: possible values including positive, negative and neutral
+  type: label_set
+  expected: supported
+  measured: ClassLabel positive, neutral, negative
+- id: c6
+  quote: 'The AfriSenti dataset has 3 splits: train, validation, and test.'
+  type: split_names
+  expected: supported
+  measured: splits train, validation, test
+- id: c7
+  quote: '| train | 5,982 | 1,652 | 14,173 | 10,193  |  5,584| - | 5,122  | 3,064  | 3,303 | 1,811 | - | 805 | 3,482| 8,523
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'amh/train: 5,984 (card 5,982)'
+  config: amh
+  number: 5,982
+  split: train
+- id: c8
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'amh/validation: 1,497 (card 1,498)'
+  config: amh
+  number: 1,498
+  split: validation
+- id: c9
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'amh/test: 1,999 (card 2,000)'
+  config: amh
+  number: 2,000
+  split: test
+- id: c10
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config amh: 9,480 (card 9,483)'
+  config: amh
+  number: 9,483
+- id: c11
+  quote: '| train | 5,982 | 1,652 | 14,173 | 10,193  |  5,584| - | 5,122  | 3,064  | 3,303 | 1,811 | - | 805 | 3,482| 8,523
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'arq/train: 1,651 (card 1,652)'
+  config: arq
+  number: 1,652
+  split: train
+- id: c12
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'arq/validation: 414 (card 415)'
+  config: arq
+  number: '415'
+  split: validation
+- id: c13
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'arq/test: 958 (card 959)'
+  config: arq
+  number: '959'
+  split: test
+- id: c14
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config arq: 3,023 (card 3,062)'
+  config: arq
+  number: 3,062
+- id: c15
+  quote: '| train | 5,982 | 1,652 | 14,173 | 10,193  |  5,584| - | 5,122  | 3,064  | 3,303 | 1,811 | - | 805 | 3,482| 8,523
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'hau/train: 14,172 (card 14,173)'
+  config: hau
+  number: 14,173
+  split: train
+- id: c16
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'hau/validation: 2,677 (card 2,678)'
+  config: hau
+  number: 2,678
+  split: validation
+- id: c17
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'hau/test: 5,303 (card 5,304)'
+  config: hau
+  number: 5,304
+  split: test
+- id: c18
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config hau: 22,152 (card 22,155)'
+  config: hau
+  number: 22,155
+- id: c19
+  quote: '| train | 5,982 | 1,652 | 14,173 | 10,193  |  5,584| - | 5,122  | 3,064  | 3,303 | 1,811 | - | 805 | 3,482| 8,523
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'ibo/train: 10,192 (card 10,193)'
+  config: ibo
+  number: 10,193
+  split: train
+- id: c20
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'ibo/validation: 1,841 (card 1,842)'
+  config: ibo
+  number: 1,842
+  split: validation
+- id: c21
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'ibo/test: 3,682 (card 3,683)'
+  config: ibo
+  number: 3,683
+  split: test
+- id: c22
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config ibo: 15,715 (card 15,718)'
+  config: ibo
+  number: 15,718
+- id: c23
+  quote: '| train | 5,982 | 1,652 | 14,173 | 10,193  |  5,584| - | 5,122  | 3,064  | 3,303 | 1,811 | - | 805 | 3,482| 8,523
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'ary/train: 5,583 (card 5,584)'
+  config: ary
+  number: 5,584
+  split: train
+- id: c24
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'ary/validation: 494 (card 1,216)'
+  config: ary
+  number: 1,216
+  split: validation
+- id: c25
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'ary/test: 2,961 (card 2,962)'
+  config: ary
+  number: 2,962
+  split: test
+- id: c26
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config ary: 9,038 (card 9,762)'
+  config: ary
+  number: 9,762
+- id: c27
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'orm/validation: 396 (card 397)'
+  config: orm
+  number: '397'
+  split: validation
+- id: c28
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'orm/test: 2,096 (card 2,097)'
+  config: orm
+  number: 2,097
+  split: test
+- id: c29
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config orm: 2,492 (card 2,494)'
+  config: orm
+  number: 2,494
+- id: c30
+  quote: '| train | 5,982 | 1,652 | 14,173 | 10,193  |  5,584| - | 5,122  | 3,064  | 3,303 | 1,811 | - | 805 | 3,482| 8,523
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'pcm/train: 5,121 (card 5,122)'
+  config: pcm
+  number: 5,122
+  split: train
+- id: c31
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'pcm/validation: 1,281 (card 1,282)'
+  config: pcm
+  number: 1,282
+  split: validation
+- id: c32
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'pcm/test: 4,154 (card 4,155)'
+  config: pcm
+  number: 4,155
+  split: test
+- id: c33
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config pcm: 10,556 (card 10,559)'
+  config: pcm
+  number: 10,559
+- id: c34
+  quote: '| train | 5,982 | 1,652 | 14,173 | 10,193  |  5,584| - | 5,122  | 3,064  | 3,303 | 1,811 | - | 805 | 3,482| 8,523
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'por/train: 3,063 (card 3,064)'
+  config: por
+  number: 3,064
+  split: train
+- id: c35
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'por/validation: 767 (card 768)'
+  config: por
+  number: '768'
+  split: validation
+- id: c36
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'por/test: 3,662 (card 3,663)'
+  config: por
+  number: 3,663
+  split: test
+- id: c37
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config por: 7,492 (card 7,495)'
+  config: por
+  number: 7,495
+- id: c38
+  quote: '| train | 5,982 | 1,652 | 14,173 | 10,193  |  5,584| - | 5,122  | 3,064  | 3,303 | 1,811 | - | 805 | 3,482| 8,523
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'kin/train: 3,302 (card 3,303)'
+  config: kin
+  number: 3,303
+  split: train
+- id: c39
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'kin/validation: 827 (card 828)'
+  config: kin
+  number: '828'
+  split: validation
+- id: c40
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'kin/test: 1,026 (card 1,027)'
+  config: kin
+  number: 1,027
+  split: test
+- id: c41
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config kin: 5,155 (card 5,158)'
+  config: kin
+  number: 5,158
+- id: c42
+  quote: '| train | 5,982 | 1,652 | 14,173 | 10,193  |  5,584| - | 5,122  | 3,064  | 3,303 | 1,811 | - | 805 | 3,482| 8,523
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'swa/train: 1,810 (card 1,811)'
+  config: swa
+  number: 1,811
+  split: train
+- id: c43
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'swa/validation: 453 (card 454)'
+  config: swa
+  number: '454'
+  split: validation
+- id: c44
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'swa/test: 748 (card 749)'
+  config: swa
+  number: '749'
+  split: test
+- id: c45
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config swa: 3,011 (card 3,014)'
+  config: swa
+  number: 3,014
+- id: c46
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'tir/validation: 398 (card 399)'
+  config: tir
+  number: '399'
+  split: validation
+- id: c47
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'tir/test: 2,000 (card 2,001)'
+  config: tir
+  number: 2,001
+  split: test
+- id: c48
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config tir: 2,398 (card 2,400)'
+  config: tir
+  number: 2,400
+- id: c49
+  quote: '| train | 5,982 | 1,652 | 14,173 | 10,193  |  5,584| - | 5,122  | 3,064  | 3,303 | 1,811 | - | 805 | 3,482| 8,523
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'tso/train: 804 (card 805)'
+  config: tso
+  number: '805'
+  split: train
+- id: c50
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'tso/validation: 203 (card 204)'
+  config: tso
+  number: '204'
+  split: validation
+- id: c51
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'tso/test: 254 (card 255)'
+  config: tso
+  number: '255'
+  split: test
+- id: c52
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config tso: 1,261 (card 1,264)'
+  config: tso
+  number: 1,264
+- id: c53
+  quote: '| train | 5,982 | 1,652 | 14,173 | 10,193  |  5,584| - | 5,122  | 3,064  | 3,303 | 1,811 | - | 805 | 3,482| 8,523
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'twi/train: 3,481 (card 3,482)'
+  config: twi
+  number: 3,482
+  split: train
+- id: c54
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'twi/validation: 388 (card 389)'
+  config: twi
+  number: '389'
+  split: validation
+- id: c55
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'twi/test: 949 (card 950)'
+  config: twi
+  number: '950'
+  split: test
+- id: c56
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config twi: 4,818 (card 4,821)'
+  config: twi
+  number: 4,821
+- id: c57
+  quote: '| train | 5,982 | 1,652 | 14,173 | 10,193  |  5,584| - | 5,122  | 3,064  | 3,303 | 1,811 | - | 805 | 3,482| 8,523
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'yor/train: 8,522 (card 8,523)'
+  config: yor
+  number: 8,523
+  split: train
+- id: c58
+  quote: '| dev | 1,498 | 415 | 2,678 | 1,842 | 1,216 | 397 | 1,282 | 768 | 828 | 454 | 399  | 204 | 389 | 2,091 |'
+  type: row_count
+  expected: contradicted
+  measured: 'yor/validation: 2,090 (card 2,091)'
+  config: yor
+  number: 2,091
+  split: validation
+- id: c59
+  quote: '| test | 2,000  | 959 | 5,304 | 3,683 | 2,962 | 2,097  | 4,155  | 3,663 | 1,027 | 749  | 2,001 | 255 | 950 | 4,516
+    |'
+  type: row_count
+  expected: contradicted
+  measured: 'yor/test: 4,515 (card 4,516)'
+  config: yor
+  number: 4,516
+  split: test
+- id: c60
+  quote: '| total | 9,483  | 3,062 | 22,155 | 15,718  | 9,762 | 2,494  | 10,559 | 7,495 | 5,158  | 3,014 | 2,400 | 1,264 |
+    4,821 | 15,130 |'
+  type: row_count
+  expected: contradicted
+  measured: 'config yor: 15,127 (card 15,130)'
+  config: yor
+  number: 15,130

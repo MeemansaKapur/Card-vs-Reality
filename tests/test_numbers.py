@@ -10,10 +10,12 @@ from cvr import numbers as N
     [
         ("exactly 1000", "exact", 1000, 1000),
         ("25,000", "exact", 25000, 25000),
+        ("20_000", "exact", 20000, 20000),  # dair-ai/emotion writes counts this way
         ("60k", "rounded", 59500, 60500),
         ("1.5M", "rounded", 1_450_000, 1_550_000),
         ("~1.5M", "approx", 1_350_000, 1_650_000),
         ("about 50 thousand", "approx", 45_000, 55_000),
+        ("*ca.* 600", "approx", 540, 660),  # PolyAI/minds14
         ("over 100,000", "lower", 100_000, math.inf),
         ("10K+", "lower", 10_000, math.inf),
         ("fewer than 500", "upper", 0, 500),

@@ -15,11 +15,11 @@ SUFFIX = {
     "b": 1e9, "billion": 1e9, "bn": 1e9,
     "t": 1e12, "trillion": 1e12,
 }
-APPROX_WORDS = ("~", "≈", "about", "approximately", "approx", "around", "roughly", "nearly", "almost", "circa", "some")
+APPROX_WORDS = ("~", "≈", "about", "approximately", "approx", "around", "roughly", "nearly", "almost", "circa", "ca", "some")
 LOWER_WORDS = ("more than", "over", "at least", "greater than", "above", "upwards of", ">=", "≥", ">")
 UPPER_WORDS = ("less than", "fewer than", "under", "at most", "below", "up to", "<=", "≤", "<")
 
-NUMBER_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+NUMBER_RE = re.compile(r"\d[\d,_]*(?:\.\d+)?")  # "20_000" is written in some cards
 SUFFIX_RE = re.compile(r"\s*(thousand|million|billion|trillion|mn|bn|[kmbt])(?![a-z])")
 
 
@@ -60,7 +60,7 @@ def parse_count(text: str) -> CountClaim:
     m = NUMBER_RE.search(s)
     if not m:
         raise ValueError(f"no number found in {text!r}")
-    raw = m.group(0).rstrip(",")
+    raw = m.group(0).rstrip(",_").replace("_", "")
     rest = s[m.end():]
     sm = SUFFIX_RE.match(rest)
     suffix = sm.group(1) if sm else ""

@@ -83,7 +83,7 @@ def test_full_run_offline(tmp_path, cifar_routes):
     assert "VERDICT c3 CONTRADICTED" in timeline and "COST" in timeline
 
     # The bundled CIFAR-10 label file scores this run.
-    score = score_run(load_labels("uoft-cs/cifar10"), report)
+    score = score_run(load_labels("uoft-cs/cifar10", include_unsigned=True), report)
     assert score["false_contradicted"] == 0
 
 

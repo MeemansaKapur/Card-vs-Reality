@@ -45,7 +45,25 @@ This is a running record for the Google Doc. Each entry says what was chosen, wh
 - Replaced `data_moved` with `no_data`. The viewer reports `EmptyDatasetError`; we can see the data is missing, but not that it moved.
 - Added `no_schema` and `not_reported` for missing measurements.
 
+## 2026-12-02: Labels drafted by the coding assistant, then cross-checked
+- **What:** the 24 dev label files were drafted by the assistant from the label sheets, without running the agent. CIFAR-10 had already been run once, and its file says so. Conventions are in `eval/labels/README.md`. There are 358 claims across 25 datasets (206 supported, 123 contradicted, 25 uncheckable, 4 ambiguous); 5 datasets have none.
+- **Checks:** every quote is verified to be verbatim in the card. Every numeric verdict was recomputed by the rule engine on live data. The first pass disagreed on 20 claims: 9 were label gaps (missing `size_kind` or `split`), 3 were artefacts of the cross-check script, and the rest were the rule bugs below. After the fixes, 185 of 186 agree.
+- **Rejected:** having the user label every file by hand, because of time. The cost is that the reference labels are not fully independent of the person who wrote the rules. The mitigation is a human review step (`reviewed_by`), and the evaluation report warns while it is missing.
+- **Per-dataset averages added to the evaluation:** GLUE (72 claims) and AfriSenti (60) would otherwise dominate the totals.
+
+## 2026-12-02: Rule fixes found while labelling (before Phase 1, not from agent logs)
+These were found by reading cards and by the label cross-check, not by running the agent. So they are fixed now and are not Phase 2 material.
+1. `20_000` was parsed as 20 (dair-ai/emotion writes counts with underscores).
+2. "ca." was not an approximation word (PolyAI/minds14 writes "*ca.* 600").
+3. "Total amount of disk used" had no rule, although it appears in 8 of 25 cards. Added `size_kind: total` = original files + memory (SPEC R4).
+4. File sizes ignored partial measurements (R6). C4's "`en`: 305GB" was contradicted by a partial 5.8 GB lower bound. It is now uncheckable.
+5. Combining readings: a failing reading plus an unmeasured one used to give "contradicted". It now gives "uncheckable", because contradicted requires every reading to fail.
+6. Whole-dataset row counts were also checked against the largest config, a reading SPEC never defined. AfriSenti's "110,000+ tweets" came out "ambiguous". Row counts with no config or split now use the total only.
+
 ## Coding-assistant log (where it helped, where it was wrong)
+- **Wrong, in labelling:** the first draft of the OPUS-100 labels said "every validation/test split is 2,000". The live check showed splits as small as 917. The verdict ("up to 2000") was unaffected, and the note was corrected.
+- **Wrong, in labelling:** 9 file-size and row-count labels were missing `size_kind` or `split`. The cross-check found them.
+- **Wrong, in the label-file template:** the CIFAR-10 file header first claimed the agent had not been run on it. It had been run once, and the header was corrected.
 - **Wrong, caught in review before running:** the first number parser matched qualifier words inside other words. "overall 60000" would have been read as "at least 60000", and "32x32" as 3. Both were fixed with whole-word and whole-number matching, and both are covered by tests.
 - **Wrong, found at first run:** `python -m cvr models` crashed with "Cannot send a request, as the client has been closed". The assistant had written `genai.Client().models.list()`, so the client was garbage-collected while the lazy pager was still fetching. The fix keeps a reference to the client.
 - **Wrong, in the evaluation script:** quote matching used word overlap. It missed a correct agent claim that quoted part of a labelled quote, the CIFAR-10 label list. The assistant's first fix, word overlap measured against the shorter quote, made it worse: it paired the "five training batches" label with an unrelated sentence, because both mention "training", "images" and "10000". The working fix matches by position: both quotes are found in the card rebuilt at the pinned commit, and they match when their spans overlap. The card's hash is checked against the run's log. Tests cover all three cases.

@@ -32,13 +32,18 @@ def check(view: DatasetView, args: dict, trace: list) -> dict:
 
 # Combining readings (R3/R4 style): one verdict per reasonable reading of the claim.
 def combine(readings: list[dict]) -> str:
+    """One verdict from several readings of a claim.
+
+    "contradicted" needs every reading to be measured and to fail: a reading we could not measure might
+    still hold, so contradicted + unmeasured gives "uncheckable" (a false contradiction is the costliest error)."""
     verdicts = {r["verdict"] for r in readings if r["verdict"] != "uncheckable"}
+    unmeasured = any(r["verdict"] == "uncheckable" for r in readings)
     if not verdicts:
         return "uncheckable"
     if verdicts == {"supported"}:
         return "supported"
     if verdicts == {"contradicted"}:
-        return "contradicted"
+        return "uncheckable" if unmeasured else "contradicted"
     return "ambiguous"
 
 
@@ -136,9 +141,8 @@ def _row_count(view, s, a, trace):
         _configs(s, cfg)
         targets = [(f"rows in config {cfg}", s["configs"][cfg]["rows"])]
     else:
+        # A row count with no config or split is about the whole dataset (SPEC: row count = total).
         targets = [("total rows across all configs", s["total_rows"])]
-        if len(s["configs"]) > 1:
-            targets.append(("rows in the largest config", max((v["rows"] or 0) for v in s["configs"].values())))
     readings = []
     for label, n in targets:
         verdict, reason = _judge_count(claim, n, s["size_partial"])
@@ -311,18 +315,27 @@ def _file_size(view, s, a, trace):
     cfg = a.get("config")
     sizes = s["configs"][_configs(s, cfg)[0]]["bytes"] if cfg else s["bytes"]
     where = f"config {cfg}" if cfg else "dataset"
+    original, memory = sizes.get("original_files"), sizes.get("memory")
     options = {
-        "download": (f"bytes of the original data files ({where})", sizes.get("original_files")),
-        "generated": (f"bytes in memory, i.e. the generated dataset ({where})", sizes.get("memory")),
+        "download": (f"bytes of the original data files ({where})", original),
+        "generated": (f"bytes in memory, i.e. the generated dataset ({where})", memory),
+        "total": (f"original files + memory, i.e. total disk used ({where})", original + memory if original is not None and memory is not None else None),
     }
-    targets = [options[kind]] if kind in options else list(options.values())
+    # Unstated kind: download or generated. "total" is only used when the card says total.
+    targets = [options[kind]] if kind in options else [options["download"], options["generated"]]
     readings = []
     for label, n in targets:
         if n is None:
             readings.append(_reading(label, None, "uncheckable", "not_reported"))
+            continue
+        measured = f"{n:,} bytes = {n / 1e6:.2f} MB = {n / 2**20:.2f} MiB"
+        if N.file_size_matches(candidates, n):
+            readings.append(_reading(label, measured, "supported"))
+        elif s["size_partial"] and n < max(candidates) * (1 - N.FILE_SIZE_TOLERANCE):
+            # R6: a partial measurement is a lower bound; a value still below the claim proves nothing.
+            readings.append(_reading(label, measured, "uncheckable", "partial_measurement"))
         else:
-            measured = f"{n:,} bytes = {n / 1e6:.2f} MB = {n / 2**20:.2f} MiB"
-            readings.append(_reading(label, measured, "supported" if N.file_size_matches(candidates, n) else "contradicted"))
+            readings.append(_reading(label, measured, "contradicted"))
     return _result(readings, expected=f"{text} within 5% (MB or MiB)")
 
 

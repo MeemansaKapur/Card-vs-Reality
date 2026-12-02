@@ -1,0 +1,23 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: winvoker/turkish-sentiment-analysis-dataset
+sha: 4bd9103ad5f2
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: There are 492.782 labeled sentences.
+  type: row_count
+  expected: contradicted
+  measured: total 489,644 (the card means 492,782)
+  note: '''.'' is a thousands separator here; either reading is contradicted'
+- id: c2
+  quote: Therefore I created this dataset with 3 class.
+  type: label_set
+  expected: supported
+  measured: label values Negative, Notr, Positive
+- id: c3
+  quote: This dataset contains positive , negative and notr sentences
+  type: label_set
+  expected: supported
+  measured: label values Negative, Notr, Positive

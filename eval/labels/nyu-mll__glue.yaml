@@ -1,0 +1,477 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: nyu-mll/glue
+sha: bcdcba79d07b
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 10K<n<100K
+  type: size_category
+  expected: contradicted
+  measured: 'total 1,485,043; largest config qqp 795,241: both out'
+- id: c2
+  quote: Size of downloaded dataset files:** 1.00 GB
+  type: file_size
+  expected: contradicted
+  measured: original files 162.25 MB
+  size_kind: download
+- id: c3
+  quote: Size of the generated dataset:** 240.84 MB
+  type: file_size
+  expected: supported
+  measured: memory 233.36 MB (3.2% off)
+  size_kind: generated
+- id: c4
+  quote: Total amount of disk used:** 1.24 GB
+  type: file_size
+  expected: contradicted
+  measured: original + memory = 395.61 MB
+  size_kind: total
+- id: c5
+  quote: Size of downloaded dataset files:** 0.22 MB
+  type: file_size
+  expected: contradicted
+  measured: ax original 0.08 MB
+  config: ax
+  size_kind: download
+- id: c6
+  quote: Size of the generated dataset:** 0.24 MB
+  type: file_size
+  expected: contradicted
+  measured: ax memory 0.18 MB
+  config: ax
+  size_kind: generated
+- id: c7
+  quote: Total amount of disk used:** 0.46 MB
+  type: file_size
+  expected: contradicted
+  measured: ax original + memory = 0.26 MB
+  config: ax
+  size_kind: total
+- id: c8
+  quote: '"premise": "The cat sat on the mat.", "hypothesis": "The cat did not sit on the mat.", "label": -1, "idx: 0'
+  type: columns
+  expected: supported
+  measured: ax columns premise, hypothesis, label, idx
+  config: ax
+- id: c9
+  quote: Size of downloaded dataset files:** 0.38 MB
+  type: file_size
+  expected: contradicted
+  measured: cola original 0.33 MB (14% off)
+  config: cola
+  size_kind: download
+- id: c10
+  quote: Size of the generated dataset:** 0.61 MB
+  type: file_size
+  expected: contradicted
+  measured: cola memory 0.55 MB (10% off)
+  config: cola
+  size_kind: generated
+- id: c11
+  quote: Total amount of disk used:** 0.99 MB
+  type: file_size
+  expected: contradicted
+  measured: cola original + memory = 0.88 MB
+  config: cola
+  size_kind: total
+- id: c12
+  quote: '"sentence": "Our friends won''t buy this analysis, let alone the next one we propose.", "label": 1, "id": 0'
+  type: columns
+  expected: contradicted
+  measured: 'cola columns sentence, label, idx: there is no column id'
+  config: cola
+- id: c13
+  quote: Size of downloaded dataset files:** 312.78 MB
+  type: file_size
+  expected: contradicted
+  measured: mnli original 57.17 MB
+  config: mnli
+  size_kind: download
+- id: c14
+  quote: Size of the generated dataset:** 82.47 MB
+  type: file_size
+  expected: supported
+  measured: mnli memory 80.16 MB (2.8% off)
+  config: mnli
+  size_kind: generated
+- id: c15
+  quote: Total amount of disk used:** 395.26 MB
+  type: file_size
+  expected: contradicted
+  measured: mnli original + memory = 137.33 MB
+  config: mnli
+  size_kind: total
+- id: c16
+  quote: '"premise": "Conceptually cream skimming has two basic dimensions'
+  type: columns
+  expected: supported
+  measured: mnli columns premise, hypothesis, label, idx
+  config: mnli
+- id: c17
+  quote: 312.78 MB - **Size of the generated dataset:** 3.69 MB
+  type: file_size
+  expected: contradicted
+  measured: mnli_matched original 2.44 MB
+  config: mnli_matched
+  size_kind: download
+- id: c18
+  quote: Size of the generated dataset:** 3.69 MB
+  type: file_size
+  expected: contradicted
+  measured: mnli_matched memory 3.40 MB (7.9% off)
+  config: mnli_matched
+  size_kind: generated
+- id: c19
+  quote: Total amount of disk used:** 316.48 MB
+  type: file_size
+  expected: contradicted
+  measured: mnli_matched original + memory = 5.83 MB
+  config: mnli_matched
+  size_kind: total
+- id: c20
+  quote: '"premise": "Hierbas, ans seco, ans dulce, and frigola'
+  type: columns
+  expected: supported
+  measured: mnli_matched columns premise, hypothesis, label, idx
+  config: mnli_matched
+- id: c21
+  quote: 312.78 MB - **Size of the generated dataset:** 3.91 MB
+  type: file_size
+  expected: contradicted
+  measured: mnli_mismatched original 2.51 MB
+  config: mnli_mismatched
+  size_kind: download
+- id: c22
+  quote: Size of the generated dataset:** 3.91 MB
+  type: file_size
+  expected: contradicted
+  measured: mnli_mismatched memory 3.60 MB (7.9% off)
+  config: mnli_mismatched
+  size_kind: generated
+- id: c23
+  quote: Total amount of disk used:** 316.69 MB
+  type: file_size
+  expected: contradicted
+  measured: mnli_mismatched original + memory = 6.11 MB
+  config: mnli_mismatched
+  size_kind: total
+- id: c24
+  quote: '"premise": "What have you decided, what are you going to do?"'
+  type: columns
+  expected: supported
+  measured: mnli_mismatched columns premise, hypothesis, label, idx
+  config: mnli_mismatched
+- id: c25
+  quote: Size of the generated dataset:** 1.5 MB
+  type: file_size
+  expected: supported
+  measured: mrpc memory 1.47 MB
+  config: mrpc
+  size_kind: generated
+- id: c26
+  quote: Size of the generated dataset:** 28 MB
+  type: file_size
+  expected: supported
+  measured: qnli memory 27.64 MB
+  config: qnli
+  size_kind: generated
+- id: c27
+  quote: Size of the generated dataset:** 107 MB
+  type: file_size
+  expected: supported
+  measured: qqp memory 108.68 MB
+  config: qqp
+  size_kind: generated
+- id: c28
+  quote: Size of the generated dataset:** 1.9 MB
+  type: file_size
+  expected: supported
+  measured: rte memory 1.83 MB (3.9% off)
+  config: rte
+  size_kind: generated
+- id: c29
+  quote: Size of the generated dataset:** 4.9 MB
+  type: file_size
+  expected: contradicted
+  measured: sst2 memory 4,653,537 B = 4.65 MB (5.03% off, just outside 5%)
+  config: sst2
+  size_kind: generated
+- id: c30
+  quote: Size of the generated dataset:** 1.2 MB
+  type: file_size
+  expected: contradicted
+  measured: stsb memory 1.12 MB (6.7% off)
+  config: stsb
+  size_kind: generated
+- id: c31
+  quote: Size of the generated dataset:** 0.18 MB
+  type: file_size
+  expected: contradicted
+  measured: wnli memory 0.10 MB
+  config: wnli
+  size_kind: generated
+- id: c32
+  quote: '"sentence1": "Amrozi accused his brother'
+  type: columns
+  expected: supported
+  measured: mrpc columns sentence1, sentence2, label, idx
+  config: mrpc
+- id: c33
+  quote: '"question": "When did the third Digimon series begin?"'
+  type: columns
+  expected: supported
+  measured: qnli columns question, sentence, label, idx
+  config: qnli
+- id: c34
+  quote: '"question1": "How is the life of a math student?'
+  type: columns
+  expected: supported
+  measured: qqp columns question1, question2, label, idx
+  config: qqp
+- id: c35
+  quote: '"sentence1": "No Weapons of Mass Destruction Found in Iraq Yet."'
+  type: columns
+  expected: supported
+  measured: rte columns sentence1, sentence2, label, idx
+  config: rte
+- id: c36
+  quote: '"sentence": "hide new secretions from the parental units"'
+  type: columns
+  expected: supported
+  measured: sst2 columns sentence, label, idx
+  config: sst2
+- id: c37
+  quote: '"sentence1": "A plane is taking off."'
+  type: columns
+  expected: supported
+  measured: stsb columns sentence1, sentence2, label, idx
+  config: stsb
+- id: c38
+  quote: '"sentence1": "I stuck a pin through a carrot.'
+  type: columns
+  expected: supported
+  measured: wnli columns sentence1, sentence2, label, idx
+  config: wnli
+- id: c39
+  quote: '- `premise`: a `string` feature. - `hypothesis`: a `string` feature. - `label`: a classification label'
+  type: columns
+  expected: supported
+  measured: premise, hypothesis, label, idx (ax, mnli, mnli_matched, mnli_mismatched)
+  config: ax
+- id: c40
+  quote: possible values including `entailment` (0), `neutral` (1), `contradiction` (2)
+  type: label_set
+  expected: supported
+  measured: entailment, neutral, contradiction
+  config: ax
+- id: c41
+  quote: '- `sentence`: a `string` feature. - `label`: a classification label, with possible values including `unacceptable`
+    (0)'
+  type: columns
+  expected: supported
+  measured: cola columns sentence, label, idx
+  config: cola
+- id: c42
+  quote: possible values including `unacceptable` (0), `acceptable` (1)
+  type: label_set
+  expected: supported
+  measured: unacceptable, acceptable
+  config: cola
+- id: c43
+  quote: '- `sentence1`: a `string` feature. - `sentence2`: a `string` feature. - `label`: a classification label, with possible
+    values including `not_equivalent` (0)'
+  type: columns
+  expected: supported
+  measured: mrpc columns
+  config: mrpc
+- id: c44
+  quote: possible values including `not_equivalent` (0), `equivalent` (1)
+  type: label_set
+  expected: supported
+  measured: not_equivalent, equivalent
+  config: mrpc
+- id: c45
+  quote: '- `question`: a `string` feature. - `sentence`: a `string` feature.'
+  type: columns
+  expected: supported
+  measured: qnli columns
+  config: qnli
+- id: c46
+  quote: possible values including `entailment` (0), `not_entailment` (1)
+  type: label_set
+  expected: supported
+  measured: entailment, not_entailment (qnli, rte)
+  config: qnli
+- id: c47
+  quote: '- `question1`: a `string` feature. - `question2`: a `string` feature.'
+  type: columns
+  expected: supported
+  measured: qqp columns
+  config: qqp
+- id: c48
+  quote: possible values including `not_duplicate` (0), `duplicate` (1)
+  type: label_set
+  expected: supported
+  measured: not_duplicate, duplicate
+  config: qqp
+- id: c49
+  quote: '- `sentence1`: a `string` feature. - `sentence2`: a `string` feature. - `label`: a classification label, with possible
+    values including `entailment` (0)'
+  type: columns
+  expected: supported
+  measured: rte columns
+  config: rte
+- id: c50
+  quote: '- `sentence`: a `string` feature. - `label`: a classification label, with possible values including `negative` (0)'
+  type: columns
+  expected: supported
+  measured: sst2 columns
+  config: sst2
+- id: c51
+  quote: possible values including `negative` (0), `positive` (1)
+  type: label_set
+  expected: supported
+  measured: negative, positive
+  config: sst2
+- id: c52
+  quote: '- `sentence1`: a `string` feature. - `sentence2`: a `string` feature. - `label`: a float32 regression label'
+  type: columns
+  expected: supported
+  measured: stsb columns
+  config: stsb
+- id: c53
+  quote: '- `sentence1`: a `string` feature. - `sentence2`: a `string` feature. - `label`: a classification label, with possible
+    values including `not_entailment` (0)'
+  type: columns
+  expected: supported
+  measured: wnli columns
+  config: wnli
+- id: c54
+  quote: possible values including `not_entailment` (0), `entailment` (1)
+  type: label_set
+  expected: supported
+  measured: not_entailment, entailment
+  config: wnli
+- id: c55
+  quote: '|   |test|'
+  type: split_names
+  expected: supported
+  measured: 'ax: test'
+  config: ax
+- id: c56
+  quote: '|ax |1104|'
+  type: row_count
+  expected: supported
+  measured: ax/test 1,104
+  config: ax
+  split: test
+- id: c57
+  quote: '|    |train|validation|test|'
+  type: split_names
+  expected: supported
+  measured: 'cola: train, validation, test'
+  config: cola
+- id: c58
+  quote: '|cola| 8551|      1043|1063|'
+  type: row_count
+  expected: supported
+  measured: cola/train 8,551
+  config: cola
+  split: train
+- id: c59
+  quote: '|cola| 8551|      1043|1063|'
+  type: row_count
+  expected: supported
+  measured: cola/validation 1,043
+  config: cola
+  split: validation
+- id: c60
+  quote: '|cola| 8551|      1043|1063|'
+  type: row_count
+  expected: supported
+  measured: cola/test 1,063
+  config: cola
+  split: test
+- id: c61
+  quote: '|    |train |validation_matched|validation_mismatched|test_matched|test_mismatched|'
+  type: split_names
+  expected: supported
+  measured: 'mnli: all five splits'
+  config: mnli
+- id: c62
+  quote: '|mnli|392702|              9815|                 9832|        9796|           9847|'
+  type: row_count
+  expected: supported
+  measured: mnli/train 392,702
+  config: mnli
+  split: train
+- id: c63
+  quote: '|mnli|392702|              9815|                 9832|        9796|           9847|'
+  type: row_count
+  expected: supported
+  measured: mnli/validation_matched 9,815
+  config: mnli
+  split: validation_matched
+- id: c64
+  quote: '|mnli|392702|              9815|                 9832|        9796|           9847|'
+  type: row_count
+  expected: supported
+  measured: mnli/validation_mismatched 9,832
+  config: mnli
+  split: validation_mismatched
+- id: c65
+  quote: '|mnli|392702|              9815|                 9832|        9796|           9847|'
+  type: row_count
+  expected: supported
+  measured: mnli/test_matched 9,796
+  config: mnli
+  split: test_matched
+- id: c66
+  quote: '|mnli|392702|              9815|                 9832|        9796|           9847|'
+  type: row_count
+  expected: supported
+  measured: mnli/test_mismatched 9,847
+  config: mnli
+  split: test_mismatched
+- id: c67
+  quote: '|            |validation|test|'
+  type: split_names
+  expected: supported
+  measured: 'mnli_matched: validation, test'
+  config: mnli_matched
+- id: c68
+  quote: '|mnli_matched|      9815|9796|'
+  type: row_count
+  expected: supported
+  measured: mnli_matched/validation 9,815
+  config: mnli_matched
+  split: validation
+- id: c69
+  quote: '|mnli_matched|      9815|9796|'
+  type: row_count
+  expected: supported
+  measured: mnli_matched/test 9,796
+  config: mnli_matched
+  split: test
+- id: c70
+  quote: '|               |validation|test|'
+  type: split_names
+  expected: supported
+  measured: 'mnli_mismatched: validation, test'
+  config: mnli_mismatched
+- id: c71
+  quote: '|mnli_mismatched|      9832|9847|'
+  type: row_count
+  expected: supported
+  measured: mnli_mismatched/validation 9,832
+  config: mnli_mismatched
+  split: validation
+- id: c72
+  quote: '|mnli_mismatched|      9832|9847|'
+  type: row_count
+  expected: supported
+  measured: mnli_mismatched/test 9,847
+  config: mnli_mismatched
+  split: test

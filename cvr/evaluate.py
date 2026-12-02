@@ -30,9 +30,15 @@ def label_path(dataset_id: str) -> Path:
     return LABELS_DIR / f"{dataset_id.replace('/', '__')}.yaml"
 
 
-def load_labels(dataset_id: str) -> dict | None:
+def load_labels(dataset_id: str, include_unsigned: bool = False) -> dict | None:
+    """Labels count only once a person has signed them (labelled_by is not TODO...)."""
     p = label_path(dataset_id)
-    return yaml.safe_load(p.read_text(encoding="utf-8")) if p.exists() else None
+    if not p.exists():
+        return None
+    labels = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    if not include_unsigned and str(labels.get("labelled_by", "")).upper().startswith("TODO"):
+        return None
+    return labels
 
 
 def datasets_in_set(which: str) -> list[str]:
@@ -165,6 +171,14 @@ def evaluate(which: str, run_fn, runs_dir: Path, workers: int = 2, reuse: bool =
     }
     totals["claim_recall"] = round(totals["found"] / totals["labelled"], 3) if totals["labelled"] else None
     totals["verdict_accuracy"] = round(totals["verdict_correct"] / totals["found"], 3) if totals["found"] else None
+    # Macro averages: each dataset counts once, so cards with many claims (GLUE, AfriSenti) do not dominate.
+    with_claims = [s for s in scores if s["labelled"]]
+    with_found = [s for s in scores if s["found"]]
+    totals["macro_claim_recall"] = round(sum(s["found"] / s["labelled"] for s in with_claims) / len(with_claims), 3) if with_claims else None
+    totals["macro_verdict_accuracy"] = round(sum(s["verdict_correct"] / s["found"] for s in with_found) / len(with_found), 3) if with_found else None
+    # Datasets whose labels say "no claims": the agent should report none.
+    totals["no_claim_datasets_clean"] = f"{sum(1 for s in scores if not s['labelled'] and not s['extra_claims'])}/{sum(1 for s in scores if not s['labelled'])}"
+    totals["unreviewed_label_files"] = [d for d in labelled if str((load_labels(d) or {}).get("reviewed_by", "")).upper().startswith("TODO")]
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -178,8 +192,10 @@ def _markdown(which: str, totals: dict, scores: list[dict], skipped: list[str]) 
     lines = [
         f"# Evaluation: {which} set",
         "",
-        f"- Claim recall: {totals['found']}/{totals['labelled']} = {totals['claim_recall']}",
-        f"- Verdict accuracy (found claims): {totals['verdict_correct']}/{totals['found']} = {totals['verdict_accuracy']}",
+        f"- Claim recall: {totals['found']}/{totals['labelled']} = {totals['claim_recall']} (per-dataset average {totals['macro_claim_recall']})",
+        f"- Verdict accuracy (found claims): {totals['verdict_correct']}/{totals['found']} = {totals['verdict_accuracy']} "
+        f"(per-dataset average {totals['macro_verdict_accuracy']})",
+        f"- Datasets labelled as having no claims, where the agent also reported none: {totals['no_claim_datasets_clean']}",
         f"- False contradicted: {totals['false_contradicted']}",
         f"- Extra (unlabelled) agent claims to review: {totals['extra_claims']}",
         f"- Tokens: {totals['tokens_total']}, wall time: {totals['wall_s']}s",
@@ -199,4 +215,6 @@ def _markdown(which: str, totals: dict, scores: list[dict], skipped: list[str]) 
                 lines.append(f"- {s['dataset']} {d['label_id']}: expected **{d['expected']}**, got **{d['got']}**. \"{d['quote'][:100]}\"")
     if skipped:
         lines += ["", f"Skipped (no labels yet): {', '.join(skipped)}"]
+    if totals.get("unreviewed_label_files"):
+        lines += ["", f"WARNING: {len(totals['unreviewed_label_files'])} label files are drafts nobody has reviewed yet (reviewed_by: TODO)."]
     return "\n".join(lines) + "\n"

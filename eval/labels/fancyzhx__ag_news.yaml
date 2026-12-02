@@ -1,0 +1,62 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: fancyzhx/ag_news
+sha: eb185aade064
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 100K<n<1M
+  type: size_category
+  expected: supported
+  measured: total 127,600
+- id: c2
+  quote: Size of downloaded dataset files:** 31.33 MB
+  type: file_size
+  expected: contradicted
+  measured: original files 19.82 MB
+  size_kind: download
+- id: c3
+  quote: Size of the generated dataset:** 31.70 MB
+  type: file_size
+  expected: supported
+  measured: memory 30.95 MB (2.4% off)
+  size_kind: generated
+- id: c4
+  quote: Total amount of disk used:** 63.02 MB
+  type: file_size
+  expected: contradicted
+  measured: original + memory = 50.77 MB
+  size_kind: total
+- id: c5
+  quote: '"label": 3, "text": "New iPad released'
+  type: columns
+  expected: supported
+  measured: columns text, label
+- id: c6
+  quote: '- `text`: a `string` feature. - `label`: a classification label'
+  type: columns
+  expected: supported
+  measured: columns text, label
+- id: c7
+  quote: possible values including `World` (0), `Sports` (1), `Business` (2), `Sci/Tech` (3)
+  type: label_set
+  expected: supported
+  measured: ClassLabel World, Sports, Business, Sci/Tech
+- id: c8
+  quote: '| name  |train |test|'
+  type: split_names
+  expected: supported
+  measured: splits train, test
+- id: c9
+  quote: '|default|120000|7600|'
+  type: row_count
+  expected: supported
+  measured: train 120,000
+  split: train
+- id: c10
+  quote: '|default|120000|7600|'
+  type: row_count
+  expected: supported
+  measured: test 7,600
+  split: test

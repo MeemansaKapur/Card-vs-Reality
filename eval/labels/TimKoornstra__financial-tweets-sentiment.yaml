@@ -1,0 +1,41 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: TimKoornstra/financial-tweets-sentiment
+sha: bba602698fd6
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 10K<n<100K
+  type: size_category
+  expected: supported
+  measured: total 38,091
+- id: c2
+  quote: '**Tweet**: The text of the tweet ... **Sentiment**: A numerical label'
+  type: columns
+  expected: supported
+  measured: columns tweet, sentiment, url
+  note: card capitalises the names; columns are tweet and sentiment (case only)
+- id: c3
+  quote: (1 for bullish, 2 for bearish, and 0 for neutral)
+  type: label_set
+  expected: supported
+  measured: ClassLabel neutral, bullish, bearish
+- id: c4
+  quote: '**Bullish Sentiments**: 17,368'
+  type: label_counts
+  expected: supported
+  measured: bullish 17,368
+  class_name: bullish
+- id: c5
+  quote: '**Bearish Sentiments**: 8,542'
+  type: label_counts
+  expected: supported
+  measured: bearish 8,542
+  class_name: bearish
+- id: c6
+  quote: '**Neutral Sentiments**: 12,181'
+  type: label_counts
+  expected: supported
+  measured: neutral 12,181
+  class_name: neutral

@@ -1,0 +1,145 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: pythainlp/wisesight_sentiment
+sha: 85a79ed83342
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 10K<n<100K
+  type: size_category
+  expected: supported
+  measured: total 26,703
+- id: c2
+  quote: '- Labels: {"pos": 0, "neu": 1, "neg": 2, "q": 3}'
+  type: label_set
+  expected: supported
+  measured: ClassLabel pos, neu, neg, q
+- id: c3
+  quote: '- Size: 26,737 messages'
+  type: row_count
+  expected: contradicted
+  measured: total 26,703
+- id: c4
+  quote: '{''category'': ''pos'', ''texts'': ''น่าสนนน''}'
+  type: columns
+  expected: supported
+  measured: columns texts, category
+- id: c5
+  quote: '- `texts`: texts - `category`: sentiment of texts'
+  type: columns
+  expected: supported
+  measured: columns texts, category
+- id: c6
+  quote: ranging from `pos` (positive; 0), `neu` (neutral; 1), `neg` (negative; 2) and `q` (question; 3)
+  type: label_set
+  expected: supported
+  measured: ClassLabel pos, neu, neg, q
+- id: c7
+  quote: '|           | train | valid | test  |'
+  type: split_names
+  expected: supported
+  measured: splits train, validation, test
+  note: '''valid'' abbreviates ''validation'''
+- id: c8
+  quote: '| # samples | 21628 | 2404  | 2671  |'
+  type: row_count
+  expected: supported
+  measured: train 21,628
+  split: train
+- id: c9
+  quote: '| # samples | 21628 | 2404  | 2671  |'
+  type: row_count
+  expected: supported
+  measured: validation 2,404
+  split: validation
+- id: c10
+  quote: '| # samples | 21628 | 2404  | 2671  |'
+  type: row_count
+  expected: supported
+  measured: test 2,671
+  split: test
+- id: c11
+  quote: '| # neu     | 11795 | 1291  | 1453  |'
+  type: label_counts
+  expected: supported
+  measured: 'neu in train: 11795'
+  split: train
+  class_name: neu
+- id: c12
+  quote: '| # neu     | 11795 | 1291  | 1453  |'
+  type: label_counts
+  expected: supported
+  measured: 'neu in validation: 1291'
+  split: validation
+  class_name: neu
+- id: c13
+  quote: '| # neu     | 11795 | 1291  | 1453  |'
+  type: label_counts
+  expected: supported
+  measured: 'neu in test: 1453'
+  split: test
+  class_name: neu
+- id: c14
+  quote: '| # neg     | 5491  | 637   | 683   |'
+  type: label_counts
+  expected: supported
+  measured: 'neg in train: 5491'
+  split: train
+  class_name: neg
+- id: c15
+  quote: '| # neg     | 5491  | 637   | 683   |'
+  type: label_counts
+  expected: supported
+  measured: 'neg in validation: 637'
+  split: validation
+  class_name: neg
+- id: c16
+  quote: '| # neg     | 5491  | 637   | 683   |'
+  type: label_counts
+  expected: supported
+  measured: 'neg in test: 683'
+  split: test
+  class_name: neg
+- id: c17
+  quote: '| # pos     | 3866  | 434   | 478   |'
+  type: label_counts
+  expected: supported
+  measured: 'pos in train: 3866'
+  split: train
+  class_name: pos
+- id: c18
+  quote: '| # pos     | 3866  | 434   | 478   |'
+  type: label_counts
+  expected: supported
+  measured: 'pos in validation: 434'
+  split: validation
+  class_name: pos
+- id: c19
+  quote: '| # pos     | 3866  | 434   | 478   |'
+  type: label_counts
+  expected: supported
+  measured: 'pos in test: 478'
+  split: test
+  class_name: pos
+- id: c20
+  quote: '| # q       | 476   | 42    | 57    |'
+  type: label_counts
+  expected: supported
+  measured: 'q in train: 476'
+  split: train
+  class_name: q
+- id: c21
+  quote: '| # q       | 476   | 42    | 57    |'
+  type: label_counts
+  expected: supported
+  measured: 'q in validation: 42'
+  split: validation
+  class_name: q
+- id: c22
+  quote: '| # q       | 476   | 42    | 57    |'
+  type: label_counts
+  expected: supported
+  measured: 'q in test: 57'
+  split: test
+  class_name: q

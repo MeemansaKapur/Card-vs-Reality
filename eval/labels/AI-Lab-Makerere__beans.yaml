@@ -1,0 +1,55 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: AI-Lab-Makerere/beans
+sha: 27aa014ce09b
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 1K<n<10K
+  type: size_category
+  expected: supported
+  measured: total 1,295
+- id: c2
+  quote: '''image_file_path'': ''/root/.cache/huggingface/datasets/downloads/extracted/'
+  type: columns
+  expected: supported
+  measured: columns image_file_path, image, labels
+- id: c3
+  quote: '- `image_file_path`: a `string` filepath to an image. - `image`: A `PIL.Image.Image` object containing the image.'
+  type: columns
+  expected: supported
+  measured: columns image_file_path, image, labels
+- id: c4
+  quote: '- `labels`: an `int` classification label.'
+  type: columns
+  expected: supported
+  measured: column labels
+- id: c5
+  quote: '"angular_leaf_spot": 0, "bean_rust": 1, "healthy": 2,'
+  type: label_set
+  expected: supported
+  measured: ClassLabel angular_leaf_spot, bean_rust, healthy
+- id: c6
+  quote: '|             |train|validation|test|'
+  type: split_names
+  expected: supported
+  measured: splits train, validation, test
+- id: c7
+  quote: '|# of examples|1034 |133       |128 |'
+  type: row_count
+  expected: supported
+  measured: train 1,034
+  split: train
+- id: c8
+  quote: '|# of examples|1034 |133       |128 |'
+  type: row_count
+  expected: supported
+  measured: validation 133
+  split: validation
+- id: c9
+  quote: '|# of examples|1034 |133       |128 |'
+  type: row_count
+  expected: supported
+  measured: test 128
+  split: test

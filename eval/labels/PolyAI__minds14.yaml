@@ -1,0 +1,82 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: PolyAI/minds14
+sha: 40ce77cb32a3
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 10K<n<100K
+  type: size_category
+  expected: ambiguous
+  measured: total 16,336 (in); largest config 'all' 8,168 (out)
+- id: c2
+  quote: Total amount of disk used:** ca. 500 MB
+  type: file_size
+  expected: contradicted
+  measured: 'original 1,133 MB, memory 1,422 MB, sum 2,556 MB: no reading near 500 MB'
+  size_kind: total
+- id: c3
+  quote: It covers 14 intents
+  type: label_set
+  expected: supported
+  measured: intent_class has 14 classes
+  column: intent_class
+- id: c4
+  quote: spoken examples in 14 diverse language varieties
+  type: label_set
+  expected: supported
+  measured: lang_id has 14 classes
+  column: lang_id
+- id: c5
+  quote: audio_input = minds_14["train"][0]["audio"]
+  type: columns
+  expected: supported
+  measured: column audio exists
+- id: c6
+  quote: intent_class = minds_14["train"][0]["intent_class"]
+  type: columns
+  expected: supported
+  measured: column intent_class exists
+- id: c7
+  quote: '- Size of downloaded dataset files: 471 MB'
+  type: file_size
+  expected: contradicted
+  measured: fr-FR original files 32.61 MB
+  config: fr-FR
+  size_kind: download
+- id: c8
+  quote: '- Size of the generated dataset: 300 KB'
+  type: file_size
+  expected: contradicted
+  measured: fr-FR memory 36.20 MB
+  config: fr-FR
+  size_kind: generated
+- id: c9
+  quote: '- Total amount of disk used: 471 MB'
+  type: file_size
+  expected: contradicted
+  measured: fr-FR original + memory = 68.81 MB
+  config: fr-FR
+  size_kind: total
+- id: c10
+  quote: '"path": "fr-FR~ADDRESS/response_4.wav", "audio": {'
+  type: columns
+  expected: supported
+  measured: columns path, audio, transcription, english_transcription, intent_class, lang_id
+  config: fr-FR
+- id: c11
+  quote: '- **path** (str): Path to the audio file - **audio** (dict):'
+  type: columns
+  expected: supported
+  measured: columns path, audio, transcription, english_transcription, intent_class, lang_id
+- id: c12
+  quote: Every config only has the `"train"` split
+  type: split_names
+  expected: supported
+  measured: every config has only train
+- id: c13
+  quote: containing of *ca.* 600 examples
+  type: row_count
+  expected: contradicted
+  measured: ca. 600 allows 540..660 (R2); es-ES 486, zh-CN 502, fr-FR 539, ru-RU 539, it-IT 696, all 8,168 fall outside

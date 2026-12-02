@@ -1,0 +1,89 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: ylecun/mnist
+sha: 77f3279092a1
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 10K<n<100K
+  type: size_category
+  expected: uncheckable
+  measured: viewer off, /size reports 0 rows (R5)
+  reason: no_viewer
+- id: c2
+  quote: The MNIST dataset consists of 70,000 28x28 black-and-white images
+  type: row_count
+  expected: uncheckable
+  measured: viewer off
+  reason: no_viewer
+- id: c3
+  quote: There are 60,000 images in the training dataset
+  type: row_count
+  expected: uncheckable
+  measured: viewer off
+  reason: no_viewer
+- id: c4
+  quote: 10,000 images in the validation dataset
+  type: row_count
+  expected: uncheckable
+  measured: viewer off
+  reason: no_viewer
+- id: c5
+  quote: one class per digit so a total of 10 classes
+  type: label_set
+  expected: uncheckable
+  measured: viewer off
+  reason: no_viewer
+- id: c6
+  quote: with 7,000 images (6,000 train images and 1,000 test images) per class
+  type: label_counts
+  expected: uncheckable
+  measured: viewer off
+  reason: no_viewer
+  number: 7,000
+- id: c7
+  quote: with 7,000 images (6,000 train images and 1,000 test images) per class
+  type: label_counts
+  expected: uncheckable
+  measured: viewer off
+  reason: no_viewer
+  number: 6,000
+- id: c8
+  quote: with 7,000 images (6,000 train images and 1,000 test images) per class
+  type: label_counts
+  expected: uncheckable
+  measured: viewer off
+  reason: no_viewer
+  number: 1,000
+- id: c9
+  quote: '''image'': <PIL.PngImagePlugin.PngImageFile image mode=L size=28x28 at 0x276021F6DD8>, ''label'': 5'
+  type: columns
+  expected: uncheckable
+  measured: viewer off
+  reason: no_viewer
+- id: c10
+  quote: '- `image`: A `PIL.Image.Image` object containing the 28x28 image. ... - `label`: an integer between 0 and 9 representing
+    the digit.'
+  type: columns
+  expected: uncheckable
+  measured: viewer off
+  reason: no_viewer
+- id: c11
+  quote: The data is split into training and test set.
+  type: split_names
+  expected: uncheckable
+  measured: viewer off
+  reason: no_viewer
+- id: c12
+  quote: The training set contains 60,000 images
+  type: row_count
+  expected: uncheckable
+  measured: viewer off
+  reason: no_viewer
+- id: c13
+  quote: and the test set 10,000 images
+  type: row_count
+  expected: uncheckable
+  measured: viewer off
+  reason: no_viewer

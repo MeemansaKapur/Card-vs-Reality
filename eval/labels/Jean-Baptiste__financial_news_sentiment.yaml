@@ -1,0 +1,28 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: Jean-Baptiste/financial_news_sentiment
+sha: 547fa98342d2
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 1K<n<10K
+  type: size_category
+  expected: supported
+  measured: total 1,779
+- id: c2
+  quote: Manually validated sentiment for ~2000 Canadian news articles.
+  type: row_count
+  expected: contradicted
+  measured: total 1,779; ~2000 allows 1,800..2,200 (R2)
+- id: c3
+  quote: The dataset also include a column topic
+  type: columns
+  expected: supported
+  measured: column topic exists
+- id: c4
+  quote: 'one of the following value: * acquisition * other'
+  type: label_set
+  expected: uncheckable
+  measured: topic is an int64 column (0..9); its value names are not in the data
+  reason: no_statistics

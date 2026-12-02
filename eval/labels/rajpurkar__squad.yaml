@@ -1,0 +1,64 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: rajpurkar/squad
+sha: 7b6d24c440a3
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 10K<n<100K
+  type: size_category
+  expected: supported
+  measured: total 98,169
+- id: c2
+  quote: SQuAD 1.1 contains 100,000+ question-answer pairs on 500+ articles.
+  type: row_count
+  expected: contradicted
+  measured: total 98,169 < 100,000
+  note: the hosted data has no test split; the full benchmark with its hidden test set is larger
+- id: c3
+  quote: Size of downloaded dataset files:** 35.14 MB
+  type: file_size
+  expected: contradicted
+  measured: original files 16.28 MB
+  size_kind: download
+- id: c4
+  quote: Size of the generated dataset:** 89.92 MB
+  type: file_size
+  expected: contradicted
+  measured: memory 28.17 MB
+  size_kind: generated
+- id: c5
+  quote: Total amount of disk used:** 125.06 MB
+  type: file_size
+  expected: contradicted
+  measured: original + memory = 44.45 MB
+  size_kind: total
+- id: c6
+  quote: '"context": "This is a test context.", "id": "1", "question": "Is this a test?", "title": "train test"'
+  type: columns
+  expected: supported
+  measured: columns id, title, context, question, answers
+- id: c7
+  quote: '- `id`: a `string` feature. - `title`: a `string` feature. - `context`: a `string` feature. - `question`: a `string`
+    feature. - `answers`: a dictionary feature containing:'
+  type: columns
+  expected: supported
+  measured: columns id, title, context, question, answers
+- id: c8
+  quote: '|   name   |train|validation|'
+  type: split_names
+  expected: supported
+  measured: splits train, validation
+- id: c9
+  quote: '|plain_text|87599|     10570|'
+  type: row_count
+  expected: supported
+  measured: train 87,599
+  split: train
+- id: c10
+  quote: '|plain_text|87599|     10570|'
+  type: row_count
+  expected: supported
+  measured: validation 10,570
+  split: validation

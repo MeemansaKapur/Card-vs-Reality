@@ -1,0 +1,64 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: openai/gsm8k
+sha: 740312add88f
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 1K<n<10K
+  type: size_category
+  expected: ambiguous
+  measured: total 17,584 (out); largest config 8,792 (in)
+- id: c2
+  quote: a dataset of 8.5K high quality linguistically diverse grade school math word problems
+  type: row_count
+  expected: contradicted
+  measured: 8.5K rounds to 8,450..8,550; each config has 8,792, total 17,584
+- id: c3
+  quote: '''question'': ''Natalia sold clips to 48 of her friends in April'
+  type: columns
+  expected: supported
+  measured: columns question, answer
+  config: main
+  note: the same opening text appears in the socratic example; label covers the first occurrence
+- id: c4
+  quote: '- question: The question string to a grade school math problem. - answer: The full solution string'
+  type: columns
+  expected: supported
+  measured: columns question, answer
+- id: c5
+  quote: '| name   |train|validation|'
+  type: split_names
+  expected: contradicted
+  measured: splits are train, test; no validation
+- id: c6
+  quote: '|main    | 7473|      1319|'
+  type: row_count
+  expected: supported
+  measured: main/train 7,473
+  config: main
+  split: train
+- id: c7
+  quote: '|main    | 7473|      1319|'
+  type: row_count
+  expected: supported
+  measured: main/test 1,319
+  config: main
+  split: test
+  note: the table calls this split 'validation'; the count matches test
+- id: c8
+  quote: '|socratic| 7473|      1319|'
+  type: row_count
+  expected: supported
+  measured: socratic/train 7,473
+  config: socratic
+  split: train
+- id: c9
+  quote: '|socratic| 7473|      1319|'
+  type: row_count
+  expected: supported
+  measured: socratic/test 1,319
+  config: socratic
+  split: test
+  note: the table calls this split 'validation'; the count matches test

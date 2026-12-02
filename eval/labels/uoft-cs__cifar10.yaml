@@ -1,62 +1,83 @@
-# Worked example of a hand label. The values come from the feasibility check on 2026-12-02.
-# Review it before relying on it, then label the other datasets the same way, by hand,
-# before the agent runs on them.
+# Hand labels. Drafted by the AI coding assistant from the label sheet (card + measured facts).
+# NOTE: revised AFTER one agent run on this dataset had been seen (run 20261202T134631Z); the other
+# datasets were labelled without running the agent. Review every entry, then set reviewed_by to your name.
 dataset: uoft-cs/cifar10
-sha: 0b2714987fa4  # first 12 chars of the commit SHA the labels were made at
-labelled_by: TODO-your-name
+sha: 0b2714987fa4
+labelled_by: assistant-draft
+reviewed_by: TODO
 claims:
-  - id: c1
-    quote: "consists of 60000 32x32 colour images"
-    type: row_count
-    expected: supported
-    measured: "60000 rows total (/size)"
-  - id: c2
-    quote: "in 10 classes"
-    type: label_set
-    expected: supported
-    measured: "label n_unique = 10 (/statistics, train and test)"
-  - id: c3
-    quote: "with 6000 images per class"
-    type: label_counts
-    expected: supported
-    measured: "5000 train + 1000 test = 6000 for every class; needs summing across splits"
-  - id: c4
-    quote: "There are 50000 training images and 10000 test images"
-    type: row_count
-    expected: supported
-    measured: "train 50000, test 10000 (/size)"
-  - id: c5
-    quote: "divided into five training batches and one test batch, each with 10000 images"
-    type: row_count
-    expected: uncheckable
-    reason: not_in_data  # the Hub version has no batch structure
-  - id: c6
-    quote: "The test batch contains exactly 1000 randomly-selected images from each class"
-    type: label_counts
-    expected: supported
-    measured: "test: 1000 per class (/statistics)"
-  - id: c7
-    quote: "the training batches contain exactly 5000 images from each class"
-    type: label_counts
-    expected: supported
-    measured: "train: 5000 per class (/statistics)"
-  - id: c8
-    quote: 'accessing the image column: `dataset[0]["image"]`'
-    type: columns
-    expected: contradicted
-    measured: "columns are img, label (/info); no column named image"
-  - id: c9
-    quote: "label: 0-9 with the following correspondence 0 airplane ... 9 truck"
-    type: label_set
-    expected: supported
-    measured: "class_label names in /info match 0..9 in order"
-  - id: c10
-    quote: "size_categories: 10K<n<100K"
-    type: size_category
-    expected: supported
-    measured: "total 60000, largest config 60000"
-  # Not labelled as claims:
-  # - "32x32": the image statistic has a min and max of 32, but I haven't checked whether it measures width,
-  #   height or both. Check the /statistics docs before deciding.
-  # - "Languages: English": language claims are out of scope for v1, and it doesn't apply to images anyway.
-  # - the dataset_info block is excluded (see SPEC.md, "What counts as a claim").
+- id: c1
+  quote: consists of 60000 32x32 colour images
+  type: row_count
+  expected: supported
+  measured: 60,000 rows total (/size)
+- id: c2
+  quote: in 10 classes
+  type: label_set
+  expected: supported
+  measured: label n_unique = 10
+- id: c3
+  quote: with 6000 images per class
+  type: label_counts
+  expected: supported
+  measured: 5,000 train + 1,000 test = 6,000 for every class
+- id: c4
+  quote: There are 50000 training images
+  type: row_count
+  expected: supported
+  measured: train 50,000
+  split: train
+- id: c5
+  quote: and 10000 test images
+  type: row_count
+  expected: supported
+  measured: test 10,000
+  split: test
+- id: c6
+  quote: divided into five training batches and one test batch, each with 10000 images
+  type: row_count
+  expected: uncheckable
+  measured: the Hub version has no batch structure
+  reason: not_in_data
+- id: c7
+  quote: The test batch contains exactly 1000 randomly-selected images from each class
+  type: label_counts
+  expected: supported
+  measured: 'test: 1,000 per class'
+  split: test
+- id: c8
+  quote: the training batches contain exactly 5000 images from each class
+  type: label_counts
+  expected: supported
+  measured: 'train: 5,000 per class'
+  split: train
+- id: c9
+  quote: 'accessing the image column: `dataset[0]["image"]`'
+  type: columns
+  expected: contradicted
+  measured: columns are img, label; no column named image
+- id: c10
+  quote: 'label: 0-9 with the following correspondence 0 airplane ... 9 truck'
+  type: label_set
+  expected: supported
+  measured: class_label names match 0..9 in order
+- id: c11
+  quote: 10K<n<100K
+  type: size_category
+  expected: supported
+  measured: total 60,000 = largest config
+- id: c12
+  quote: '''img'': <PIL.PngImagePlugin.PngImageFile image mode=RGB size=32x32 at 0x201FA6EE748>, ''label'': 0'
+  type: columns
+  expected: supported
+  measured: columns img, label
+- id: c13
+  quote: '- img: A `PIL.Image.Image` object containing the 32x32 image.'
+  type: columns
+  expected: supported
+  measured: column img exists
+- id: c14
+  quote: Train and Test
+  type: split_names
+  expected: supported
+  measured: splits train, test

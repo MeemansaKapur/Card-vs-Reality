@@ -76,3 +76,30 @@ def test_gated_dataset_is_uncheckable():
     routes[("meta", None)] = (200, {"sha": "abc", "gated": "auto"})
     r = check(view_for(routes, "x/y"), {"quote": "10 rows", "claim_type": "row_count", "number_text": "10"}, [])
     assert r == {"verdict": "uncheckable", "reason": "gated", "readings": []}
+
+
+def test_total_disk_used_is_original_plus_memory():
+    # synthetic_routes: original 1000 B, memory 2000 B -> total 3000 B
+    v = view_for(synthetic_routes({"default": {"train": 10}}), "x/y")
+    r = check(v, {"quote": "Total amount of disk used: 0.003 MB", "claim_type": "file_size", "number_text": "0.003 MB", "size_kind": "total"}, [])
+    assert r["verdict"] == "supported"
+
+
+def test_partial_file_size_below_claim_is_uncheckable_not_contradicted():
+    v = view_for(synthetic_routes({"en": {"train": 10}}, partial=True), "x/y")
+    r = check(v, {"quote": "en: 305GB", "claim_type": "file_size", "number_text": "305GB", "size_kind": "generated"}, [])
+    assert r["verdict"] == "uncheckable" and r["reason"] == "partial_measurement"
+
+
+def test_contradicted_plus_unmeasured_reading_is_uncheckable():
+    from cvr.checks import combine
+
+    assert combine([{"verdict": "contradicted"}, {"verdict": "uncheckable"}]) == "uncheckable"
+    assert combine([{"verdict": "contradicted"}, {"verdict": "contradicted"}]) == "contradicted"
+    assert combine([{"verdict": "supported"}, {"verdict": "contradicted"}]) == "ambiguous"
+
+
+def test_whole_dataset_row_count_uses_the_total_only():
+    v = view_for(synthetic_routes({"a": {"train": 60_000}, "b": {"train": 51_718}}), "x/y")
+    r = check(v, {"quote": "covering 110,000+ tweets", "claim_type": "row_count", "number_text": "110,000+"}, [])
+    assert r["verdict"] == "supported" and len(r["readings"]) == 1

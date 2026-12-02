@@ -1,0 +1,80 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: cornell-movie-review-data/rotten_tomatoes
+sha: aa13bc287fa6
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 1K<n<10K
+  type: size_category
+  expected: contradicted
+  measured: total 10,662 = largest config (one config)
+- id: c2
+  quote: Size of downloaded dataset files:** 0.49 MB
+  type: file_size
+  expected: contradicted
+  measured: original files 0.88 MB
+  size_kind: download
+- id: c3
+  quote: Size of the generated dataset:** 1.34 MB
+  type: file_size
+  expected: supported
+  measured: memory 1.34 MB
+  size_kind: generated
+- id: c4
+  quote: Total amount of disk used:** 1.84 MB
+  type: file_size
+  expected: contradicted
+  measured: original + memory = 2.23 MB (21% off)
+  size_kind: total
+- id: c5
+  quote: containing 5,331 positive and 5,331 negative
+  type: label_counts
+  expected: supported
+  measured: pos 4,265 + 533 + 533 = 5,331
+  class_name: pos
+- id: c6
+  quote: containing 5,331 positive and 5,331 negative
+  type: label_counts
+  expected: supported
+  measured: neg 4,265 + 533 + 533 = 5,331
+  class_name: neg
+- id: c7
+  quote: '"label": 1, "text": "Sometimes the days and nights just drag on'
+  type: columns
+  expected: supported
+  measured: columns text, label
+- id: c8
+  quote: '- `text`: a `string` feature. - `label`: a classification label'
+  type: columns
+  expected: supported
+  measured: columns text, label
+- id: c9
+  quote: possible values including `neg` (0), `pos` (1)
+  type: label_set
+  expected: supported
+  measured: ClassLabel neg, pos
+- id: c10
+  quote: '| name  |train|validation|test|'
+  type: split_names
+  expected: supported
+  measured: splits train, validation, test
+- id: c11
+  quote: '|default| 8530|      1066|1066|'
+  type: row_count
+  expected: supported
+  measured: train 8,530
+  split: train
+- id: c12
+  quote: '|default| 8530|      1066|1066|'
+  type: row_count
+  expected: supported
+  measured: validation 1,066
+  split: validation
+- id: c13
+  quote: '|default| 8530|      1066|1066|'
+  type: row_count
+  expected: supported
+  measured: test 1,066
+  split: test

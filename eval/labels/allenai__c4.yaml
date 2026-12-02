@@ -1,0 +1,101 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: allenai/c4
+sha: 1588ec454efa
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: '- n<1K'
+  type: size_category
+  expected: contradicted
+  measured: partial total 114,005,516 and largest config 5,539,788 already exceed 1K
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only
+- id: c2
+  quote: '- 1K<n<10K'
+  type: size_category
+  expected: contradicted
+  measured: both partial readings already exceed 10K
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only
+- id: c3
+  quote: '- 10K<n<100K'
+  type: size_category
+  expected: contradicted
+  measured: both partial readings already exceed 100K
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only
+- id: c4
+  quote: '- 100K<n<1M'
+  type: size_category
+  expected: contradicted
+  measured: both partial readings already exceed 1M
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only
+- id: c5
+  quote: '- 1M<n<10M'
+  type: size_category
+  expected: uncheckable
+  measured: total already exceeds 10M; largest config (5.5M so far) cannot be judged
+  reason: partial_measurement
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only; one reading
+    is unknown, so R3 cannot be applied
+- id: c6
+  quote: '- 10M<n<100M'
+  type: size_category
+  expected: uncheckable
+  measured: total already exceeds 100M; largest config cannot be judged
+  reason: partial_measurement
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only
+- id: c7
+  quote: '- 100M<n<1B'
+  type: size_category
+  expected: uncheckable
+  measured: partial total 114M is in range so far; true total unknown
+  reason: partial_measurement
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only
+- id: c8
+  quote: '- 1B<n<10B'
+  type: size_category
+  expected: uncheckable
+  measured: partial readings are below the range; true values unknown
+  reason: partial_measurement
+  note: a list of size categories probably describes per-config sizes; SPEC R3 judges total and largest config only
+- id: c9
+  quote: '- `en`: 305GB'
+  type: file_size
+  expected: uncheckable
+  measured: 'en: original files not reported; memory 5.83 GB is a partial measurement'
+  reason: partial_measurement
+  config: en
+- id: c10
+  quote: '- `en.noclean`: 2.3TB'
+  type: file_size
+  expected: uncheckable
+  measured: 'en.noclean: original not reported; memory 10.01 GB is partial'
+  reason: partial_measurement
+  config: en.noclean
+- id: c11
+  quote: '- `en.noblocklist`: 380GB'
+  type: file_size
+  expected: uncheckable
+  measured: 'en.noblocklist: original not reported; memory 6.03 GB is partial'
+  reason: partial_measurement
+  config: en.noblocklist
+- id: c12
+  quote: '- `realnewslike`: 15GB'
+  type: file_size
+  expected: uncheckable
+  measured: 'realnewslike: original not reported; memory 5.04 GB is partial'
+  reason: partial_measurement
+  config: realnewslike
+- id: c13
+  quote: '- `multilingual` (mC4): 9.7TB'
+  type: file_size
+  expected: uncheckable
+  measured: there is no config named multilingual on the Hub
+  reason: not_in_data
+- id: c14
+  quote: This will download 13TB to your local drive.
+  type: file_size
+  expected: uncheckable
+  measured: original file bytes are not reported; memory 445.5 GB is partial
+  reason: partial_measurement
+  size_kind: download

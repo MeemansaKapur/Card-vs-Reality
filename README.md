@@ -28,6 +28,7 @@ python -m cvr show latest              # readable timeline of the latest run
 python -m cvr eval --set dev           # run and score every dataset that has hand labels
 python -m cvr eval --set dev --reuse   # score the latest existing runs without calling the model
 python -m cvr models                   # Gemini models your key can use
+python -m cvr label --set dev          # label sheets (card + measured facts) and empty label files
 python -m pytest -q                    # offline tests (no network, no key)
 ```
 

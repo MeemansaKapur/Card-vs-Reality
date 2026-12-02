@@ -67,8 +67,11 @@ DECLARATIONS = [
                 "category": {"type": "string", "description": "For size_category, e.g. '10K<n<100K'."},
                 "size_kind": {
                     "type": "string",
-                    "enum": ["download", "generated", "unknown"],
-                    "description": "For file_size: downloaded files, generated/in-memory dataset, or not stated.",
+                    "enum": ["download", "generated", "total", "unknown"],
+                    "description": (
+                        "For file_size: 'download' (downloaded files), 'generated' (generated / in-memory dataset), "
+                        "'total' (total disk used), or 'unknown' when the card does not say."
+                    ),
                 },
             },
             "required": ["quote", "claim_type"],

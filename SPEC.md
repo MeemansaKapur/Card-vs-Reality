@@ -52,9 +52,11 @@ The costliest error is a false `contradicted`, because it accuses a dataset auth
 - **R4, file sizes:** compare against both MB (10⁶ bytes) and MiB (2²⁰ bytes) with ±5% tolerance.
   - "downloaded files" maps to `num_bytes_original_files`.
   - "generated dataset" or "in memory" maps to `num_bytes_memory`.
+  - "total amount of disk used" maps to original files + memory. Older cards follow this convention; it was added after labelling found the phrase in 8 of 25 cards.
   - If the card does not say which size it means, both readings are checked. The verdict is `ambiguous` only when they disagree.
 - **R5, missing measurements:** if the viewer is disabled, or `/size` reports 0 rows while `/is-valid` says `viewer: false`, the verdict is `uncheckable/no_viewer`. **The agent must never report `contradicted` because a measurement is missing.** This rule comes from the feasibility check, where `ylecun/mnist` returned HTTP 200 from `/size` with 0 rows.
-- **R6, partial data:** if `/size` or `/statistics` reports `partial: true`, exact claims become `uncheckable/partial_measurement`. Range claims may still be judged when the partial measurement already exceeds the range.
+- **R6, partial data:** if `/size` or `/statistics` reports `partial: true`, exact claims become `uncheckable/partial_measurement`. Range claims and file sizes may still be judged when the partial measurement already exceeds what the claim allows.
+- **Combining readings:** a claim is `contradicted` only when every reading was measured and fails. When one reading fails and another could not be measured, the verdict is `uncheckable`. A row count with no config or split refers to the whole dataset, so it has one reading: the total.
 - **R7, fixed commit:** each run records the dataset commit SHA from `/api/datasets/{id}` and reads the card at that SHA. The dataset viewer only measures the latest revision. If the commit changes during a run, the run is marked stale.
 - **R8, arithmetic belongs to code:** the LLM extracts claims and maps each one to a measurement. Code fetches values, does the arithmetic and applies R1–R6. The LLM never produces a measured number.
 

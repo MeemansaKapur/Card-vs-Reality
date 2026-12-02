@@ -1,0 +1,81 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: stanfordnlp/imdb
+sha: e6281661ce1c
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims:
+- id: c1
+  quote: 10K<n<100K
+  type: size_category
+  expected: supported
+  measured: total 100,000 = largest config; boundary counts (R3)
+- id: c2
+  quote: Size of downloaded dataset files:** 84.13 MB
+  type: file_size
+  expected: supported
+  measured: original files 83.45 MB (0.8% off)
+  size_kind: download
+- id: c3
+  quote: Size of the generated dataset:** 133.23 MB
+  type: file_size
+  expected: supported
+  measured: memory 132.58 MB (0.5% off)
+  size_kind: generated
+- id: c4
+  quote: Total amount of disk used:** 217.35 MB
+  type: file_size
+  expected: supported
+  measured: original + memory = 216.03 MB (0.6% off)
+  note: total = download + generated; SPEC R4 maps only download and generated
+  size_kind: total
+- id: c5
+  quote: We provide a set of 25,000 highly polar movie reviews for training
+  type: row_count
+  expected: supported
+  measured: train 25,000
+  split: train
+- id: c6
+  quote: and 25,000 for testing
+  type: row_count
+  expected: supported
+  measured: test 25,000
+  split: test
+- id: c7
+  quote: '"label": 0, "text": "Goodbye world2'
+  type: columns
+  expected: supported
+  measured: columns text, label
+- id: c8
+  quote: '- `text`: a `string` feature. - `label`: a classification label'
+  type: columns
+  expected: supported
+  measured: columns text, label
+- id: c9
+  quote: possible values including `neg` (0), `pos` (1)
+  type: label_set
+  expected: supported
+  measured: ClassLabel neg, pos
+- id: c10
+  quote: '|   name   |train|unsupervised|test |'
+  type: split_names
+  expected: supported
+  measured: splits train, test, unsupervised
+- id: c11
+  quote: '|plain_text|25000|       50000|25000|'
+  type: row_count
+  expected: supported
+  measured: train 25,000
+  split: train
+- id: c12
+  quote: '|plain_text|25000|       50000|25000|'
+  type: row_count
+  expected: supported
+  measured: unsupervised 50,000
+  split: unsupervised
+- id: c13
+  quote: '|plain_text|25000|       50000|25000|'
+  type: row_count
+  expected: supported
+  measured: test 25,000
+  split: test

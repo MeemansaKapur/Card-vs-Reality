@@ -1,0 +1,7 @@
+# Hand labels. Drafted by the AI coding assistant from the label sheet only (card + measured facts),
+# without running the agent on this dataset. Review every entry, then set reviewed_by to your name.
+dataset: mozilla-foundation/common_voice_17_0
+sha: 11dc88355e89
+labelled_by: assistant-draft
+reviewed_by: TODO
+claims: []
