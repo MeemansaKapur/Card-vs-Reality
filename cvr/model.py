@@ -10,7 +10,7 @@ import threading
 import time
 from dataclasses import dataclass, field
 
-from .config import MAX_OUTPUT_TOKENS, MODEL_MAX_RETRIES, MODEL_REQUESTS_PER_MINUTE, MODEL_TIMEOUT_MS
+from .config import FUNCTION_CALLING_MODE, MAX_OUTPUT_TOKENS, MODEL_MAX_RETRIES, MODEL_REQUESTS_PER_MINUTE, MODEL_TIMEOUT_MS
 
 
 class ModelError(Exception):
@@ -81,11 +81,15 @@ class GeminiModel:
             t.FunctionDeclaration(name=d["name"], description=d["description"], parameters_json_schema=d.get("parameters"))
             for d in declarations
         ]
+        extra = {}
+        if FUNCTION_CALLING_MODE and FUNCTION_CALLING_MODE.upper() != "AUTO":
+            extra["tool_config"] = t.ToolConfig(function_calling_config=t.FunctionCallingConfig(mode=FUNCTION_CALLING_MODE))
         return t.GenerateContentConfig(
             system_instruction=system,
             tools=[t.Tool(function_declarations=fns)],
             automatic_function_calling=t.AutomaticFunctionCallingConfig(disable=True),
             max_output_tokens=MAX_OUTPUT_TOKENS,
+            **extra,
         )
 
     def generate(self, contents: list, config) -> tuple[object, CallInfo]:
@@ -114,3 +118,19 @@ class GeminiModel:
                 delay = 2.0 * 2 ** (info.attempts - 1)
                 info.retries.append({"code": e.code, "status": e.status, "delay_s": delay})
                 self._sleep(delay)
+            except Exception as e:
+                # Phase 1 batch: "ReadError: [Errno 65] No route to host" was not caught here, crashed the run and
+                # stopped the whole batch. Network failures are now retried, then reported as a ModelError.
+                if not _is_network_error(e):
+                    raise
+                if info.attempts > MODEL_MAX_RETRIES:
+                    raise ModelError(f"network error after {info.attempts} attempts: {type(e).__name__}: {e}") from None
+                delay = 2.0 * 2 ** (info.attempts - 1)
+                info.retries.append({"code": "network", "status": type(e).__name__, "delay_s": delay})
+                self._sleep(delay)
+
+
+def _is_network_error(e: Exception) -> bool:
+    return isinstance(e, (ConnectionError, TimeoutError, OSError)) or type(e).__module__.split(".")[0] in (
+        "httpx", "httpx2", "httpcore", "httpcore2",
+    )

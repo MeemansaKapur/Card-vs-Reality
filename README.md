@@ -52,3 +52,11 @@ dataset id -> pin commit -> model: plan, read card, read structure
 - **Privacy:** only card text, with emails redacted, and summary statistics are sent to the model. Dataset rows are never fetched, and the logs keep a hash and short excerpt of the card, not the full text.
 
 Design decisions and what was rejected: [DECISIONS.md](DECISIONS.md). Test datasets and labels: [eval/](eval/).
+
+## Phase 1 and Phase 2
+
+- `git checkout phase1` gives the agent as it ran in the first 25-dataset batch.
+- `git checkout phase2` gives it after the log-driven bug fix and feature.
+- `CVR_FC_MODE=AUTO` restores Phase 1's function-calling mode on the Phase 2 code.
+- `python scripts/analyze_logs.py runs/<dir>` summarises a batch of logs: tool errors by kind, lost claims, retries, and tokens per turn.
+- The before-and-after numbers and the logs they came from are in [docs/evidence/](docs/evidence/).

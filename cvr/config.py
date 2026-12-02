@@ -12,6 +12,9 @@ MODEL_MAX_RETRIES = 3          # for 429 (per-minute) and 5xx responses
 MODEL_TIMEOUT_MS = 120_000
 MAX_OUTPUT_TOKENS = 8192
 MAX_TURNS = int(os.environ.get("CVR_MAX_TURNS", "12"))
+# Phase 2: Gemini checks function-call arguments against the tool schema. Set CVR_FC_MODE=AUTO to get
+# the Phase 1 behaviour back (see DECISIONS.md, "Phase 2 bug").
+FUNCTION_CALLING_MODE = os.environ.get("CVR_FC_MODE", "VALIDATED")
 
 # Hugging Face. Read-only, unauthenticated.
 HUB_CONCURRENCY = 4            # cap on simultaneous HTTP requests, shared by every run in the process

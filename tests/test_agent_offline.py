@@ -49,6 +49,8 @@ SCRIPT = [
         ]
     ),
     reply([types.Part(text="Checked 5 claims: 3 supported, 1 contradicted, 1 uncheckable.")]),
+    # Phase 2: the harness sends one reminder about the failed check; the model ends without fixing it.
+    reply([types.Part(text="That sentence is not in the card; nothing more to check.")]),
 ]
 
 
@@ -60,14 +62,19 @@ def test_full_run_offline(tmp_path, cifar_routes):
     assert report["status"] == "completed"
     assert [c["verdict"] for c in report["claims"]] == ["supported", "supported", "contradicted", "supported", "uncheckable"]
     assert [c["id"] for c in report["claims"]] == ["c1", "c2", "c3", "c4", "c5"]
-    assert report["totals"]["model_calls"] == 3
-    assert report["totals"]["tokens"]["total"] == 3150
+    assert report["totals"]["model_calls"] == 4
+    assert report["totals"]["tokens"]["total"] == 4200
+    # Phase 2 bug fix: the failed check is reminded once, then listed as unresolved, not dropped.
+    assert [u["quote"] for u in report["unresolved"]] == ["this sentence is not in the card 123"]
+    assert report["summary"]["unresolved"] == 1
+    reminder_sent = fake.requests[3][-1].parts[0].text
+    assert "1 claim checks failed" in reminder_sent
     assert report["totals"]["model_versions"] == ["fake-model-001"]
 
     events = load_events(run_dir)
     types_seen = [e["type"] for e in events]
     assert types_seen[0] == "run_start" and types_seen[-1] == "run_end"
-    assert "plan" in types_seen
+    assert "plan" in types_seen and "reminder" in types_seen and "unresolved" in types_seen
     bad = [e for e in events if e["type"] == "tool_call" and not e["ok"]]
     assert len(bad) == 1 and "quote not found" in bad[0]["result"]["error"]
 
@@ -104,3 +111,23 @@ def test_daily_quota_stops_the_run_cleanly(tmp_path, cifar_routes):
     report, run_dir = run("uoft-cs/cifar10", model, hub=HubClient(transport=FakeTransport(cifar_routes)), runs_dir=tmp_path)
     assert report["status"] == "daily_quota_exhausted"
     assert json.loads((run_dir / "report.json").read_text())["claims"] == []
+
+
+def test_network_error_is_retried_then_reported_not_crashed(tmp_path, cifar_routes):
+    # Phase 1 batch: "ReadError: [Errno 65] No route to host" crashed a run and stopped the whole batch.
+    import httpx2
+
+    class FlakyClient:
+        def __init__(self):
+            self.models = self
+            self.calls = 0
+
+        def generate_content(self, **kw):
+            self.calls += 1
+            raise httpx2.ReadError("[Errno 65] No route to host")
+
+    client = FlakyClient()
+    model = GeminiModel("fake-model", client=client, limiter=RateLimiter(60_000), sleep=lambda s: None)
+    report, _ = run("uoft-cs/cifar10", model, hub=HubClient(transport=FakeTransport(cifar_routes)), runs_dir=tmp_path)
+    assert report["status"] == "model_error"
+    assert client.calls == 4  # first try + 3 retries

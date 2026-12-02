@@ -103,3 +103,44 @@ def test_whole_dataset_row_count_uses_the_total_only():
     v = view_for(synthetic_routes({"a": {"train": 60_000}, "b": {"train": 51_718}}), "x/y")
     r = check(v, {"quote": "covering 110,000+ tweets", "claim_type": "row_count", "number_text": "110,000+"}, [])
     assert r["verdict"] == "supported" and len(r["readings"]) == 1
+
+
+# Phase 2 feature: second look before "contradicted"
+def test_second_look_finds_the_number_in_another_scope(cifar_routes):
+    # Phase 1 run: "60000" was checked against the train split (50,000) and reported contradicted.
+    r = check(view_for(cifar_routes), {"quote": "consists of 60000 32x32 colour images", "claim_type": "row_count", "split": "train",
+                                       "number_text": "60000"}, [])
+    assert r["verdict"] == "ambiguous"
+    assert "total rows across all configs" in r["second_look"]["matches"]
+
+
+def test_second_look_finds_a_single_class_count(cifar_routes):
+    r = check(view_for(cifar_routes), {"quote": "exactly 1000 per class", "claim_type": "label_counts", "number_text": "1000"}, [])
+    # summed over splits every class has 6,000; 1,000 is each class in the test split
+    assert r["verdict"] == "ambiguous"
+    assert any("/test" in m for m in r["second_look"]["matches"])
+
+
+def test_second_look_keeps_real_contradictions(cifar_routes):
+    r = check(view_for(cifar_routes), {"quote": "There are 50001 training images", "claim_type": "row_count", "split": "train",
+                                       "number_text": "50001"}, [])
+    assert r["verdict"] == "contradicted" and "second_look" not in r
+    r = check(view_for(cifar_routes), {"quote": 'dataset[0]["image"]', "claim_type": "columns", "names": ["image"]}, [])
+    assert r["verdict"] == "contradicted"
+
+
+def test_second_look_column_case(cifar_routes):
+    r = check(view_for(cifar_routes), {"quote": "**Img** and **Label**", "claim_type": "columns", "names": ["Img", "Label"]}, [])
+    assert r["verdict"] == "ambiguous"
+
+
+def test_second_look_skips_approximate_claims(cifar_routes):
+    r = check(view_for(cifar_routes), {"quote": "about 1000 images", "claim_type": "row_count", "split": "train",
+                                       "number_text": "about 1000"}, [])
+    assert r["verdict"] == "contradicted"
+
+
+# Phase 2 bug fix: argument shapes seen in the Phase 1 logs
+def test_size_category_taken_from_the_quote_when_missing(cifar_routes):
+    r = check(view_for(cifar_routes), {"quote": "size_categories:\n- 10K<n<100K", "claim_type": "size_category"}, [])
+    assert r["verdict"] == "supported"

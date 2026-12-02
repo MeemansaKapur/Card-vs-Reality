@@ -109,7 +109,11 @@ def card_text_for(report: dict, hub=None) -> str | None:
 
 def score_run(labels: dict, report: dict, card_text: str | None = None) -> dict:
     labelled = labels.get("claims") or []
-    found = report.get("claims") or []
+    # Unresolved checks were found but got no verdict: they count as found, with the verdict "unresolved".
+    found = (report.get("claims") or []) + [
+        {"id": f"u{i}", "quote": u["quote"], "claim_type": u.get("claim_type"), "verdict": "unresolved"}
+        for i, u in enumerate(report.get("unresolved") or [], 1)
+    ]
     rows = match_claims(labelled, found, card_text)
     matched_ids = {id(c) for _, c, _ in rows if c is not None}
     details, correct, false_contra = [], 0, 0
@@ -153,7 +157,15 @@ def evaluate(which: str, run_fn, runs_dir: Path, workers: int = 2, reuse: bool =
     def one(dataset_id: str) -> dict:
         report = latest_report(dataset_id, runs_dir) if reuse else None
         if report is None:
-            report = run_fn(dataset_id)
+            try:
+                report = run_fn(dataset_id)
+            except SystemExit:
+                raise
+            except Exception as e:  # one broken run must not stop the batch (Phase 1 crash)
+                report = latest_report(dataset_id, runs_dir) or {
+                    "dataset": dataset_id, "run_id": "-", "status": f"error: {type(e).__name__}", "claims": [],
+                    "totals": {"wall_s": 0, "tokens": {"total": 0}, "model_calls": 0},
+                }
         return score_run(load_labels(dataset_id), report, card_text_for(report))
 
     # Runs are independent, so they go in parallel; the shared model rate limiter keeps them under quota.

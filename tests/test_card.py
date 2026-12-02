@@ -55,3 +55,11 @@ def test_quote_matching_ignores_markdown_and_supports_ellipsis():
 def test_contains_text():
     assert contains_text("with 6000 images per class", "6000")
     assert not contains_text("with 6000 images per class", "7000")
+
+
+def test_quote_with_literal_backslash_n_and_respaced_table_rows():
+    # Phase 1 logs: 19 quotes carried "\\n" as two characters; table rows were re-spaced.
+    card = build_card_view("---\nsize_categories:\n- 10K<n<100K\n---\n|default|120000|7600|\n", 60_000).text
+    assert quote_in_card("size_categories:\\n- 10K<n<100K", card)
+    assert quote_in_card("| default | 120000 | 7600 |", card)
+    assert not quote_in_card("| default | 120000 | 7601 |", card)

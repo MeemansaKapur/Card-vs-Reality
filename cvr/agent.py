@@ -111,6 +111,7 @@ def run(
         totals["http_cached"] += sum(1 for h in http if h.get("cache") in ("hit", "joined"))
 
     state = None
+    failed: dict[str, dict] = {}  # claim checks that failed and have not been redone, keyed by quote
     try:
         view = DatasetView(hub, dataset_id)
         trace: list = []
@@ -131,6 +132,7 @@ def run(
         ]
         config = model.config(SYSTEM_PROMPT, DECLARATIONS)
         malformed_retries = 1
+        reminded = False
 
         for turn in range(1, max_turns + 1):
             t0 = time.monotonic()
@@ -179,6 +181,12 @@ def run(
 
             contents.append(cand.content)  # keep the model's turn unchanged (thought signatures)
             if not calls:
+                # Phase 2 bug fix: before finishing, account for claim checks that failed and were never redone.
+                if failed and not reminded:
+                    reminded = True
+                    log.event("reminder", turn=turn, unresolved=[{k: v for k, v in f.items()} for f in failed.values()])
+                    contents.append(t.Content(role="user", parts=[t.Part(text=_reminder(failed))]))
+                    continue
                 final_text = text
                 status = "completed" if finish in (None, "STOP") else f"finished_{finish.lower()}"
                 break
@@ -194,6 +202,16 @@ def run(
                 if out.plan is not None:
                     state.plan = out.plan
                     log.event("plan", steps=out.plan)
+                if out.name in ("check_claim", "mark_uncheckable"):
+                    key = _quote_key(out.args.get("quote", ""))
+                    if out.ok:
+                        failed.pop(key, None)
+                    elif key:
+                        failed[key] = {
+                            "quote": out.args.get("quote", ""),
+                            "claim_type": out.args.get("claim_type"),
+                            "error": out.for_model.get("error", ""),
+                        }
                 if out.claim is not None:
                     out.claim["id"] = f"c{len(state.claims) + 1}"
                     state.claims.append(out.claim)
@@ -218,10 +236,10 @@ def run(
     except Exception as e:  # keep a record of anything unexpected, then re-raise
         log.event("model_error", error=f"crash: {type(e).__name__}: {e}")
         status = "crashed"
-        _finish(log, run_id, dataset_id, model, state, status, final_text, stale, totals, tokens, model_versions)
+        _finish(log, run_id, dataset_id, model, state, status, final_text, stale, totals, tokens, model_versions, failed)
         raise
 
-    report = _finish(log, run_id, dataset_id, model, state, status, final_text, stale, totals, tokens, model_versions)
+    report = _finish(log, run_id, dataset_id, model, state, status, final_text, stale, totals, tokens, model_versions, failed)
     return report, log.dir
 
 
@@ -229,9 +247,30 @@ class _Stop(Exception):
     pass
 
 
-def _finish(log, run_id, dataset_id, model, state, status, final_text, stale, totals, tokens, model_versions) -> dict:
+def _quote_key(quote: str) -> str:
+    from .card import normalize
+
+    return normalize(quote.replace("\\n", "\n"))[:80]
+
+
+def _reminder(failed: dict) -> str:
+    lines = [f"{len(failed)} claim checks failed and are not recorded yet:"]
+    for i, f in enumerate(failed.values(), 1):
+        lines.append(f"{i}. [{f['claim_type']}] \"{f['quote'][:150]}\" -> {f['error']}")
+    lines.append(
+        "Retry each with corrected arguments, or call mark_uncheckable with reason not_measurable. "
+        "Then reply with one sentence summarising the results."
+    )
+    return "\n".join(lines)
+
+
+def _finish(log, run_id, dataset_id, model, state, status, final_text, stale, totals, tokens, model_versions, failed=None) -> dict:
     claims = state.claims if state else []
+    unresolved = list((failed or {}).values())
     summary = dict(Counter(c["verdict"] for c in claims))
+    if unresolved:
+        summary["unresolved"] = len(unresolved)
+        log.event("unresolved", claims=unresolved)
     full_totals = {
         **totals,
         "wall_s": round(log.elapsed(), 2),
@@ -259,6 +298,7 @@ def _finish(log, run_id, dataset_id, model, state, status, final_text, stale, to
         "card": card,
         "summary": summary,
         "claims": claims,
+        "unresolved": unresolved,  # claim checks that failed and were never redone: listed, never dropped
         "final_text": final_text,
         "totals": full_totals,
     }

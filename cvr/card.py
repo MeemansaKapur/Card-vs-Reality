@@ -74,15 +74,27 @@ _QUOTE_CHARS = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"'})
 
 
 def normalize(text: str) -> str:
-    """Lower-case, unify quotes, drop markdown emphasis/code marks and escapes, collapse whitespace."""
+    """Lower-case, unify quotes, drop markdown emphasis/code marks and escapes, collapse whitespace.
+    Spaces around table pipes are dropped, so a re-spaced table row still matches (Phase 2)."""
     text = text.translate(_QUOTE_CHARS)
     text = re.sub(r"[*`_\\]", "", text)
+    text = re.sub(r"\s*\|\s*", "|", text)
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
 def quote_span(quote: str, card_text: str) -> tuple[int, int] | None:
     """Where `quote` sits in the normalized card: (start, end), or None when it is not there.
-    The parts of a quote split on "..." or "…" must appear in order."""
+    The parts of a quote split on "..." or "…" must appear in order.
+
+    Phase 1 logs: 19 quotes carried line breaks as the two characters backslash-n, so they never matched.
+    If the quote as given is not found, it is tried once more with those turned into real line breaks."""
+    span = _quote_span(quote, card_text)
+    if span is None and "\\n" in quote:
+        span = _quote_span(quote.replace("\\n", "\n"), card_text)
+    return span
+
+
+def _quote_span(quote: str, card_text: str) -> tuple[int, int] | None:
     segments = [normalize(part).strip(" \"'") for part in re.split(r"\.\.\.|…", quote)]
     segments = [s for s in segments if s]
     if not segments:

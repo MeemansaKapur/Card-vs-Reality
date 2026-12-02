@@ -6,6 +6,7 @@ This module fetches the measurement and decides the verdict; the model never sup
 
 from __future__ import annotations
 
+import re
 from concurrent.futures import ThreadPoolExecutor
 
 from . import numbers as N
@@ -126,6 +127,57 @@ def _judge_count(claim: N.CountClaim, n, partial: bool) -> tuple[str, str | None
     return "uncheckable", "partial_measurement"
 
 
+# Phase 2 feature: a second look before reporting "contradicted".
+# Phase 1 logs: 5 of the 6 false contradictions were the right number checked against the wrong scope
+# (CIFAR 60000 vs the train split; 5,331 positives vs all rows; 20_000 vs one split; 42 vs every class;
+# "Tweet" vs column tweet). Before saying "contradicted", code looks for that exact number elsewhere.
+SECOND_LOOK_MAX_CONFIGS_WITH_STATS = 3
+
+
+def _count_candidates(view: DatasetView, s: dict, trace: list) -> list[tuple[str, int]]:
+    """Every count the dataset reports: totals, configs, splits, and per-class counts (first few configs)."""
+    cands: list[tuple[str, int]] = [("total rows across all configs", s["total_rows"])]
+    for c, d in list(s["configs"].items())[:60]:
+        cands.append((f"rows in config {c}", d["rows"]))
+        cands += [(f"rows in {c}/{sp}", n) for sp, n in d["splits"].items()]
+    if not s["statistics_available"]:
+        return cands
+    for c, d in list(s["configs"].items())[:SECOND_LOOK_MAX_CONFIGS_WITH_STATS]:
+        label_cols = [n for n, spec in d["columns"].items() if spec.get("class_names")]
+        totals: dict[tuple[str, str], int] = {}
+        for sp in d["splits"]:
+            stats, _ = view.statistics(c, sp, trace)
+            for col in label_cols:
+                freq = (_column_stats(stats, col) or {}).get("frequencies") if stats else None
+                for cls, n in (freq or {}).items():
+                    cands.append((f"class {cls} of {col} in {c}/{sp}", int(n)))
+                    totals[(col, cls)] = totals.get((col, cls), 0) + int(n)
+        cands += [(f"class {cls} of {col} in {c}, all splits", n) for (col, cls), n in totals.items()]
+    return cands
+
+
+def _second_look_count(view, s, claim: N.CountClaim, result: dict, trace: list) -> dict:
+    """Exact count claims only: approximate ones would match too much by chance."""
+    if result["verdict"] != "contradicted" or claim.kind != "exact":
+        return result
+    checked = {r["reading"] for r in result.get("readings", [])}
+    matches = []
+    for label, n in _count_candidates(view, s, trace):
+        if n is not None and label not in checked and claim.satisfied_by(n) and label not in matches:
+            matches.append(label)
+    if matches:
+        result = {**result, "verdict": "ambiguous", "second_look": {
+            "matches": matches[:5],
+            "note": "the scope checked contradicts the claim, but the same number appears elsewhere in the data; "
+                    "the claim may refer to that",
+        }}
+    return result
+
+
+def _loose(name: str) -> str:
+    return re.sub(r"[\s_\-]", "", name).lower()
+
+
 # Checks
 def _row_count(view, s, a, trace):
     claim = _count_claim(a)
@@ -147,7 +199,7 @@ def _row_count(view, s, a, trace):
     for label, n in targets:
         verdict, reason = _judge_count(claim, n, s["size_partial"])
         readings.append(_reading(label, n, verdict, reason))
-    return _result(readings, expected=claim.describe())
+    return _second_look_count(view, s, claim, _result(readings, expected=claim.describe()), trace)
 
 
 def _split_names(view, s, a, trace):
@@ -170,7 +222,18 @@ def _columns(view, s, a, trace):
         missing = [n for n in names if n not in cols]
         extra = {"missing": missing} if missing else {}
         readings.append(_reading(f"columns of {c}", sorted(cols), "contradicted" if missing else "supported", **extra))
-    return _result(readings)
+    result = _result(readings)
+    if result["verdict"] == "contradicted":
+        # Second look (Phase 2 feature): names that differ only in case, spaces, "_" or "-".
+        all_cols = {col for c in _configs(s, a.get("config")) for col in s["configs"][c]["columns"]}
+        missing = {m for r in readings for m in r.get("missing", [])}
+        near = {m: [col for col in all_cols if _loose(col) == _loose(m)] for m in missing}
+        if missing and all(near[m] for m in missing):
+            result = {**result, "verdict": "ambiguous", "second_look": {
+                "matches": [f"{m} ~ {', '.join(near[m])}" for m in sorted(missing)],
+                "note": "the names differ from real columns only in case or separators",
+            }}
+    return result
 
 
 def _label_column(s: dict, cfg: str, column: str | None) -> tuple[str, list[str] | None]:
@@ -259,18 +322,28 @@ def _label_counts(view, s, a, trace):
     if wanted:
         match = next((k for k in counts if k.lower() == _clean(wanted).lower()), None)
         if match is None:
-            return _result([_reading(label, counts, "contradicted", problems=[f"no class named {wanted!r}"])], expected=claim.describe())
+            result = _result([_reading(label, counts, "contradicted", problems=[f"no class named {wanted!r}"])], expected=claim.describe())
+            return _second_look_count(view, s, claim, result, trace)
         checked = {match: counts[match]}
     else:
         checked = counts
     failing = {k: v for k, v in checked.items() if not claim.satisfied_by(v)}
     shown = dict(list(counts.items())[:30])
     extra = {"failing_classes": dict(list(failing.items())[:10])} if failing else {}
-    return _result([_reading(label, shown, "contradicted" if failing else "supported", **extra)], expected=claim.describe())
+    result = _result([_reading(label, shown, "contradicted" if failing else "supported", **extra)], expected=claim.describe())
+    return _second_look_count(view, s, claim, result, trace)
+
+
+SIZE_CATEGORY_IN_TEXT = re.compile(r"(?:\d+(?:\.\d+)?[KMBT]?\s*<\s*n\s*<\s*\d+(?:\.\d+)?[KMBT]?|n\s*[<>]\s*\d+(?:\.\d+)?[KMBT]?)", re.I)
 
 
 def _size_category(view, s, a, trace):
     category = a.get("category") or a.get("number_text")
+    if not category:
+        # Phase 1 logs: 7 calls gave the category only inside the quote. Take it from there if it is unique.
+        found = SIZE_CATEGORY_IN_TEXT.findall(a["quote"])
+        if len(found) == 1:
+            category = found[0]
     if not category:
         raise ToolError("category is required: pass the size category exactly as written, e.g. 10K<n<100K")
     if not contains_text(a["quote"], category):

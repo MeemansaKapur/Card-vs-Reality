@@ -109,6 +109,11 @@ def render(run_dir: Path) -> str:
             lines.append(f"{t}  VERDICT {c['id']} {c['verdict'].upper()}{reason}  [{c['claim_type']}]  \"{_short(c['quote'], 90)}\"")
             for r in c.get("readings", [])[:3]:
                 lines.append(f"            {r['reading']}: {_short(r['measured'], 110)} -> {r['verdict']}")
+        elif kind == "reminder":
+            lines.append(f"{t}  REMIND  {len(e['unresolved'])} failed claim checks sent back to the model before it may finish")
+        elif kind == "unresolved":
+            lines.append(f"{t}  UNRESOLVED {len(e['claims'])} claim checks still failed at the end (listed in report.json):")
+            lines.extend(f"            [{c.get('claim_type')}] \"{_short(c['quote'], 80)}\" -> {_short(c['error'], 90)}" for c in e["claims"][:10])
         elif kind == "model_error":
             lines.append(f"{t}  ERROR   {e.get('error')}")
         elif kind == "run_end":
