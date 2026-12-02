@@ -18,7 +18,7 @@ from pathlib import Path
 
 import yaml
 
-from .card import normalize
+from .card import normalize, quote_span
 
 LABELS_DIR = Path("eval/labels")
 DATASETS_CSV = Path("eval/datasets.csv")
@@ -44,7 +44,18 @@ def _tokens(text: str) -> set[str]:
     return set(re.findall(r"[a-z0-9<>]+", normalize(text)))
 
 
-def quote_similarity(a: str, b: str) -> float:
+def quote_similarity(a: str, b: str, card_text: str | None = None) -> float:
+    """How strongly two quotes refer to the same card text.
+
+    With the card: the overlap of the two quotes' positions in the card, as a share of the shorter span.
+    This handles a quote that is part of a longer one, and quotes with "..." in them.
+    Without the card (fallback): 1.0 when one contains the other, otherwise word overlap (Jaccard)."""
+    if card_text is not None:
+        sa, sb = quote_span(a, card_text), quote_span(b, card_text)
+        if sa and sb:
+            overlap = min(sa[1], sb[1]) - max(sa[0], sb[0])
+            shorter = min(sa[1] - sa[0], sb[1] - sb[0])
+            return max(0.0, overlap) / shorter if shorter > 0 else 0.0
     na, nb = normalize(a).replace("...", " "), normalize(b).replace("...", " ")
     if na and nb and (na in nb or nb in na):
         return 1.0
@@ -52,14 +63,20 @@ def quote_similarity(a: str, b: str) -> float:
     return len(ta & tb) / len(ta | tb) if ta and tb else 0.0
 
 
-def match_claims(labelled: list[dict], found: list[dict]) -> list[tuple[dict, dict | None, float]]:
-    """One-to-one greedy matching by quote similarity. Returns (label, agent_claim or None, score)."""
+def match_claims(labelled: list[dict], found: list[dict], card_text: str | None = None) -> list[tuple[dict, dict | None, float]]:
+    """One-to-one greedy matching by quote similarity; the same claim type wins ties.
+    Returns (label, agent_claim or None, similarity)."""
     pairs = sorted(
-        ((quote_similarity(l["quote"], f["quote"]), li, fi) for li, l in enumerate(labelled) for fi, f in enumerate(found)),
+        (
+            (sim + (0.25 if l.get("type") == f.get("claim_type") else 0.0), sim, li, fi)
+            for li, l in enumerate(labelled)
+            for fi, f in enumerate(found)
+            for sim in [quote_similarity(l["quote"], f["quote"], card_text)]
+        ),
         reverse=True,
     )
     used_l, used_f, matched = set(), set(), {}
-    for score, li, fi in pairs:
+    for _, score, li, fi in pairs:
         if score < MATCH_THRESHOLD or li in used_l or fi in used_f:
             continue
         used_l.add(li)
@@ -68,10 +85,26 @@ def match_claims(labelled: list[dict], found: list[dict]) -> list[tuple[dict, di
     return [(l, found[matched[i][0]] if i in matched else None, matched[i][1] if i in matched else 0.0) for i, l in enumerate(labelled)]
 
 
-def score_run(labels: dict, report: dict) -> dict:
+def card_text_for(report: dict, hub=None) -> str | None:
+    """The card exactly as the model saw it, rebuilt from the pinned commit (logs keep only its hash)."""
+    from .config import CARD_CHAR_LIMIT
+    from .card import build_card_view
+    from .hub import HubClient, readme_url
+
+    if not report.get("commit"):
+        return None
+    r = (hub or HubClient()).get(readme_url(report["dataset"], report["commit"]))
+    if not r.ok:
+        return None
+    view = build_card_view(r.body, CARD_CHAR_LIMIT)
+    expected = (report.get("card") or {}).get("sha256")
+    return view.text if expected in (None, view.sha256) else None
+
+
+def score_run(labels: dict, report: dict, card_text: str | None = None) -> dict:
     labelled = labels.get("claims") or []
     found = report.get("claims") or []
-    rows = match_claims(labelled, found)
+    rows = match_claims(labelled, found, card_text)
     matched_ids = {id(c) for _, c, _ in rows if c is not None}
     details, correct, false_contra = [], 0, 0
     for label, claim, score in rows:
@@ -115,7 +148,7 @@ def evaluate(which: str, run_fn, runs_dir: Path, workers: int = 2, reuse: bool =
         report = latest_report(dataset_id, runs_dir) if reuse else None
         if report is None:
             report = run_fn(dataset_id)
-        return score_run(load_labels(dataset_id), report)
+        return score_run(load_labels(dataset_id), report, card_text_for(report))
 
     # Runs are independent, so they go in parallel; the shared model rate limiter keeps them under quota.
     with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:

@@ -80,20 +80,26 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
-def quote_in_card(quote: str, card_text: str) -> bool:
-    """True when every part of `quote` (split on "..." or "…") appears in the card, in order."""
+def quote_span(quote: str, card_text: str) -> tuple[int, int] | None:
+    """Where `quote` sits in the normalized card: (start, end), or None when it is not there.
+    The parts of a quote split on "..." or "…" must appear in order."""
     segments = [normalize(part).strip(" \"'") for part in re.split(r"\.\.\.|…", quote)]
     segments = [s for s in segments if s]
     if not segments:
-        return False
+        return None
     haystack = normalize(card_text)
-    pos = 0
+    pos, start = 0, None
     for seg in segments:
         i = haystack.find(seg, pos)
         if i < 0:
-            return False
+            return None
+        start = i if start is None else start
         pos = i + len(seg)
-    return True
+    return start, pos
+
+
+def quote_in_card(quote: str, card_text: str) -> bool:
+    return quote_span(quote, card_text) is not None
 
 
 def contains_text(quote: str, fragment: str) -> bool:

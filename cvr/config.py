@@ -2,9 +2,9 @@
 
 import os
 
-# Model. The "-latest" alias follows Google's current Flash-Lite. Every log records the exact
-# model_version that answered, so runs stay comparable when the alias moves.
-DEFAULT_MODEL = os.environ.get("CVR_MODEL", "gemini-flash-lite-latest")
+# Model. Pinned to one version so Phase 1 and Phase 2 runs are comparable; every log also records
+# the model_version that answered. Run `python -m cvr models` to see what your key can use.
+DEFAULT_MODEL = os.environ.get("CVR_MODEL", "gemini-3.5-flash-lite")
 
 # Free-tier quotas are per project and shown in Google AI Studio. Keep below them.
 MODEL_REQUESTS_PER_MINUTE = int(os.environ.get("CVR_MODEL_RPM", "10"))

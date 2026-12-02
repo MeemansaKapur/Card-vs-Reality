@@ -11,9 +11,25 @@ from pathlib import Path
 from .config import DEFAULT_MODEL, MAX_TURNS, RUNS_DIR
 
 
+def load_dotenv(path: Path = Path(".env")) -> None:
+    """Read KEY=VALUE lines from a local .env file (git-ignored). Variables already set win."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip().removeprefix("export ").strip()
+        os.environ.setdefault(key, value.strip().strip("'\""))
+
+
 def _model(name: str):
     if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")):
-        sys.exit("Set GEMINI_API_KEY first (create a free key at https://aistudio.google.com/apikey).")
+        sys.exit(
+            "No Gemini API key found. Create a free key at https://aistudio.google.com/apikey, then either\n"
+            "  export GEMINI_API_KEY=...   or put  GEMINI_API_KEY=...  in a .env file in this folder."
+        )
     from .model import GeminiModel
 
     return GeminiModel(name)
@@ -52,6 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("models", help="list Gemini models available to your key")
 
     a = p.parse_args(argv)
+    load_dotenv()
 
     if a.cmd == "check":
         from .agent import run
@@ -92,7 +109,8 @@ def main(argv: list[str] | None = None) -> int:
             sys.exit("Set GEMINI_API_KEY first.")
         from google import genai
 
-        for m in genai.Client().models.list():
+        client = genai.Client()  # keep a reference: the pager fetches lazily and needs the client open
+        for m in client.models.list():
             actions = getattr(m, "supported_actions", None) or []
             if "generateContent" in actions:
                 print(m.name)

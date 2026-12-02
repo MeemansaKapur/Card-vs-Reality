@@ -14,6 +14,8 @@ export GEMINI_API_KEY=your-key-here
 python -m cvr check uoft-cs/cifar10
 ```
 
+Instead of `export`, you can put `GEMINI_API_KEY=your-key-here` in a `.env` file in this folder. Git ignores that file, and variables already set in your shell take priority.
+
 The command prints a timeline of the run and the paths of its files:
 
 - `runs/<run_id>/events.jsonl`: every step in order. It covers the input, the plan, each model call (tokens and latency), each tool call (arguments, result and HTTP requests), each verdict, and the totals.
