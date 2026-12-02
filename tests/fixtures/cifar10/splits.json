@@ -1,0 +1,1 @@
+{"splits":[{"dataset":"uoft-cs/cifar10","config":"plain_text","split":"train"},{"dataset":"uoft-cs/cifar10","config":"plain_text","split":"test"}],"pending":[],"failed":[]}

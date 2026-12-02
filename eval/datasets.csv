@@ -1,0 +1,31 @@
+dataset_id,set,category,why_included,gated,viewer,statistics,rows_total,configs,card,survey_notes
+stanfordnlp/imdb,dev,popular,well-documented text baseline,no,yes,yes,100000,1,detailed,total 100000 sits exactly on the 10K<n<100K boundary; card file sizes within 1% of measured
+uoft-cs/cifar10,dev,popular-image,image dataset with exact per-class claims,no,yes,yes,60000,1,detailed,card says dataset[0]["image"] but the column is "img"
+rajpurkar/squad,dev,popular,QA schema with nested fields,no,yes,yes,98169,1,detailed,
+ylecun/mnist,dev,popular-image,viewer disabled,no,no,no,0,0,detailed,/size returns 200 with 0 rows; must be uncheckable (R5)
+fancyzhx/ag_news,dev,popular,4-class news baseline,no,yes,yes,127600,1,detailed,
+cornell-movie-review-data/rotten_tomatoes,dev,popular,small binary sentiment,no,yes,yes,10662,1,detailed,total 10662 vs 1K<n<10K; per-split fits (R3 ambiguous case)
+dair-ai/emotion,dev,popular,two configs (split and unsplit),no,yes,yes,436809,2,detailed,total 436809 vs 10K<n<100K
+openai/gsm8k,dev,popular,two configs of equal size,no,yes,yes,17584,2,detailed,two configs of 8792 rows vs 1K<n<10K
+nyu-mll/glue,dev,multi-config,12 configs including overlapping ones,no,yes,yes,1485043,12,detailed,"card says 1.00 GB downloaded; measured 162 MB"
+aps/super_glue,dev,multi-config,11 configs,no,yes,yes,196313,11,detailed,
+Helsinki-NLP/opus-100,dev,multi-config,114 configs; viewer without statistics,no,yes,no,55057504,114,detailed,5 size categories listed at once
+PolyAI/minds14,dev,audio-multilingual,audio; 15 configs,no,yes,yes,16336,15,detailed,
+winvoker/turkish-sentiment-analysis-dataset,dev,non-english,Turkish,no,yes,yes,489644,1,short,size_categories is "unknown"
+pythainlp/wisesight_sentiment,dev,non-english,Thai,no,yes,yes,26703,1,detailed,
+ai-forever/kinopoisk-sentiment-classification,dev,non-english,Russian; metadata-only card,no,yes,yes,13500,1,yaml-only,no prose at all
+shmuhammad/AfriSenti-twitter-sentiment,dev,non-english,14 configs; many languages,no,yes,yes,111718,14,detailed,YAML lists 16 language codes for 14 configs
+Sp1786/multiclass-sentiment-analysis-dataset,dev,community,unfilled template card,no,yes,yes,41643,1,template,"task tag 'translation' (out of scope v1); id max 27480 for 41643 rows"
+Recognai/sentiment-banking,dev,community,no README at all,no,yes,yes,5001,1,none,expected output: zero claims
+TimKoornstra/financial-tweets-sentiment,dev,community,short hand-written card,no,yes,yes,38091,1,short,
+Jean-Baptiste/financial_news_sentiment,dev,community,minimal card,no,yes,yes,1779,1,minimal,
+FinGPT/fingpt-sentiment-train,dev,community,minimal card without YAML,no,yes,yes,76772,1,minimal,
+AI-Lab-Makerere/beans,dev,image,small image dataset,no,yes,yes,1295,1,detailed,
+mozilla-foundation/common_voice_17_0,dev,edge-moved,data moved off the Hub,no,no,no,,,notice-only,viewer: EmptyDatasetError
+bigcode/the-stack,dev,edge-gated,gated (auto),auto,,,,,,no-token run must give uncheckable/gated
+allenai/c4,dev,edge-huge,huge; partial size,no,yes,yes,114005516,112,detailed,/size partial=true (R6)
+hezarai/sentiment-dksf,holdout,non-english,Persian; minimal card,no,yes,yes,30917,1,minimal,
+carant-ai/english_sentiment_dataset,holdout,community,empty card; 10.6M rows,no,yes,yes,10592127,1,empty,
+Shayanvsf/US_Airline_Sentiment,holdout,community,no README; viewer without statistics,no,yes,no,11541,1,none,
+TilQazyna/til-kk-sentiment-v1,holdout,edge-gated,gated (manual),manual,,,,,,
+HuggingFaceFW/fineweb,holdout,edge-huge,52B rows; 114 configs,no,yes,yes,52453695892,114,detailed,

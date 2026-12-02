@@ -1,0 +1,169 @@
+"""Score agent runs against hand labels in eval/labels/.
+
+Metrics (SPEC.md, Evaluation):
+- claim recall: labelled claims the agent found;
+- verdict accuracy: of the found claims, how many got the labelled verdict;
+- false contradicted: the agent said "contradicted" where the label says otherwise (the costliest error);
+- extra claims: agent claims with no label match (may be real claims the labeller missed; review them).
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from .card import normalize
+
+LABELS_DIR = Path("eval/labels")
+DATASETS_CSV = Path("eval/datasets.csv")
+RESULTS_DIR = Path("eval/results")
+MATCH_THRESHOLD = 0.5
+
+
+def label_path(dataset_id: str) -> Path:
+    return LABELS_DIR / f"{dataset_id.replace('/', '__')}.yaml"
+
+
+def load_labels(dataset_id: str) -> dict | None:
+    p = label_path(dataset_id)
+    return yaml.safe_load(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def datasets_in_set(which: str) -> list[str]:
+    with DATASETS_CSV.open(encoding="utf-8") as fh:
+        return [r["dataset_id"] for r in csv.DictReader(fh) if which in ("all", r["set"])]
+
+
+def _tokens(text: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9<>]+", normalize(text)))
+
+
+def quote_similarity(a: str, b: str) -> float:
+    na, nb = normalize(a).replace("...", " "), normalize(b).replace("...", " ")
+    if na and nb and (na in nb or nb in na):
+        return 1.0
+    ta, tb = _tokens(a), _tokens(b)
+    return len(ta & tb) / len(ta | tb) if ta and tb else 0.0
+
+
+def match_claims(labelled: list[dict], found: list[dict]) -> list[tuple[dict, dict | None, float]]:
+    """One-to-one greedy matching by quote similarity. Returns (label, agent_claim or None, score)."""
+    pairs = sorted(
+        ((quote_similarity(l["quote"], f["quote"]), li, fi) for li, l in enumerate(labelled) for fi, f in enumerate(found)),
+        reverse=True,
+    )
+    used_l, used_f, matched = set(), set(), {}
+    for score, li, fi in pairs:
+        if score < MATCH_THRESHOLD or li in used_l or fi in used_f:
+            continue
+        used_l.add(li)
+        used_f.add(fi)
+        matched[li] = (fi, score)
+    return [(l, found[matched[i][0]] if i in matched else None, matched[i][1] if i in matched else 0.0) for i, l in enumerate(labelled)]
+
+
+def score_run(labels: dict, report: dict) -> dict:
+    labelled = labels.get("claims") or []
+    found = report.get("claims") or []
+    rows = match_claims(labelled, found)
+    matched_ids = {id(c) for _, c, _ in rows if c is not None}
+    details, correct, false_contra = [], 0, 0
+    for label, claim, score in rows:
+        got = claim["verdict"] if claim else None
+        ok = got == label["expected"]
+        correct += ok
+        if got == "contradicted" and label["expected"] != "contradicted":
+            false_contra += 1
+        details.append({"label_id": label.get("id"), "quote": label["quote"], "expected": label["expected"], "got": got,
+                        "agent_claim_id": claim.get("id") if claim else None, "match_score": round(score, 2), "correct": ok})
+    found_count = sum(1 for _, c, _ in rows if c is not None)
+    extras = [{"id": c.get("id"), "quote": c["quote"], "verdict": c["verdict"]} for c in found if id(c) not in matched_ids]
+    return {
+        "dataset": report["dataset"],
+        "run_id": report["run_id"],
+        "status": report["status"],
+        "labelled": len(labelled),
+        "found": found_count,
+        "verdict_correct": sum(1 for d in details if d["correct"] and d["got"] is not None),
+        "false_contradicted": false_contra,
+        "extra_claims": extras,
+        "details": details,
+        "wall_s": report["totals"]["wall_s"],
+        "tokens_total": report["totals"]["tokens"]["total"],
+        "model_calls": report["totals"]["model_calls"],
+    }
+
+
+def latest_report(dataset_id: str, runs_dir: Path) -> dict | None:
+    prefix = f"_{dataset_id.replace('/', '__')}_"
+    candidates = sorted(p for p in runs_dir.glob("*/report.json") if prefix in p.parent.name)
+    return json.loads(candidates[-1].read_text(encoding="utf-8")) if candidates else None
+
+
+def evaluate(which: str, run_fn, runs_dir: Path, workers: int = 2, reuse: bool = False, only: list[str] | None = None) -> Path:
+    ids = only or datasets_in_set(which)
+    labelled = [d for d in ids if load_labels(d) is not None]
+    skipped = [d for d in ids if d not in labelled]
+
+    def one(dataset_id: str) -> dict:
+        report = latest_report(dataset_id, runs_dir) if reuse else None
+        if report is None:
+            report = run_fn(dataset_id)
+        return score_run(load_labels(dataset_id), report)
+
+    # Runs are independent, so they go in parallel; the shared model rate limiter keeps them under quota.
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        scores = list(ex.map(one, labelled))
+
+    totals = {
+        "labelled": sum(s["labelled"] for s in scores),
+        "found": sum(s["found"] for s in scores),
+        "verdict_correct": sum(s["verdict_correct"] for s in scores),
+        "false_contradicted": sum(s["false_contradicted"] for s in scores),
+        "extra_claims": sum(len(s["extra_claims"]) for s in scores),
+        "tokens_total": sum(s["tokens_total"] for s in scores),
+        "wall_s": round(sum(s["wall_s"] for s in scores), 1),
+    }
+    totals["claim_recall"] = round(totals["found"] / totals["labelled"], 3) if totals["labelled"] else None
+    totals["verdict_accuracy"] = round(totals["verdict_correct"] / totals["found"], 3) if totals["found"] else None
+
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out = RESULTS_DIR / f"{stamp}_{which}"
+    out.with_suffix(".json").write_text(json.dumps({"set": which, "totals": totals, "skipped_no_labels": skipped, "datasets": scores}, indent=2), encoding="utf-8")
+    out.with_suffix(".md").write_text(_markdown(which, totals, scores, skipped), encoding="utf-8")
+    return out.with_suffix(".md")
+
+
+def _markdown(which: str, totals: dict, scores: list[dict], skipped: list[str]) -> str:
+    lines = [
+        f"# Evaluation: {which} set",
+        "",
+        f"- Claim recall: {totals['found']}/{totals['labelled']} = {totals['claim_recall']}",
+        f"- Verdict accuracy (found claims): {totals['verdict_correct']}/{totals['found']} = {totals['verdict_accuracy']}",
+        f"- False contradicted: {totals['false_contradicted']}",
+        f"- Extra (unlabelled) agent claims to review: {totals['extra_claims']}",
+        f"- Tokens: {totals['tokens_total']}, wall time: {totals['wall_s']}s",
+        "",
+        "| Dataset | Status | Found/Labelled | Correct | False contra. | Extra | Run |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for s in scores:
+        lines.append(
+            f"| {s['dataset']} | {s['status']} | {s['found']}/{s['labelled']} | {s['verdict_correct']} | "
+            f"{s['false_contradicted']} | {len(s['extra_claims'])} | {s['run_id']} |"
+        )
+    lines += ["", "## Mismatches", ""]
+    for s in scores:
+        for d in s["details"]:
+            if not d["correct"]:
+                lines.append(f"- {s['dataset']} {d['label_id']}: expected **{d['expected']}**, got **{d['got']}**. \"{d['quote'][:100]}\"")
+    if skipped:
+        lines += ["", f"Skipped (no labels yet): {', '.join(skipped)}"]
+    return "\n".join(lines) + "\n"

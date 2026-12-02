@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# Run logs stay on this machine. Commit only the curated examples in docs/ if needed.
+runs/
+eval/results/
+.DS_Store

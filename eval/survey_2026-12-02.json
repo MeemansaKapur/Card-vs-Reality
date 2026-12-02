@@ -1,0 +1,1121 @@
+[
+ {
+  "dataset": "stanfordnlp/imdb",
+  "category": "popular",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "e6281661ce1c",
+  "last_modified": "2024-01-04",
+  "license": [
+   "other"
+  ],
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "text-classification"
+  ],
+  "size_categories": [
+   "10K<n<100K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 5238,
+  "template_placeholders": 16,
+  "numeric_claim_hits": 6,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 100000,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 3
+ },
+ {
+  "dataset": "uoft-cs/cifar10",
+  "category": "popular-image",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "0b2714987fa4",
+  "last_modified": "2024-01-04",
+  "license": [
+   "unknown"
+  ],
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "image-classification"
+  ],
+  "size_categories": [
+   "10K<n<100K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 3823,
+  "template_placeholders": 11,
+  "numeric_claim_hits": 5,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 60000,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 2
+ },
+ {
+  "dataset": "rajpurkar/squad",
+  "category": "popular",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "7b6d24c440a3",
+  "last_modified": "2024-03-04",
+  "license": "cc-by-sa-4.0",
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "question-answering"
+  ],
+  "size_categories": [
+   "10K<n<100K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 5336,
+  "template_placeholders": 12,
+  "numeric_claim_hits": 3,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 98169,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 2
+ },
+ {
+  "dataset": "ylecun/mnist",
+  "category": "popular-image",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "77f3279092a1",
+  "last_modified": "2024-08-08",
+  "license": [
+   "mit"
+  ],
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "image-classification"
+  ],
+  "size_categories": [
+   "10K<n<100K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 5621,
+  "template_placeholders": 4,
+  "numeric_claim_hits": 10,
+  "is_valid_status": 200,
+  "viewer": false,
+  "statistics": false,
+  "size_status": 200,
+  "num_rows": 0,
+  "size_partial": false,
+  "n_configs": 0,
+  "n_splits": 0
+ },
+ {
+  "dataset": "fancyzhx/ag_news",
+  "category": "popular",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "eb185aade064",
+  "last_modified": "2024-03-07",
+  "license": [
+   "unknown"
+  ],
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "text-classification"
+  ],
+  "size_categories": [
+   "100K<n<1M"
+  ],
+  "readme_status": 200,
+  "prose_chars": 5922,
+  "template_placeholders": 16,
+  "numeric_claim_hits": 6,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 127600,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 2
+ },
+ {
+  "dataset": "cornell-movie-review-data/rotten_tomatoes",
+  "category": "popular",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "aa13bc287fa6",
+  "last_modified": "2024-03-18",
+  "license": [
+   "unknown"
+  ],
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "text-classification"
+  ],
+  "size_categories": [
+   "1K<n<10K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 5337,
+  "template_placeholders": 15,
+  "numeric_claim_hits": 6,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 10662,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 3
+ },
+ {
+  "dataset": "dair-ai/emotion",
+  "category": "popular",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "cab853a1dbdf",
+  "last_modified": "2024-08-08",
+  "license": [
+   "other"
+  ],
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "text-classification"
+  ],
+  "size_categories": [
+   "10K<n<100K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 5111,
+  "template_placeholders": 15,
+  "numeric_claim_hits": 3,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 436809,
+  "size_partial": false,
+  "n_configs": 2,
+  "n_splits": 4
+ },
+ {
+  "dataset": "openai/gsm8k",
+  "category": "popular",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "740312add88f",
+  "last_modified": "2026-03-23",
+  "license": [
+   "mit"
+  ],
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "text-generation"
+  ],
+  "size_categories": [
+   "1K<n<10K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 5586,
+  "template_placeholders": 0,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 17584,
+  "size_partial": false,
+  "n_configs": 2,
+  "n_splits": 4
+ },
+ {
+  "dataset": "nyu-mll/glue",
+  "category": "multi-config",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "bcdcba79d07b",
+  "last_modified": "2024-01-30",
+  "license": [
+   "other"
+  ],
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "text-classification"
+  ],
+  "size_categories": [
+   "10K<n<100K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 18572,
+  "template_placeholders": 18,
+  "numeric_claim_hits": 26,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 1485043,
+  "size_partial": false,
+  "n_configs": 12,
+  "n_splits": 34
+ },
+ {
+  "dataset": "aps/super_glue",
+  "category": "multi-config",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "3de24cf8022e",
+  "last_modified": "2025-05-16",
+  "license": [
+   "other"
+  ],
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "text-classification",
+   "token-classification",
+   "question-answering"
+  ],
+  "size_categories": [
+   "10K<n<100K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 7239,
+  "template_placeholders": 14,
+  "numeric_claim_hits": 18,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 196313,
+  "size_partial": false,
+  "n_configs": 11,
+  "n_splits": 29
+ },
+ {
+  "dataset": "Helsinki-NLP/opus-100",
+  "category": "multi-config",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "805090dc28bf",
+  "last_modified": "2024-02-28",
+  "license": [
+   "unknown"
+  ],
+  "language": [
+   "af",
+   "am",
+   "an",
+   "ar",
+   "as",
+   "az",
+   "be",
+   "bg",
+   "bn",
+   "br",
+   "bs",
+   "ca",
+   "cs",
+   "cy",
+   "da",
+   "de",
+   "dz",
+   "el",
+   "en",
+   "eo",
+   "es",
+   "et",
+   "eu",
+   "fa",
+   "fi",
+   "fr",
+   "fy",
+   "ga",
+   "gd",
+   "gl",
+   "gu",
+   "ha",
+   "he",
+   "hi",
+   "hr",
+   "hu",
+   "hy",
+   "id",
+   "ig",
+   "is",
+   "it",
+   "ja",
+   "ka",
+   "kk",
+   "km",
+   "kn",
+   "ko",
+   "ku",
+   "ky",
+   "li",
+   "lt",
+   "lv",
+   "mg",
+   "mk",
+   "ml",
+   "mn",
+   "mr",
+   "ms",
+   "mt",
+   "my",
+   "nb",
+   "ne",
+   "nl",
+   "nn",
+   "no",
+   "oc",
+   "or",
+   "pa",
+   "pl",
+   "ps",
+   "pt",
+   "ro",
+   "ru",
+   "rw",
+   "se",
+   "sh",
+   "si",
+   "sk",
+   "sl",
+   "sq",
+   "sr",
+   "sv",
+   "ta",
+   "te",
+   "tg",
+   "th",
+   "tk",
+   "tr",
+   "tt",
+   "ug",
+   "uk",
+   "ur",
+   "uz",
+   "vi",
+   "wa",
+   "xh",
+   "yi",
+   "yo",
+   "zh",
+   "zu"
+  ],
+  "task_categories": [
+   "translation"
+  ],
+  "size_categories": [
+   "100K<n<1M",
+   "10K<n<100K",
+   "1K<n<10K",
+   "1M<n<10M",
+   "n<1K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 3973,
+  "template_placeholders": 14,
+  "numeric_claim_hits": 2,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": false,
+  "size_status": 200,
+  "num_rows": 55057504,
+  "size_partial": false,
+  "n_configs": 114,
+  "n_splits": 302
+ },
+ {
+  "dataset": "PolyAI/minds14",
+  "category": "audio-multilingual",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "40ce77cb32a3",
+  "last_modified": "2025-08-12",
+  "license": [
+   "cc-by-4.0"
+  ],
+  "language": [
+   "en",
+   "fr",
+   "it",
+   "es",
+   "pt",
+   "de",
+   "nl",
+   "ru",
+   "pl",
+   "cs",
+   "ko",
+   "zh"
+  ],
+  "task_categories": [
+   "automatic-speech-recognition"
+  ],
+  "size_categories": [
+   "10K<n<100K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 2680,
+  "template_placeholders": 5,
+  "numeric_claim_hits": 5,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 16336,
+  "size_partial": false,
+  "n_configs": 15,
+  "n_splits": 15
+ },
+ {
+  "dataset": "winvoker/turkish-sentiment-analysis-dataset",
+  "category": "non-english",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "4bd9103ad5f2",
+  "last_modified": "2023-07-19",
+  "license": [
+   "cc-by-sa-4.0"
+  ],
+  "language": [
+   "tr"
+  ],
+  "task_categories": [
+   "text-classification"
+  ],
+  "size_categories": [
+   "unknown"
+  ],
+  "readme_status": 200,
+  "prose_chars": 1615,
+  "template_placeholders": 0,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 489644,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 2
+ },
+ {
+  "dataset": "pythainlp/wisesight_sentiment",
+  "category": "non-english",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "85a79ed83342",
+  "last_modified": "2024-07-19",
+  "license": [
+   "cc0-1.0"
+  ],
+  "language": [
+   "th"
+  ],
+  "task_categories": [
+   "text-classification"
+  ],
+  "size_categories": [
+   "10K<n<100K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 9319,
+  "template_placeholders": 0,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 26703,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 3
+ },
+ {
+  "dataset": "hezarai/sentiment-dksf",
+  "category": "non-english",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "b4d5a8dd501d",
+  "last_modified": "2024-05-07",
+  "license": null,
+  "language": [
+   "fa"
+  ],
+  "task_categories": [
+   "text-classification"
+  ],
+  "size_categories": null,
+  "readme_status": 200,
+  "prose_chars": 87,
+  "template_placeholders": 0,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 30917,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 2
+ },
+ {
+  "dataset": "ai-forever/kinopoisk-sentiment-classification",
+  "category": "non-english",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "4937df51b02a",
+  "last_modified": "2024-05-07",
+  "license": "mit",
+  "language": [
+   "ru"
+  ],
+  "task_categories": [
+   "text-classification"
+  ],
+  "size_categories": [
+   "10K<n<100K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 0,
+  "template_placeholders": 0,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 13500,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 3
+ },
+ {
+  "dataset": "shmuhammad/AfriSenti-twitter-sentiment",
+  "category": "non-english",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "b52e930385cf",
+  "last_modified": "2023-09-03",
+  "license": null,
+  "language": [
+   "amh",
+   "ary",
+   "ar",
+   "arq",
+   "hau",
+   "ibo",
+   "kin",
+   "por",
+   "pcm",
+   "eng",
+   "oro",
+   "swa",
+   "tir",
+   "twi",
+   "tso",
+   "yor"
+  ],
+  "task_categories": [
+   "text-classification"
+  ],
+  "size_categories": [
+   "100K<n<1M"
+  ],
+  "readme_status": 200,
+  "prose_chars": 6808,
+  "template_placeholders": 8,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 111718,
+  "size_partial": false,
+  "n_configs": 14,
+  "n_splits": 42
+ },
+ {
+  "dataset": "Sp1786/multiclass-sentiment-analysis-dataset",
+  "category": "community",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "a7ede749d4b3",
+  "last_modified": "2023-06-25",
+  "license": "apache-2.0",
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "text-classification",
+   "translation"
+  ],
+  "size_categories": [
+   "10K<n<100K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 1532,
+  "template_placeholders": 18,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 41643,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 3
+ },
+ {
+  "dataset": "Recognai/sentiment-banking",
+  "category": "community",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "55b2b1b96400",
+  "last_modified": "2022-02-18",
+  "license": null,
+  "language": null,
+  "task_categories": null,
+  "size_categories": null,
+  "readme_status": 404,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 5001,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 1
+ },
+ {
+  "dataset": "TimKoornstra/financial-tweets-sentiment",
+  "category": "community",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "bba602698fd6",
+  "last_modified": "2023-12-20",
+  "license": "mit",
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "text-classification"
+  ],
+  "size_categories": [
+   "10K<n<100K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 3543,
+  "template_placeholders": 0,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 38091,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 1
+ },
+ {
+  "dataset": "Jean-Baptiste/financial_news_sentiment",
+  "category": "community",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "547fa98342d2",
+  "last_modified": "2022-12-29",
+  "license": [
+   "mit"
+  ],
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "text-classification"
+  ],
+  "size_categories": [
+   "1K<n<10K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 491,
+  "template_placeholders": 0,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 1779,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 2
+ },
+ {
+  "dataset": "FinGPT/fingpt-sentiment-train",
+  "category": "community",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "a2701f2155c1",
+  "last_modified": "2023-11-20",
+  "license": null,
+  "language": null,
+  "task_categories": null,
+  "size_categories": null,
+  "readme_status": 200,
+  "prose_chars": 177,
+  "template_placeholders": 0,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 76772,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 1
+ },
+ {
+  "dataset": "carant-ai/english_sentiment_dataset",
+  "category": "community",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "73438c180c8d",
+  "last_modified": "2024-04-23",
+  "license": null,
+  "language": null,
+  "task_categories": null,
+  "size_categories": null,
+  "readme_status": 200,
+  "prose_chars": 1,
+  "template_placeholders": 0,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 10592127,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 1
+ },
+ {
+  "dataset": "AI-Lab-Makerere/beans",
+  "category": "image",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "27aa014ce09b",
+  "last_modified": "2024-01-03",
+  "license": [
+   "mit"
+  ],
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "image-classification"
+  ],
+  "size_categories": [
+   "1K<n<10K"
+  ],
+  "readme_status": 200,
+  "prose_chars": 3386,
+  "template_placeholders": 11,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 1295,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 3
+ },
+ {
+  "dataset": "mozilla-foundation/common_voice_17_0",
+  "category": "edge-moved",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "11dc88355e89",
+  "last_modified": "2025-10-24",
+  "license": null,
+  "language": null,
+  "task_categories": [
+   "automatic-speech-recognition"
+  ],
+  "size_categories": null,
+  "readme_status": 200,
+  "prose_chars": 359,
+  "template_placeholders": 0,
+  "numeric_claim_hits": 0,
+  "is_valid_status": 200,
+  "viewer": false,
+  "statistics": false,
+  "size_status": 501,
+  "size_error": "The dataset is empty."
+ },
+ {
+  "dataset": "bigcode/the-stack",
+  "category": "edge-gated",
+  "meta_status": 200,
+  "gated": "auto",
+  "sha": "153f6301d232",
+  "last_modified": "2026-08-03",
+  "license": [
+   "other"
+  ],
+  "language": [
+   "code"
+  ],
+  "task_categories": [
+   "text-generation"
+  ],
+  "size_categories": [
+   "unknown"
+  ],
+  "readme_status": 401,
+  "is_valid_status": 401,
+  "size_status": 401,
+  "size_error": "The dataset does not exist, or is not accessible without authentication (private"
+ },
+ {
+  "dataset": "TilQazyna/til-kk-sentiment-v1",
+  "category": "edge-gated",
+  "meta_status": 200,
+  "gated": "manual",
+  "sha": "95cb71c0b441",
+  "last_modified": "2026-08-08",
+  "license": "apache-2.0",
+  "language": [
+   "kk"
+  ],
+  "task_categories": [
+   "text-generation"
+  ],
+  "size_categories": null,
+  "readme_status": 401,
+  "is_valid_status": 401,
+  "size_status": 401,
+  "size_error": "The dataset does not exist, or is not accessible without authentication (private"
+ },
+ {
+  "dataset": "HuggingFaceFW/fineweb",
+  "category": "edge-huge",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "9bb295ddab0e",
+  "last_modified": "2025-07-11",
+  "license": "odc-by",
+  "language": [
+   "en"
+  ],
+  "task_categories": [
+   "text-generation"
+  ],
+  "size_categories": [
+   "n>1T"
+  ],
+  "readme_status": 200,
+  "prose_chars": 28894,
+  "template_placeholders": 0,
+  "numeric_claim_hits": 7,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 52453695892,
+  "size_partial": false,
+  "n_configs": 114,
+  "n_splits": 114
+ },
+ {
+  "dataset": "allenai/c4",
+  "category": "edge-huge",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "1588ec454efa",
+  "last_modified": "2024-01-09",
+  "license": [
+   "odc-by"
+  ],
+  "language": [
+   "af",
+   "am",
+   "ar",
+   "az",
+   "be",
+   "bg",
+   "bn",
+   "ca",
+   "ceb",
+   "co",
+   "cs",
+   "cy",
+   "da",
+   "de",
+   "el",
+   "en",
+   "eo",
+   "es",
+   "et",
+   "eu",
+   "fa",
+   "fi",
+   "fil",
+   "fr",
+   "fy",
+   "ga",
+   "gd",
+   "gl",
+   "gu",
+   "ha",
+   "haw",
+   "he",
+   "hi",
+   "hmn",
+   "ht",
+   "hu",
+   "hy",
+   "id",
+   "ig",
+   "is",
+   "it",
+   "iw",
+   "ja",
+   "jv",
+   "ka",
+   "kk",
+   "km",
+   "kn",
+   "ko",
+   "ku",
+   "ky",
+   "la",
+   "lb",
+   "lo",
+   "lt",
+   "lv",
+   "mg",
+   "mi",
+   "mk",
+   "ml",
+   "mn",
+   "mr",
+   "ms",
+   "mt",
+   "my",
+   "ne",
+   "nl",
+   "no",
+   "ny",
+   "pa",
+   "pl",
+   "ps",
+   "pt",
+   "ro",
+   "ru",
+   "sd",
+   "si",
+   "sk",
+   "sl",
+   "sm",
+   "sn",
+   "so",
+   "sq",
+   "sr",
+   "st",
+   "su",
+   "sv",
+   "sw",
+   "ta",
+   "te",
+   "tg",
+   "th",
+   "tr",
+   "uk",
+   "und",
+   "ur",
+   "uz",
+   "vi",
+   "xh",
+   "yi",
+   "yo",
+   "zh",
+   "zu"
+  ],
+  "task_categories": [
+   "text-generation",
+   "fill-mask"
+  ],
+  "size_categories": [
+   "n<1K",
+   "1K<n<10K",
+   "10K<n<100K",
+   "100K<n<1M",
+   "1M<n<10M",
+   "10M<n<100M",
+   "100M<n<1B",
+   "1B<n<10B"
+  ],
+  "readme_status": 200,
+  "prose_chars": 8890,
+  "template_placeholders": 0,
+  "numeric_claim_hits": 5,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": true,
+  "size_status": 200,
+  "num_rows": 114005516,
+  "size_partial": true,
+  "n_configs": 112,
+  "n_splits": 224
+ },
+ {
+  "dataset": "Shayanvsf/US_Airline_Sentiment",
+  "category": "community",
+  "meta_status": 200,
+  "gated": false,
+  "sha": "9852ae163363",
+  "last_modified": "2022-08-06",
+  "license": null,
+  "language": null,
+  "task_categories": null,
+  "size_categories": null,
+  "readme_status": 404,
+  "is_valid_status": 200,
+  "viewer": true,
+  "statistics": false,
+  "size_status": 200,
+  "num_rows": 11541,
+  "size_partial": false,
+  "n_configs": 1,
+  "n_splits": 3
+ }
+]
